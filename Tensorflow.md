@@ -8,7 +8,7 @@
 ### 2. 기본 동작원리
 
 ### 3. 자주쓰이는 함수들
-
+tf.matmul : 
 ### 4. Gradient_descent 예제 코드
 ```python
 #coding:utf-8 : 한국어 인코딩
