@@ -302,7 +302,7 @@ print set1     # 출력결과는 1, 2, 3, 4 만 나온다
 ```
 
 ### 3. Dictionaries
-: 사전구조. c언어의 hashing처럼 key를 이용해 value를 찾아낼 수 있음
+: 사전구조. hashing처럼 key를 이용해 value를 찾아낼 수 있음
 사전에 존재하는지 아닌지를 확인하는 법도 아주 간단하다.
 
 ```python
