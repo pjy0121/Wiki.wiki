@@ -467,8 +467,8 @@ print a.shape    # "(3, 4)" - shape는 tuple형식으로 나옴(3행 4열)
 b = np.zeros((2, 2))    # 값이 모두 0인 2행 2열 배열 생성
 c = np.ones((3, 2))     # 값이 모두 1인 3행 2열 배열 생성
 d = np.full((2, 3), 5)   # 값이 모두 5인 2행 3열 배열 생성
-e = np.eye(3)            # nxn 번째 원소는 1이고 나머지는 0
-f = np.random.random((2, 3))    # random한 값이 들어감
+e = np.eye(3)            # nxn번째 원소는 1, 나머지는 0인 3행 3열 배열 생성
+f = np.random.random((2, 3))    # 2행 3열의 random한 값이 들어간 배열 생성
 ```
 - **slicing**
 : 원래 배열의 일부분을 잘라 새로운 배열로 만들 수 있음
