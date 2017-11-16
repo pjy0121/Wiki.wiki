@@ -260,7 +260,7 @@ nums[3:5] = [10, 20, 30, 40]     # 한번에 여러 원소값을 변경할 수 �
 ```
 
 ※ xrange : 수정 불가능한 iteration 타입
-range와 똑같지만 생성되는 타입은 list가 이날 xrange 타입이기 때문에 list에서 가능한 다양한 연산들(함수들) 사용 불가
+range와 똑같지만 생성되는 타입은 list가 아니라 xrange 타입이기 때문에 list에서 가능한 다양한 연산들(함수들) 사용 불가
 => range는 지정 범위가 넓을수록 메모리 할당량이 많아지지만, xrange는 지정힌 크기와 상관없이
  메모리 할당량이 일정하고 자신이 속한 데이터값을 한번에 메모리에 로딩하는 것이 아니라 해당 값에 접근할 때 하나씩 로딩
 (generator의 yield와 동일한 방식)
@@ -269,13 +269,17 @@ range와 똑같지만 생성되는 타입은 list가 이날 xrange 타입이기 
 a = range(5)
 for i in a:
     print i,
+print type(a)
 # 출력
-# 0 1 2 3 4
+# 0 1 2 3 4 <type 'list'>
+```
+```python
 b = xrange(5)
 for i in b:
     print i
+print type(b)
 # 출력
-# 0 1 2 3 4
+# 0 1 2 3 4 <type 'xrange'>
 ```
 
 ### 2. Sets
