@@ -247,7 +247,9 @@ print list.pop()      # "56" 맨 뒤의 데이터를 쉽게 제거할 수 있음
 ```
 
 ※ range : 연속되는 정수의 list
-range()를 이용해 아주 간단하게 list를 만들 수 있음
+
+range(start=0, stop, step=1) 를 이용해 아주 간단하게 일정 간격(step)의 list를 만들 수 있음
+
 ```python
 nums = range(7)   # 7개 정수의 list 생성
 print nums     # "[0, 1, 2, 3, 4, 5, 6]
@@ -255,6 +257,25 @@ print nums[2:5]    # "[2, 3, 4]" 일부만 볼 수도 있음(여기선 index 2~4
 print nums[ :-1]    # "[0, 1, 2, 3, 4, 5, 6]" 앞쪽을 비워두면 처음부터, 뒷쪽을 비워두면 끝까지
 
 nums[3:5] = [10, 20, 30, 40]     # 한번에 여러 원소값을 변경할 수 있음
+```
+
+※ xrange : 수정 불가능한 iteration 타입
+range와 똑같지만 생성되는 타입은 list가 이날 xrange 타입이기 때문에 list에서 가능한 다양한 연산들(함수들) 사용 불가
+=> range는 지정 범위가 넓을수록 메모리 할당량이 많아지지만, xrange는 지정힌 크기와 상관없이
+ 메모리 할당량이 일정하고 자신이 속한 데이터값을 한번에 메모리에 로딩하는 것이 아니라 해당 값에 접근할 때 하나씩 로딩
+(generator의 yield와 동일한 방식)
+
+```python
+a = range(5)
+for i in a:
+    print i,
+# 출력
+# 0 1 2 3 4
+b = xrange(5)
+for i in b:
+    print i
+# 출력
+# 0 1 2 3 4
 ```
 
 ### 2. Sets
