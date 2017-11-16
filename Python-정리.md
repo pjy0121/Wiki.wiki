@@ -121,10 +121,10 @@ print a is b     # "True"
 
 **ex1) 나눗셈 함수**
 ```python
-def divide(x, y) :
-      if y == 0 :        # if문에 소괄호를 안치는 것에 유의, 뒤에 콜론 반드시 필요
+def divide(x, y):
+      if y == 0:        # if문에 소괄호를 안치는 것에 유의, 뒤에 콜론 반드시 필요
             return 'NaN'
-     else :
+     else:
             return x/y
 
 ##################################
@@ -135,10 +135,10 @@ print divide(x, 4)    # "3.75"
 
 **ex2) 대문자 변환 함수**
 ```python
-def capitalizing(name, upper = False) :      # upper가 True일 때만 대문자로 변환하고 싶음
-      if upper :
+def capitalizing(name, upper = False):      # upper가 True일 때만 대문자로 변환하고 싶음
+      if upper:
             print 'HELLO, %s' % name.upper()
-     else :
+     else:
             print 'Hello, %s' % name
 
 ##################################
@@ -149,11 +149,11 @@ capitalizing('Paul', True)     # "HELLO, PAUL"
 : 또한 Python에서의 함수 정의는 실행가능한 문장 중 하나라서 중첩이나 조건부 함수정의도 가능하다.
 따라서 다음과 같은 함수정의가 가능하다.
 ```python
-if divide(x, y) > 1 :
-    def sub() :
+if divide(x, y) > 1:
+    def sub():
         print "TT"
-else :
-    def sub() :
+else:
+    def sub():
         pass
 ```
 ※ 여기서 pass는 빈 모듈, 빈 클래스, 빈 메소드를 만들어야할 경우에 "아무것도 하지 않는다" 라는 의미로 써주는 것임
@@ -219,7 +219,7 @@ print a / int(b)
 ```
 
 ### 6. Underscore의 의미
-: Python에서 ' _ '는 단순히 단어사이를 연결하는 것 이외에 많은 의미가 있다.
+: Python에서 ' _ '는 단순히 단어 사이를 연결하는 것 이외에 많은 의미가 있다.
 
 ## 내용추가 예정
 
@@ -340,7 +340,7 @@ print d[(1, 2)]    # "1" - d[(1, 3)] 을 출력하면 error
 ```python
 nums = range(5)    # nums : [0, 1, 2, 3, 4]
 squares = []
-for x in nums :
+for x in nums:
      squares.append(x ** 2)     # squares : [0, 1, 4, 9, 16]
 ```
 **기본 방식 2.**
@@ -358,11 +358,11 @@ squares = [x ** 2 for x in nums]
 odd_squares = [x ** 2 for x in nums if x % 2 != 0] 
 print odd_squares     # "[1, 9]"
 
-for idx, x in enumerate(squares) :
+for idx, x in enumerate(squares):
      print '%d. %d' % (idx+1, x)     # "1. 0     2. 1     3. 4     4. 9     5. 16"
 
 languages = {'C', 'C#', 'Python', 'Java'}
-for idx, language in enumerate(languages) :
+for idx, language in enumerate(languages):
      print idx+1, '.', x     # "1 . Python      2 . C#      3 . C       4 . Java"
 
 d = { 'Math' : 'easy', 'English' : 'boring', 'Korean' : funny }
@@ -540,7 +540,7 @@ Python에서 주의해야할 점은 들여쓰기(띄어쓰기로 대체가능, �
 
 ### 1. 클래스 생성, 변수 선언
 ```python
-class Pokemon :
+class Pokemon:
     name = "Pikachu"
     attribute = "Electricity"     # 아무것도 붙이지 않으면 public
     __level = 1     # __를 붙이면 private, _를 붙이면 protected
@@ -553,13 +553,13 @@ class Pokemon :
 
 ### 2. 메소드 선언
 ```python
-    def __level_up(self) :     # Java와 같이 self가 들어간다.
+    def __level_up(self):     # Java와 같이 self가 들어간다.
         print self.__level, "Level!!"
         self.__offense += 5   # Java와 다른 점은 여기에 this가 아니라 self를 사용한다는 점이다.
         self.__defense += 3
         self.status( )
 
-    def status(self) :
+    def status(self):
         print "<", self.name, ">"
         print "attribute =", self.attribute
         print "offense =", self.__offense
@@ -574,15 +574,15 @@ status 메소드는 나머지 속성들을 출력시켜준다.
 그를 위해 '생성자'라는 것이 필요한데, Java에서는 클래스이름( )으로 생성자를 선언해줬지만 Python에서는 __ init__(self) 이라는 메소드로 대신한다. __ del__(self)라는 소멸자도 있다. 객체가 소멸될 때 자동으로 실행된다.
 ### 3. __ init__ 메소드 (생성자)
 ```python
-    def __init__(self, name, attribute) :     # 처음 parameter는 self, 그 뒤에 생성자에 필요한 속성들을 써줌
+    def __init__(self, name, attribute):     # 처음 parameter는 self, 그 뒤에 생성자에 필요한 속성들을 써줌
         self.attribute = attribute
         self.name = name
         print "Hello, I'm", name     # 첫 인사
     
-    def feed(self) :      # 밥을 주는 메소드
+    def feed(self):      # 밥을 주는 메소드
         print self.name, "yum yum"    # 누가 밥을 먹고 있다는 것을 출력해줌
         self.__exp += 50
-        if(self.__exp >= 100) :
+        if(self.__exp >= 100):
             self.__level_up( )
             self.__exp -= 100
 ```
