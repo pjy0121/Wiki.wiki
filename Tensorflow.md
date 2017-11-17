@@ -9,6 +9,19 @@
 
 ### 3. 자주쓰이는 함수들
 tf.matmul : 
+tf.placeholder() : 데이터의 형태만 미리 지정하고 실제 데이터는 runtime에 입력받도록 해주는 함수
+```python
+x = tf.placeholder("float32", [None, None])
+y = tf.placeholder("float32", [None, None])
+z = tf.matmul(x, y)
+sess = tf.Session()
+
+_x = np.ones((2,3))
+_y = np.random.random_integers(-10.0, 10.0, (3, 2))
+
+print sess.run(z, feed_dict = {x: _x, y : _y})
+```
+
 ### 4. Gradient_descent 예제 코드
 ```python
 #coding:utf-8 : 한국어 인코딩
