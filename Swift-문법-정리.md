@@ -1,18 +1,21 @@
-## Swift 기초 문법 정리
-코드 안의 @는 콘솔 출력 결과를 나타냄
-### ◎ 목차
+# Swift 기초 문법 정리
+소스코드 안의 @는 콘솔 출력 결과를 나타냄
+
+## ◎ 목차
 [1. 변수와 상수](#1-변수와-상수)
 
 [2. 자료구조](#2-자료구조)
 - [Tuple](#1-tuple--순서쌍-혹은-콤마로-구분된-리스트)
 - [Array](#2-array--순서를-가진-값들의-배열)
+- [Set](#2-array--순서를-가진-값들의-배열)
+- [Dictionary](#2-array--순서를-가진-값들의-배열)
 
 [6. 기타](#6-기타)
 - [typealias](#typealias--사용자-정의-데이터-타입)
 
 ---
 
-### 1. 변수와 상수
+## 1. 변수와 상수
 - let으로 상수 저장, 변경 불가
 - var로 변수 저장
 - Swift는 엄격한 타이핑(typing) 언어이기 때문에 묵시적 형변환이 존재하지 않는다.
@@ -32,8 +35,9 @@ var string1:String = String(Double(variable1)/1000)    // string1 == "0.2"
 
 ---
 
-### 2. 자료구조
-#### (1) Tuple : 순서쌍 혹은 콤마로 구분된 리스트
+## 2. 자료구조
+: Swift의 자료구조에는 Tuple과 컬렉션 타입(Collection Types - Array, Set, Dictionary)이 있다.
+### (1) Tuple : 순서쌍 혹은 콤마로 구분된 리스트
 - 리스트처럼 인덱스로 값을 얻을 수 있다.
 - 각 인덱스의 데이터 타입이 달라도 상관 없다.
 - 각 인덱스에 이름을 부여해 이름으로 값을 얻을 수 있다.
@@ -56,20 +60,24 @@ let (start, end) = duration
 let endHour = end.h
 ```
 
-#### (2) Array : 순서를 가진 값들의 배열
+### (2) Array : 순서를 가진 값들의 배열
 
 ```Swift
 var employees:[String] = ["사장", "상무", "부장", "차장", "과장"]
 // var employees:Array<String> 과 동일
 
-var intern = "인턴"
 employees += ["대리"]
 employees.append("사원")
+let intern = "인턴"
 employees += [intern]
 
 print(employees)    // @ ["사장", "상무", "부장", "차장", "과장", "대리", "사원", "인턴"]
-print(employees[6])    // @ 인턴
+print(employees[7])    // @ 인턴
 ```
+
+#### (3) Set
+
+#### (4) Dictionary
 
 ---
 
