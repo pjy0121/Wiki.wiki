@@ -3,8 +3,8 @@
 ### ◎ 목차
 [1. 변수와 상수](#1-변수와-상수)
 [2. 자료구조](#2-자료구조)
-- [Tuple](#1-Tuple)
-- [Array](#2-Array)
+- [Tuple](#Tuple)
+- [Array](#Array)
 
 ---
 
@@ -29,7 +29,7 @@ var string1:String = String(Double(variable1)/1000)    // string1 == "0.2"
 ---
 
 ### 2. 자료구조
-#### (1) Tuple
+#### Tuple
 : 순서쌍 혹은 콤마로 구분된 리스트
 - 리스트처럼 인덱스로 값을 얻을 수 있다.
 - 각 인덱스의 데이터 타입이 달라도 상관 없다.
