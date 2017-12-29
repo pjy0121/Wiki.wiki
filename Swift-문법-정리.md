@@ -61,12 +61,20 @@ let endHour = end.h
 ```
 
 ### (2) Array : 순서를 가진 값들의 배열
+- 선언 시 반드시 초기화 해줘야 한다. 값이 없을 경우 빈 리스트로 초기화
+- 다음과 같은 두 가지 선언 방식이 있다.
 
 ```Swift
-var employees:[String] = ["사장", "상무", "부장", "차장", "과장"]
-// var employees:Array<String> 과 동일
+var array1:[Int] = [1, 2, 3]
+var array2:Array<Int> = []
+```
 
-employees += ["대리"]
+- 다른 배열을 더해주거나 append 함수를 통해 기존 배열에 값을 추가할 수 있다.
+
+```Swift
+var employees:[String] = ["사장", "상무", "부장", "차장"]
+
+employees += ["과장", "대리"]
 employees.append("사원")
 let intern = "인턴"
 employees += [intern]
@@ -75,13 +83,13 @@ print(employees)    // @ ["사장", "상무", "부장", "차장", "과장", "대
 print(employees[7])    // @ 인턴
 ```
 
-#### (3) Set
+### (3) Set
 
-#### (4) Dictionary
+### (4) Dictionary
 
 ---
 
-#### typealias : 사용자 정의 데이터 타입
+### typealias : 사용자 정의 데이터 타입
 
 ```Swift
 // 튜플형 타입 선언
