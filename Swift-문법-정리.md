@@ -1,5 +1,10 @@
 ## Swift 기초 문법 정리
 코드 안의 @는 콘솔 출력 결과를 나타냄
+### ◎ 목차
+[1. 변수와 상수](#1-변수와-상수)
+[2. 자료구조](#2-자료구조)
+- [Tuple](#1-Tuple)
+- [Array](#2-Array)
 
 ### 1. 변수와 상수
 - let으로 상수 저장, 변경 불가
@@ -45,7 +50,7 @@ let (start, end) = duration
 let endHour = end.h
 ```
 
-#### Array : 순서를 가진 값들의 배열
+#### (2) Array : 순서를 가진 값들의 배열
 
 ```Swift
 var employees:[String] = ["사장", "상무", "부장", "차장", "과장"]
@@ -54,7 +59,9 @@ var employees:[String] = ["사장", "상무", "부장", "차장", "과장"]
 var intern = "인턴"
 employees += ["대리"]
 employees += [intern]
+
 print(employees)    // @ ["사장", "상무", "부장", "차장", "과장", "대리", "인턴"]
+print(employees[6])    // @ 인턴
 ```
 
 ---
