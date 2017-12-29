@@ -19,6 +19,8 @@ var string1:String = String(Double(variable1)/1000)    // string1 == "0.2"
 // String string1 같은 선언은 불가능
 ```
 
+---
+
 ### 2. 자료구조
 #### (1) Tuple : 순서쌍 혹은 콤마로 구분된 리스트
 - 리스트처럼 인덱스로 값을 얻을 수 있다.
@@ -43,6 +45,19 @@ let (start, end) = duration
 let endHour = end.h
 ```
 
+#### Array : 순서를 가진 값들의 배열
+
+```Swift
+var employees:[String] = ["사장", "상무", "부장", "차장"]
+// var employees:Array<String> 과 동일
+
+var intern = "인턴"
+employees += ["대리"]
+employees += [intern]
+print employees    // @ [사장, 상무, 부장, 차장, 대리, 인턴]
+```
+
+---
 
 ```Swift
 // 튜플형 타입 선언
