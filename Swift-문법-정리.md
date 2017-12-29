@@ -48,13 +48,13 @@ let endHour = end.h
 #### Array : 순서를 가진 값들의 배열
 
 ```Swift
-var employees:[String] = ["사장", "상무", "부장", "차장"]
+var employees:[String] = ["사장", "상무", "부장", "차장", "과장"]
 // var employees:Array<String> 과 동일
 
 var intern = "인턴"
 employees += ["대리"]
 employees += [intern]
-print employees    // @ [사장, 상무, 부장, 차장, 대리, 인턴]
+print(employees)    // @ ["사장", "상무", "부장", "차장", "과장", "대리", "인턴"]
 ```
 
 ---
