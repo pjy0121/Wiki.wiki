@@ -64,9 +64,10 @@ var employees:[String] = ["사장", "상무", "부장", "차장", "과장"]
 
 var intern = "인턴"
 employees += ["대리"]
+employees.append("사원")
 employees += [intern]
 
-print(employees)    // @ ["사장", "상무", "부장", "차장", "과장", "대리", "인턴"]
+print(employees)    // @ ["사장", "상무", "부장", "차장", "과장", "대리", "사원", "인턴"]
 print(employees[6])    // @ 인턴
 ```
 
