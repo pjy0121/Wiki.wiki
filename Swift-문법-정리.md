@@ -54,7 +54,7 @@ print(time1)    // @ (1, 5, 13)
 print(time1.0, time2.s)    // @ 1 15
 ```
 
-- 튜플을 중첩할 수도 있다.
+- Tuple을 중첩할 수도 있다.
 
 ```Swift
 let duration = (time1, time2)
