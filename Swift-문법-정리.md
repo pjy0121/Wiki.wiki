@@ -178,9 +178,10 @@ print(infos)
 
 ### typealias : 사용자 정의 데이터 타입
 - C언어의 typedef와 유사하다.
+- Tuple 활용에 좋다.
 
 ```Swift
-// 튜플형 타입 선언
+// Tuple형 타입 선언
 typealias Time = (h:Int, m:Int, s:Int)
 typealias Duration = (start:Time, end:Time)
 
