@@ -69,13 +69,15 @@ var array1:[Int] = [1, 2, 3]
 var array2:Array<Int> = []
 ```
 
-- 다른 배열을 더해주거나 append 함수를 통해 기존 배열에 값을 추가할 수 있다.
+- 다른 배열을 더해주거나 append 함수를 통해 기존 배열에 원소를 추가할 수 있다.
+- insert 함수를 이용해 특정 인덱스에 원소를 추가할 수 있다.
 
 ```Swift
-var employees:[String] = ["사장", "상무", "부장", "차장"]
+var employees:[String] = ["사장", "부장", "차장"]
 
 employees += ["과장", "대리"]
 employees.append("사원")
+employees.insert("상무", at : 1)
 let intern = "인턴"
 employees += [intern]
 
