@@ -98,10 +98,14 @@ print(grade3)    // @ ["운영체제", "데이터베이스", "미적분"]
 - 교집합, 차집합, 합집합, 여집합, 등의 집합 연산을 수행하기 편리하다.
 
 ```Swift
-print(grade4.intersection(grade3))    // 교집합 : 4학년에 재수강한 과목들    @ ["운영체제", "데이터베이스"]
-print(grade4.subtracting(grade3))    // 차집합 : 4학년에 새로 들은 과목들    @ ["컴퓨터구조", "인공지능"]
-print(grade4.union(grade3))    // 합집합 : 모든 수강 과목    @ ["운영체제", "컴퓨터구조", "데이터베이스", "인공지능", "미적분"]
-print(grade4.symmetricDifference(grade3))    // 여집합(XOR) : 재수강이 아닌 과목들    @ ["컴퓨터구조", "인공지능", "미적분"]
+// 교집합 : 4학년에 재수강한 과목들
+print(grade4.intersection(grade3))    // @ ["운영체제", "데이터베이스"]
+// 차집합 : 4학년에 새로 들은 과목들
+print(grade4.subtracting(grade3))    // @ ["컴퓨터구조", "인공지능"]
+// 합집합 : 모든 수강 과목
+print(grade4.union(grade3))    // @ ["운영체제", "컴퓨터구조", "데이터베이스", "인공지능", "미적분"]
+// 여집합(XOR) : 재수강이 아닌 과목들
+print(grade4.symmetricDifference(grade3))    // @ ["컴퓨터구조", "인공지능", "미적분"]
 ```
 
 ### (4) Dictionary : Key와 Value의 쌍으로 데이터를 저장하는 사전구조
@@ -127,6 +131,7 @@ print(animalNames)    // @ ["ant", "cat", "dog", "human"]
 ---
 
 ### typealias : 사용자 정의 데이터 타입
+- C언어의 typedef와 유사하다.
 
 ```Swift
 // 튜플형 타입 선언
