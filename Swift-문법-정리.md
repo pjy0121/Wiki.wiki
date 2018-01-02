@@ -10,6 +10,10 @@
 - [Set](#3-set--순서가-없고-중복값을-허용하지-않는-집합)
 - [Dictionary](#4-dictionary--key와-value의-쌍으로-데이터를-저장하는-사전구조)
 
+[3. 흐름제어](#3-흐름제어flow-control)
+
+[4.](#)
+
 [6. 기타](#6-기타)
 - [typealias](#typealias--사용자-정의-데이터-타입)
 
@@ -38,7 +42,7 @@ var string1:String = String(Double(variable1)/1000)    // string1 == "0.2"
 ## 2. 자료구조
 : Swift의 자료구조에는 Tuple과 컬렉션 타입(Collection Types - Array, Set, Dictionary)이 있다.
 ### (1) Tuple : 콤마로 구분된 순서쌍
-- 리스트처럼 인덱스로 값을 얻을 수 있다.
+- Array처럼 인덱스로 값을 얻을 수 있다.
 - 각 인덱스의 데이터 타입이 달라도 상관 없다.
 - 각 인덱스에 이름을 부여해 이름으로 값을 얻을 수 있다.
 
@@ -61,7 +65,7 @@ let endHour = end.h
 ```
 
 ### (2) Array : 순서를 가진 값들의 배열
-- 선언 시 반드시 초기화 해줘야 한다. 값이 없을 경우 빈 리스트로 초기화
+- 선언 시 반드시 초기화 해줘야 한다. 값이 없을 경우 빈 Array로 초기화
 - 다음과 같은 두 가지 선언 방식이 있다.
 
 ```Swift
@@ -86,8 +90,8 @@ print(employees[7])    // @ 인턴
 ```
 
 ### (3) Set : 순서가 없고 중복값을 허용하지 않는 집합
-- 리스트와 거의 비슷하나 중복값을 허용하지 않는다.
-- 리스트와 상호 변환이 가능하다.
+- Array와 거의 비슷하나 중복값을 허용하지 않는다.
+- Array와 상호 변환이 가능하다.
 
 ```Swift
 var subjects = ["운영체제", "데이터베이스", "미적분", "미적분"]    // Array
@@ -119,7 +123,8 @@ print(grade4.symmetricDifference(grade3))    // @ ["컴퓨터구조", "인공지
 var animals:[String : Int] = ["cat" : 4, "dog" : 4, "human" : 2, "spider" : 8]
 
 animals["ant"] = 6    // 값 추가
-print(animals["human"])    // @ 2
+print(animals["human"]!)    // @ 2
+// !는 Optional을 제거하기 위함(후반부에 설명)
 ```
 
 - Key들과 Value들을 Array형태로 저장할 수 있다.
@@ -132,6 +137,44 @@ print(animalNames)    // @ ["ant", "cat", "dog", "human"]
 ```
 
 ---
+
+## 3. 흐름제어(Flow Control)
+- if문, switch문, for문
+- C언어와 매우 흡사하기 때문에 Tuple과 Array, Dictionary를 활용한 예제로 대체한다.
+
+```Swift
+var animals:[String : Int] = ["cat" : 4, "dog" : 4, "human" : 2, "spider" : 8]
+animals["ant"] = 6    // 값 추가
+
+var infos:[(String, Int, String)] = []    // 동물들의 정보를 담을 Array
+
+for(animal, legs) in animals
+{
+  let animalInfo:String
+  
+  switch legs
+  {
+    case 2:
+    animalInfo = "사람"
+    case 4:
+    animalInfo = "동물"
+    case 6...8:    // 범위 표현
+    animalInfo = "곤충"
+    case _ where legs > 10:    // where를 사용하여 부등호 표현 가능
+    animalInfo = "지네"
+    /* 위와 동일. 필요 없는 부분을 _로 대체할 수 있다.
+    case let manylegs where manylegs > 10:
+    animalInfo = "지네"
+    */
+    default:
+    animalInfo = "미확인 생물체"
+  }
+  infos += [(animal, legs, animalInfo)]
+}
+
+print(infos)
+// @ [("human", 2, "사람"), ("spider", 8, "곤충"), ("ant", 6, "곤충"), ("cat", 4, "동물"), ("dog", 4, "동물")]
+```
 
 ### typealias : 사용자 정의 데이터 타입
 - C언어의 typedef와 유사하다.
