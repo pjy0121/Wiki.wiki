@@ -148,7 +148,7 @@ animals["ant"] = 6    // 값 추가
 
 var infos:[(String, Int, String)] = []    // 동물들의 정보를 담을 Array
 
-for(animal, legs) in animals
+for(animal, legs) in animals    // Tuple 형태로 참조
 {
   let animalInfo:String
   
