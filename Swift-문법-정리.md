@@ -178,7 +178,7 @@ print(infos)
 
 ### typealias : 사용자 정의 데이터 타입
 - C언어의 typedef와 유사하다.
-- Tuple 활용에 좋다.
+- Tuple 활용에 편리하다.
 
 ```Swift
 // Tuple형 타입 선언
