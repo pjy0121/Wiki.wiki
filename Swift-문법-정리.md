@@ -5,10 +5,10 @@
 [1. 변수와 상수](#1-변수와-상수)
 
 [2. 자료구조](#2-자료구조)
-- [Tuple](#1-tuple--순서쌍-혹은-콤마로-구분된-리스트)
+- [Tuple](#1-tuple--콤마로-구분된-순서쌍)
 - [Array](#2-array--순서를-가진-값들의-배열)
-- [Set](#2-array--순서를-가진-값들의-배열)
-- [Dictionary](#2-array--순서를-가진-값들의-배열)
+- [Set](#3-set--순서가-없고-중복값을-허용하지-않는-집합)
+- [Dictionary](#4-dictionary--key와-value의-쌍으로-데이터를-저장하는-사전구조)
 
 [6. 기타](#6-기타)
 - [typealias](#typealias--사용자-정의-데이터-타입)
@@ -37,7 +37,7 @@ var string1:String = String(Double(variable1)/1000)    // string1 == "0.2"
 
 ## 2. 자료구조
 : Swift의 자료구조에는 Tuple과 컬렉션 타입(Collection Types - Array, Set, Dictionary)이 있다.
-### (1) Tuple : 순서쌍 혹은 콤마로 구분된 리스트
+### (1) Tuple : 콤마로 구분된 순서쌍
 - 리스트처럼 인덱스로 값을 얻을 수 있다.
 - 각 인덱스의 데이터 타입이 달라도 상관 없다.
 - 각 인덱스에 이름을 부여해 이름으로 값을 얻을 수 있다.
@@ -83,9 +83,46 @@ print(employees)    // @ ["사장", "상무", "부장", "차장", "과장", "대
 print(employees[7])    // @ 인턴
 ```
 
-### (3) Set
+### (3) Set : 순서가 없고 중복값을 허용하지 않는 집합
+- 리스트와 거의 비슷하나 중복값을 허용하지 않는다.
 
-### (4) Dictionary
+```Swift
+var grade3_array = ["운영체제", "데이터베이스", "미적분", "미적분"]
+var grade3:Set = ["운영체제", "데이터베이스", "미적분", "미적분"]
+var grade4:Set = ["컴퓨터구조", "인공지능", "데이터베이스", "운영체제"]
+
+print(grade3_array)    // @ ["운영체제", "데이터베이스", "미적분", "미적분"]
+print(grade3)    // @ ["운영체제", "데이터베이스", "미적분"]
+```
+
+- 교집합, 차집합, 합집합, 여집합, 등의 집합 연산을 수행하기 편리하다.
+
+```Swift
+print(grade4.intersection(grade3))    // 교집합 : 4학년에 재수강한 과목들    @ ["운영체제", "데이터베이스"]
+print(grade4.subtracting(grade3))    // 차집합 : 4학년에 새로 들은 과목들    @ ["컴퓨터구조", "인공지능"]
+print(grade4.union(grade3))    // 합집합 : 모든 수강 과목    @ ["운영체제", "컴퓨터구조", "데이터베이스", "인공지능", "미적분"]
+print(grade4.symmetricDifference(grade3))    // 여집합(XOR) : 재수강이 아닌 과목들    @ ["컴퓨터구조", "인공지능", "미적분"]
+```
+
+### (4) Dictionary : Key와 Value의 쌍으로 데이터를 저장하는 사전구조
+- Python의 Dictionary와 거의 동일하다.
+- 덧셈 연산자로 값을 추가하는 것이 아니라 새로운 Key에 Value를 대입함으로써 추가한다.
+
+```Swift
+var animals:[String : Int] = ["cat" : 4, "dog" : 4, "human" : 2, "spider" : 8]
+
+animals["ant"] = 6    // 값 추가
+print(animals["human"])    // @ 2
+```
+
+- Key들과 Value들을 Array형태로 저장할 수 있다.
+
+``` Swift
+// Array 형태로 저장
+let animalNames = [String](animals.keys)
+let legs = [Int](animals.values)
+print(animalNames)    // @ ["ant", "cat", "dog", "human"]
+```
 
 ---
 
