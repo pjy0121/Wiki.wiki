@@ -179,7 +179,7 @@ print(infos)
 ---
 
 
-4. Optional
+## 4. Optional
 : nil값을 가질 수 있는 변수
 - 컬렉션 타입을 포함한 Swift 내의 모든 타입의 변수는 값을 가지지 않을 수 있고 이 경우 nil 값을 가진다.
 - nil 값을 부여하기 위해서는 Optional 변수로 선언되어야 한다.
