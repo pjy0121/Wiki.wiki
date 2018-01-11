@@ -12,7 +12,7 @@
 
 [3. 흐름제어](#3-흐름제어flow-control)
 
-[4.](#)
+[4. Optional](#4-optional)
 
 [6. 기타](#6-기타)
 - [typealias](#typealias--사용자-정의-데이터-타입)
@@ -175,6 +175,19 @@ for(animal, legs) in animals    // Tuple 형태로 참조
 print(infos)
 // @ [("human", 2, "사람"), ("spider", 8, "곤충"), ("ant", 6, "곤충"), ("cat", 4, "동물"), ("dog", 4, "동물")]
 ```
+
+---
+
+
+4. Optional
+: nil값을 가질 수 있는 변수
+- 컬렉션 타입을 포함한 Swift 내의 모든 타입의 변수는 값을 가지지 않을 수 있고 이 경우 nil 값을 가진다.
+- nil 값을 부여하기 위해서는 Optional 변수로 선언되어야 한다.
+- Optional 변수를 선언할 때는 변수의 타입 뒤에 ? 를 붙여준다.
+
+
+
+---
 
 ### typealias : 사용자 정의 데이터 타입
 - C언어의 typedef와 유사하다.
