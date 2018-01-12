@@ -186,14 +186,17 @@ print(infos)
 - Optional 변수를 선언할 때는 변수의 타입 뒤에 ? 를 붙여준다.
 
 ```Swift
-name = "장동권"
-age:Int? = nil    // Optional 정수로 선언
-// age = nil        // 에러
-// age:Int = nil    // 에러 
-hobby:[String]? = nil    // Optional 문자열 Array 선언
+let name = "장동권"
+var age:Int? = nil    // Optional 정수로 선언
+// var age = nil        // 에러
+// var age:Int = nil    // 에러
+var hobby:[String]? = nil    // Optional 문자열 Array 선언
 ```
 
+```Swift
+age = 34
 
+print(\(hobby)
 ---
 
 ### typealias : 사용자 정의 데이터 타입
