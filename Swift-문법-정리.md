@@ -242,17 +242,17 @@ if let theAge = age, theHobby = hobby {
 : if let(혹은 if var)문을 중첩시켜야 할 때 코드가 길어지게 되므로 사용하거나 if let문 안에 있는 변수의 값을 확신해줘야 하는 상황에 사용한다.
 
 예를 들어, 위의 예제에서 hobby.count를 바로 Optional Binding해주려고 하면 에러가 난다.
-위의 예제는 다음과 같이 수정할 수 있다.
+위의 예제의 일부를 다음과 같이 쓸 수 있다.
 ```Swift
 if let theHobby = hobby {
     if let theHobbyCount:Int = theHobby.count {
-        print("\(theHobbyCount)개의 취미")
+        print("\(theHobbyCount)개의 취미")    // @ 2개의 취미
     }
 }
 
 // Optional Changing
 if let theHobbyCount = hobby?.count {
-    print("\(theHobbyCount)개의 취미")
+    print("\(theHobbyCount)개의 취미")    // @ 2개의 취미
 }
 ```
 
@@ -272,6 +272,34 @@ age = 34
 hobby = ["독서", "게임"]
 
 print("\(age)세 \(name)씨는 \(hobby.count)개의 취미를 가지고 있다.")    // @ 34세 장동권씨는 2개의 취미를 가지고 있다.
+```
+
+극단적인 예를 들면 다음과 같다.
+```Swift
+class Human {
+    var name:String? = nil
+    var age:Int? = nil
+    var body:(weight:String, height:String)? = nil
+}
+
+var park:Human = {name:"박지용", age:26, body:("62", "173")}
+
+// 중첩 Optional Binding
+if let home = paul.residence {
+    if let postalAddress = home.address{
+        if let building = postalAddress.buildingNumber{
+            if let convertedNumber = building.toInt(){
+                println("building number of paul is \(convertedNumber)")
+            }
+         }
+     }
+}
+ 
+// Optional Chaining
+if let addressNumber = paul.residence?.address?.buildingNumber?.toInt(){
+ 
+    println("building number of paul is \(addressNumber)")</pre>
+}
 ```
 
 ---
