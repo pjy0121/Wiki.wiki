@@ -15,7 +15,8 @@
 [4. Optional](#4-optional)
 - [Force Unwrapping](#1-force-unwrapping사용-시-)
 - [Optional Binding](#2-optional-bindingif-let-if-var)
-- [Implicitly Unwrapped Optional](#3-implicitly-unwrapped-optional선언-시-)
+- [Optional Changing](#3-optional-changing사용-시-)
+- [Implicitly Unwrapped Optional](#4-implicitly-unwrapped-optional선언-시-)
 
 [6. 기타](#6-기타)
 - [typealias](#typealias--사용자-정의-데이터-타입)
@@ -236,7 +237,27 @@ if let theAge = age, theHobby = hobby {
 ```
 
 
-### (3) Implicitly Unwrapped Optional(선언 시 !)
+### (3) Optional Changing(사용 시 ?)
+
+: if let(혹은 if var)문을 중첩시켜야 할 때 코드가 길어지게 되므로 사용하거나 if let문 안에 있는 변수의 값을 확신해줘야 하는 상황에 사용한다.
+
+예를 들어, 위의 예제에서 hobby.count를 바로 Optional Binding해주려고 하면 에러가 난다.
+위의 예제는 다음과 같이 수정할 수 있다.
+```Swift
+if let theHobby = hobby {
+    if let theHobbyCount:Int = theHobby.count {
+        print("\(theHobbyCount)개의 취미")
+    }
+}
+
+// Optional Changing
+if let theHobbyCount:Int = hobby?.count {
+    print("\(theHobbyCount)개의 취미")
+}
+```
+
+
+### (4) Implicitly Unwrapped Optional(선언 시 !)
 
 : 선언 시에만 nil값을 갖고 그 다음부터는 항상 값을 가질 것이 확실한 Optional 변수를 선언할 때 변수 타입 뒤에 ?가 아닌 !를 붙여줌으로써 Optional 변수가 아닌 것처럼 사용할 수 있다.
 
