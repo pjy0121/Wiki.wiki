@@ -13,6 +13,9 @@
 [3. 흐름제어](#3-흐름제어flow-control)
 
 [4. Optional](#4-optional)
+- [Force Unwrapping](#1-force-unwrapping사용-시-)
+- [Optional Binding](#2-optional-bindingif-let-if-var)
+- [Implicitly Unwrapped Optional](#3-implicitly-unwrapped-optional선언-시-)
 
 [6. 기타](#6-기타)
 - [typealias](#typealias--사용자-정의-데이터-타입)
@@ -68,10 +71,10 @@ let endHour = end.h
 - 선언 시 반드시 초기화 해줘야 한다. 값이 없을 경우 빈 Array로 초기화
 - 다음과 같은 두 가지 선언 방식이 있다.
 
-```Swift
-var array1:[Int] = [1, 2, 3]
-var array2:Array<Int> = []
-```
+    ```Swift
+    var array1:[Int] = [1, 2, 3]
+    var array2:Array<Int> = []
+    ```
 
 - 다른 배열을 더해주거나 append 함수를 통해 기존 배열에 원소를 추가할 수 있다.
 - insert 함수를 이용해 특정 인덱스에 원소를 추가할 수 있다.
@@ -140,8 +143,8 @@ print(animalNames)    // @ ["ant", "cat", "dog", "human"]
 
 ## 3. 흐름제어(Flow Control)
 - if문, switch문, for문
-- C언어와 매우 흡사하기 때문에 Tuple과 Array, Dictionary를 활용한 예제로 대체한다.
 
+C언어와 매우 흡사하기 때문에 Tuple과 Array, Dictionary를 활용한 예제로 대체한다.
 ```Swift
 var animals:[String : Int] = ["cat" : 4, "dog" : 4, "human" : 2, "spider" : 8]
 animals["ant"] = 6    // 값 추가
@@ -193,10 +196,63 @@ var age:Int? = nil    // Optional 정수로 선언
 var hobby:[String]? = nil    // Optional 문자열 Array 선언
 ```
 
+Optional 변수를 선언했지만 다음과 같이 사용하려면 에러가 난다.
 ```Swift
 age = 34
+hobby = ["독서", "게임"]
+print("\(age)세 \(name)씨는 \(hobby.count)개의 취미를 가지고 있다.")    // 에러
+```
+age는 nil값을 가질 수 있으나 34라는 값을 가지고 있으므로 Optional(34) 라고 출력되지만<br>
+hobby가 nil값을 가질 수 있으므로 hobby.count는 아예 존재하지 않을 수 있다. 따라서 에러가 난다.
 
-print(\(hobby)
+따라서 Optional 변수를 사용하기 위해서는 다음의 3가지 방법을 이용해야 한다.
+
+### (1) Force Unwrapping(사용 시 !)
+
+: 해당 Optional 변수에 값이 존재함을 확신할 수 있을 때 사용한다. 해당 Optional 변수 뒤에 !를 붙여 사용한다.
+
+!를 썼는데 값이 존재하지 않으면 크래쉬가 나고 값이 존재함을 확신시켜주기 위해서 if문을 이용하곤 한다.<br>
+위의 예제는 다음과 같이 수정할 수 있다.
+```Swift
+// Force Unwrapping
+if age != nil && hobby != nil {
+    print("\(age!)세 \(name)씨는 \(hobby!.count)개의 취미를 가지고 있다.")    // @ 34세 장동권씨는 2개의 취미를 가지고 있다.
+}
+```
+!를 많이 사용하면 프로그램의 안정성이 낮으므로 최대한 사용을 자제하는 것이 좋다.
+
+
+### (2) Optional Binding(if let, if var)
+
+: Optional 변수를 Optional이 아닌 변수나 상수에 일시적으로 복사하여 Optional이 아닌 상태로 만들어서 사용한다.
+
+if let이나 if var를 사용하면 해당 Optional 변수에 값이 존재할 때만 새로운 변수나 상수에 복사된다.<br>
+위의 예제는 다음과 같이 수정할 수 있다.
+```Swift
+// Optional Binding
+if let theAge = age, theHobby = hobby {
+    print("\(theAge)세 \(name)씨는 \(theHobby.count)개의 취미를 가지고 있다.")    // @ 34세 장동권씨는 2개의 취미를 가지고 있다.
+}
+```
+
+
+### (3) Implicitly Unwrapped Optional(선언 시 !)
+
+: 선언 시에만 nil값을 갖고 그 다음부터는 항상 값을 가질 것이 확실한 Optional 변수를 선언할 때 변수 타입 뒤에 ?가 아닌 !를 붙여줌으로써 Optional 변수가 아닌 것처럼 사용할 수 있다.
+
+위의 예제에서 age와 hobby는 프로그램 시작 시부터 들어갈 값을 알고 있는 변수들이므로 다음과 같이 선언할 수 있다.
+```Swift
+// implicitly Unwrapped Optional
+let name = "장동권"
+var age:Int! = nil
+var hobby:[String]! = nil
+
+age = 34
+hobby = ["독서", "게임"]
+
+print("\(age)세 \(name)씨는 \(hobby.count)개의 취미를 가지고 있다.")    // @ 34세 장동권씨는 2개의 취미를 가지고 있다.
+```
+
 ---
 
 ### typealias : 사용자 정의 데이터 타입
