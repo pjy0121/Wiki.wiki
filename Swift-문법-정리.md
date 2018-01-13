@@ -251,7 +251,7 @@ if let theHobby = hobby {
 }
 
 // Optional Changing
-if let theHobbyCount:Int = hobby?.count {
+if let theHobbyCount = hobby?.count {
     print("\(theHobbyCount)개의 취미")
 }
 ```
