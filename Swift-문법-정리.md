@@ -281,7 +281,7 @@ if let theHobbyCount = hobby?.count {
 ```Swift
 // 학생 클래스
 class Student {
-    var name:String!    // 이름은 instance 생성 시에 반드시 초기화해 줄 것(Implicitly Unwrapped Optional)
+    var name:String!    // 이름은 instance 생성 시 초기화해 줄 것(Implicitly Unwrapped Optional)
     var age:Int?
     var body:(weight:Double?, height:Double?)?
     var university:(college:(major:(year:Int?, name:String?)?, name:String?)?, name:String)?
