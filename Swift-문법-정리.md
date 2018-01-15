@@ -14,9 +14,9 @@
 
 [4. Optional](#4-optional)
 - [Force Unwrapping](#1-force-unwrapping사용-시-)
-- [Optional Binding](#2-optional-bindingif-let-if-var)
-- [Optional Changing](#3-optional-changing사용-시-)
-- [Implicitly Unwrapped Optional](#4-implicitly-unwrapped-optional선언-시-)
+- [Implicitly Unwrapped Optional](#2-implicitly-unwrapped-optional선언-시-)
+- [Optional Binding](#3-optional-bindingif-let-if-var)
+- [Optional Changing](#4-optional-changing사용-시-)
 
 [6. 기타](#6-기타)
 - [typealias](#typealias--사용자-정의-데이터-타입)
@@ -223,7 +223,25 @@ if age != nil && hobby != nil {
 !를 많이 사용하면 프로그램의 안정성이 낮으므로 최대한 사용을 자제하는 것이 좋다.
 
 
-### (2) Optional Binding(if let, if var)
+### (2) Implicitly Unwrapped Optional(선언 시 !)
+
+: 선언 시에만 nil값을 갖고 그 다음부터는 항상 값을 가질 것이 확실한 Optional 변수를 선언할 때 변수 타입 뒤에 ?가 아닌 !를 붙여줌으로써 Optional 변수가 아닌 것처럼 사용할 수 있다.
+
+앞의 예제에서 age와 hobby는 프로그램 시작 시부터 들어갈 값을 알고 있는 변수들이므로 다음과 같이 선언할 수 있다.
+```Swift
+// implicitly Unwrapped Optional
+let name = "장동권"
+var age:Int! = nil
+var hobby:[String]! = nil
+
+age = 34
+hobby = ["독서", "게임"]
+
+print("\(age)세 \(name)씨는 \(hobby.count)개의 취미를 가지고 있다.")    // @ 34세 장동권씨는 2개의 취미를 가지고 있다.
+```
+
+
+### (3) Optional Binding(if let, if var)
 
 : Optional 변수를 Optional이 아닌 변수나 상수에 일시적으로 복사하여 Optional이 아닌 상태로 만들어서 사용한다.
 
@@ -237,9 +255,9 @@ if let theAge = age, theHobby = hobby {
 ```
 
 
-### (3) Optional Changing(사용 시 ?)
+### (4) Optional Changing(사용 시 ?)
 
-: if let(혹은 if var)문을 중첩시켜야 할 때 코드가 길어지게 되므로 사용하거나 if let문 안에 있는 변수의 값을 확신해줘야 하는 상황에 사용한다.
+: if let(혹은 if var)문을 여러 번 중첩시켜야 할 때 사용하거나 if let문 안에 있는 변수의 값을 확신해줘야 하는 상황에 사용한다.
 
 예를 들어, 위의 예제에서 hobby.count를 바로 Optional Binding해주려고 하면 에러가 난다.
 위의 예제의 일부를 다음과 같이 쓸 수 있다.
@@ -249,56 +267,54 @@ if let theHobby = hobby {
         print("\(theHobbyCount)개의 취미")    // @ 2개의 취미
     }
 }
+```
 
+이를 Optional Changing을 사용하여 다음과 같이 바꿀 수 있다.
+```Swift
 // Optional Changing
 if let theHobbyCount = hobby?.count {
     print("\(theHobbyCount)개의 취미")    // @ 2개의 취미
 }
 ```
 
-
-### (4) Implicitly Unwrapped Optional(선언 시 !)
-
-: 선언 시에만 nil값을 갖고 그 다음부터는 항상 값을 가질 것이 확실한 Optional 변수를 선언할 때 변수 타입 뒤에 ?가 아닌 !를 붙여줌으로써 Optional 변수가 아닌 것처럼 사용할 수 있다.
-
-위의 예제에서 age와 hobby는 프로그램 시작 시부터 들어갈 값을 알고 있는 변수들이므로 다음과 같이 선언할 수 있다.
+또한 극단적인 중첩문의 예로 다음과 같은 상황을 가정해보자.(뒤에서 나오는 class 개념을 이용)<br>
 ```Swift
-// implicitly Unwrapped Optional
-let name = "장동권"
-var age:Int! = nil
-var hobby:[String]! = nil
+// 학생 클래스
+class Student {
+    var name:String!    // 이름은 instance 생성 시에 반드시 초기화해 줄 것(Implicitly Unwrapped Optional)
+    var age:Int?
+    var body:(weight:Double?, height:Double?)?
+    var university:(college:(major:(year:Int?, name:String?)?, name:String?)?, name:String)?
+}
 
-age = 34
-hobby = ["독서", "게임"]
-
-print("\(age)세 \(name)씨는 \(hobby.count)개의 취미를 가지고 있다.")    // @ 34세 장동권씨는 2개의 취미를 가지고 있다.
+// 서울대학교 공과대학 컴퓨터공학과 4학년에 재학 중인 학생 gam
+var gam:Student = Student()
+gam.name = "감동원"
+gam.age = 23
+gam.body = (177.3, 70.6)
+gam.university = (((4, "컴퓨터공학과"), "공과대학"), "서울대학교")
 ```
 
-극단적인 예를 들면 다음과 같다.
+이 학생이 몇 학년인지를 알아보기 위해 Optional Binding을 이용한다면 다음과 같이 될 것이다.
 ```Swift
-class Human {
-    var name:String? = nil
-    var age:Int? = nil
-    var body:(weight:String, height:String)? = nil
-}
-
-var park:Human = {name:"박지용", age:26, body:("62", "173")}
-
 // 중첩 Optional Binding
-if let home = paul.residence {
-    if let postalAddress = home.address{
-        if let building = postalAddress.buildingNumber{
-            if let convertedNumber = building.toInt(){
-                println("building number of paul is \(convertedNumber)")
+if let university = gam.university {
+    if let college = university.college {
+        if let major = college.major {
+            if let year = major.year {
+                print("\(gam.name)학생은 \(year)학년이다.")    // @ 감동원학생은 4학년이다.
             }
-         }
-     }
+        }
+    }
 }
- 
+```
+
+하지만 코드가 너무 길어지고 if let이 지나치게 많이 사용된다.<br>
+이 경우 Optional Changing을 사용하여 간결하게 나타낼 수 있다.
+```Swift
 // Optional Chaining
-if let addressNumber = paul.residence?.address?.buildingNumber?.toInt(){
- 
-    println("building number of paul is \(addressNumber)")</pre>
+if let year = gam.university?.college?.major?.year {
+    print("\(gam.name)학생은 \(year)학년이다.")    // @ 감동원학생은 4학년이다.
 }
 ```
 
