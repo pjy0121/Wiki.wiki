@@ -12,13 +12,17 @@
 
 [3. 흐름제어](#3-흐름제어flow-control)
 
-[4. Optional](#4-optional)
+[4. 함수](#4-함수function)
+
+[5. Optional](#5-optional)
 - [Force Unwrapping](#1-force-unwrapping사용-시-)
 - [Implicitly Unwrapped Optional](#2-implicitly-unwrapped-optional선언-시-)
 - [Optional Binding](#3-optional-bindingif-let-if-var)
-- [Optional Changing](#4-optional-changing사용-시-)
+- [Optional Chaining](#4-optional-chaining사용-시-)
 
-[6. 기타](#6-기타)
+[6. 구조체와 클래스](#6-구조체와-클래스structure--class)
+
+[10. 기타](#10-기타)
 - [typealias](#typealias--사용자-정의-데이터-타입)
 
 ---
@@ -182,8 +186,57 @@ print(infos)
 
 ---
 
+## 4. 함수(Function)
 
-## 4. Optional
+- 함수의 선언
+```Swift
+func 함수이름(매개변수1:Type, 매개변수2:Type, ...) -> return Type {
+    내용
+}
+```
+
+ex1) return type이 있는 함수
+```Swift
+// 평균, 분산, 표준편차 구하기
+typealias Statistics = (mean:Double, variance:Double, std_dev:Double)
+
+func calculator(distribution:[Double]) -> Statistics {
+    var mean = 0.0, variance = 0.0, std_dev = 0.0
+
+    for value in distribution {
+        mean += value
+    }
+    mean = mean / Double(distribution.count)
+
+    for value in distribution {
+        variance += (value - mean) * (value - mean)
+    }
+    variance = variance / Double(distribution.count)
+    std_dev = variance.squareRoot()
+
+    return (mean, variance, std_dev)
+}
+
+let distribution1 = [1.3, 2.0, 2.3, 6.2, 3.6, 4.1, 1.7, 3.8]
+var record1:Statistics = calculator(distribution1)
+print(record1)    // @ (3.125, 2.2993750000000004, 1.5163690184120752)
+```
+
+ex2) return type이 없는(void인) 함수<br>
+: -> Void 를 써줘도 되고 생략해도 된다.
+```Swift
+// 덧셈
+func add(op1:Int, op2:Int) {
+    let result = op1 + op2
+    print("결과 : ", result)
+}
+
+add(1, 2)    // @ 결과 : 3
+```
+
+---
+
+## 5. Optional
 : 프로그램의 안정성을 위해 nil값을 가질 수 있는 변수들을 특별하게 관리한다.
 - 컬렉션 타입을 포함한 Swift 내의 모든 타입의 변수는 값을 가지지 않을 수 있고 이 경우 nil 값을 가진다.
 - nil 값을 부여하기 위해서는 Optional 변수로 선언되어야 한다.
@@ -255,9 +308,9 @@ if let theAge = age, theHobby = hobby {
 ```
 
 
-### (4) Optional Changing(사용 시 ?)
+### (4) Optional Chaining(사용 시 ?)
 
-: if let(혹은 if var)문을 여러 번 중첩시켜야 할 때 사용하거나 if let문 안에 있는 변수의 값을 확신해줘야 하는 상황에 사용한다.
+: if let(혹은 if var)문을 여러 번 중첩시켜야 할 때 사용하거나 하위 개념에 대한 접근을 위해 특정 Optional 변수의 값을 확신해줘야 하는 상황에 사용한다.
 
 예를 들어, 위의 예제에서 hobby.count를 바로 Optional Binding해주려고 하면 에러가 난다.
 위의 예제의 일부를 다음과 같이 쓸 수 있다.
@@ -269,9 +322,9 @@ if let theHobby = hobby {
 }
 ```
 
-이를 Optional Changing을 사용하여 다음과 같이 바꿀 수 있다.
+이를 Optional Chaining을 사용하여 다음과 같이 바꿀 수 있다.
 ```Swift
-// Optional Changing
+// Optional Chaining
 if let theHobbyCount = hobby?.count {
     print("\(theHobbyCount)개의 취미")    // @ 2개의 취미
 }
@@ -310,7 +363,7 @@ if let university = gam.university {
 ```
 
 하지만 코드가 너무 길어지고 if let이 지나치게 많이 사용된다.<br>
-이 경우 Optional Changing을 사용하여 간결하게 나타낼 수 있다.
+이 경우 Optional Chaining을 사용하여 간결하게 나타낼 수 있다.
 ```Swift
 // Optional Chaining
 if let year = gam.university?.college?.major?.year {
@@ -319,6 +372,41 @@ if let year = gam.university?.college?.major?.year {
 ```
 
 ---
+
+## 6. 구조체와 클래스(Structure & Class)
+- 구조체(Structure) : 구조체의 instance는 call by value로 동작한다.<br>
+    즉, 해당 instance를 복사한 다른 곳에서 값을 바꿔도 원래 값은 바뀌지 않는다.
+- 클래스(Class) : 클래스의 instance(= object)는 call by reference로 동작한다.<br>
+    즉, 해당 instance를 참조하는 다른 곳에서 값을 바꾸면 값이 바뀐다.
+
+- 구조체의 선언
+```Swift
+struct movie {
+    let name:String 
+    let director:String
+    var playdate:String?
+    var audience:Int?
+}
+```
+
+- 클래스의 선언
+```Swift
+class movie {
+    let name:String 
+    let director:String
+    var playdate:String?
+    var audience:Int?
+}
+```
+
+- Initialization
+: 다른 언어와 마찬가지로 기본 생성자는 자동으로 생성되며, 다른 생성자를 만들어 줄 경우 기본 생성자가 생성되지 않는다.
+생성자는 init()으로 생성한다.
+property(속성)에 따라 Overloading 할 수 있다. 즉, C++이나 Java와는 다르게 동일한 매개변수 Type을 갖는 생성자를 여러 개 만들 수 있다.
+
+---
+
+## 10. 기타
 
 ### typealias : 사용자 정의 데이터 타입
 - C언어의 typedef와 유사하다.
