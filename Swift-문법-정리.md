@@ -21,6 +21,9 @@
 - [Optional Chaining](#4-optional-chaining사용-시-)
 
 [6. 구조체와 클래스](#6-구조체와-클래스structure--class)
+- [차이점](#1-차이점)
+- [초기화](#2-초기화initialization)
+- [상속](#3-상속inheritance)
 
 [10. 기타](#10-기타)
 - [typealias](#typealias--사용자-정의-데이터-타입)
@@ -374,35 +377,91 @@ if let year = gam.university?.college?.major?.year {
 ---
 
 ## 6. 구조체와 클래스(Structure & Class)
+### (1) 차이점
 - 구조체(Structure) : 구조체의 instance는 call by value로 동작한다.<br>
     즉, 해당 instance를 복사한 다른 곳에서 값을 바꿔도 원래 값은 바뀌지 않는다.
 - 클래스(Class) : 클래스의 instance(= object)는 call by reference로 동작한다.<br>
     즉, 해당 instance를 참조하는 다른 곳에서 값을 바꾸면 값이 바뀐다.
 
-- 구조체의 선언
+### (2) 초기화(Initialization)
+: C++이나 Java 등과 마찬가지로 기본 생성자는 자동으로 생성되며, 다른 생성자를 만들어 줄 경우 기본 생성자가 생성되지 않는다.<br>
+하지만 property(속성, 프로퍼티)에 따라 오버로딩할 수 있으므로 동일한 매개변수 Type을 갖는 생성자를 여러 개 만들 수 있다.
+생성자(혹은 초기화 구문)는 init() 메소드로 생성하며 이는 초기화 공간이기 때문에 구조체 안에서도 사용 가능하다.
+
+- 구조체 정의
 ```Swift
-struct movie {
-    let name:String 
-    let director:String
-    var playdate:String?
-    var audience:Int?
+struct GirlGroup {
+    var teamName:String
+    let entertainment:String
+    var debut:String?
+    var members:Int?
 }
 ```
 
-- 클래스의 선언
+구조체를 정의할 때는 Optional이 아닌 멤버변수도 선언 시에 초기화해줄 수 있지만 클래스를 정의할 때는 Optional도 아니고 초기값도 주지 않은 멤버변수가 있을 경우 에러가 난다. 따라서 초기값을 주거나 생성자를 만들어준다.
+> ↑ 개인적으로 Swift를 사용하면서 가장 불편한 점
+
+- 클래스의 정의
 ```Swift
-class movie {
-    let name:String 
-    let director:String
-    var playdate:String?
-    var audience:Int?
+class BoyGroup {
+    var teamName:String
+    let entertainment:String
+    var debut:String?
+    var members:Int?
+    
+    init(teamName:String, entertainment:String) {
+        self.teamName = teamName
+        self.entertainment = entertainment
+    }
+
+    // convenience init 메소드로 앞서 생성한 생성자를 호출할 수 있다.
+    convenience init(_ teamName:String, _ entertainment:String, _ members:Int) {
+        self.init(teamName: teamName, entertainment: entertainment)
+        self.members = members
+    }
 }
 ```
+두 번째 생성자처럼 _를 앞에 붙여주면 다음과 같이 프로퍼티를 써주지 않고 순서에 맞춰 값을 넣어 인스턴스를 생성할 수 있다.
+```Swift
+let eco = BoyGroup("엑소", "SM 엔터테인먼트", 12)
+```
 
-- Initialization
-: 다른 언어와 마찬가지로 기본 생성자는 자동으로 생성되며, 다른 생성자를 만들어 줄 경우 기본 생성자가 생성되지 않는다.
-생성자는 init()으로 생성한다.
-property(속성)에 따라 Overloading 할 수 있다. 즉, C++이나 Java와는 다르게 동일한 매개변수 Type을 갖는 생성자를 여러 개 만들 수 있다.
+- 인스턴스 선언 : 각 프로퍼티들을 명시해주더라도 선언 순서와 선후 관계를 맞춰야한다.
+
+구조체 인스턴스는 let으로 선언 시 안의 값을 변경할 수 없지만 클래스 인스턴스는 가능하다.
+```Swift
+// 구조체
+let twice = GirlGroup(teamName: "트와이스", entertainment: "JYP 엔터테인먼트", debut: nil, members: 9)
+// twice.debut = "15.10.20"    // 에러
+
+// 클래스
+let bts = BoyGroup(teamName: "방탄소년단", entertainment: "빅히트 엔터테인먼트")
+bts.members = 7
+```
+
+위에서 이야기했듯이, 다른 변수에 instance를 넣어줄 때<br>
+구조체의 인스턴스인 twice의 경우 call by value, 즉, 할당되는 시점에 상태로 '복사'가 이루어지며,<br>
+클래스의 인스턴스인 bts의 경우 call by reference이기 때문에 같은 주소를 공유하는 '참조'가 된다.<br>
+다음 예를 보자.
+```Swift
+var myFavoriteGroup:(girl:GirlGroup, boy:BoyGroup) = (twice, bts)
+myFavoriteGroup.girl.teamName = "트와언냐들"
+myFavoriteGroup.boy.teamName = "방탄오빠들"
+
+print(twice.teamName)    // @ "트와이스"
+print(bts.teamName)    // @ "방탄오빠들"
+```
+girl에서 변경한 값은 twice에 반영되지 않았고<br>
+boy에서 변경한 값은 bts에 반영되는 것을 볼 수 있다. 즉, 복사가 아니라 참조인 것이다.
+
+> Object(클래스의 인스턴스)는 참조된다고 기억하면 쉽다.
+
+### (3) 상속(Inheritance)
+
+
+---
+
+## 7.  
 
 ---
 
