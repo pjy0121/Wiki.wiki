@@ -482,33 +482,3 @@ let sleepHour = sleep.end.h - sleep.start.h
 print("I slept for \(sleepHour) hours.")    // @ I slept for 8 hours.
 // print("I slept for", sleepHour, "hours.") 와 동일
 ```
-
-var datas:[String:String] = ["니코마코스 윤리학":"아리스토텔레스", "데일카네기 인간관계론":"데일 카네기"]
-
-func sortTitleAscending(dict:[String:String]) -> [String:String] {
-    return dict.keys.sort(<)
-}
-
-func sortTitleDescending(dict:[String:String]) -> [String:String] {
-    return dict.keys.sort(>)
-}
-
-func sortDescriptionAscending(dict:[String:String]) -> [String:String] {
-    return dict.values.sort(<)
-}
-
-func sortDescriptionDescending(dict:[String:String]) -> [String:String] {
-    return dict.values.sort(>)
-}
-
-func selectSorting(selectedSorting:String) -> ([String:String]) -> [String:String] {
-    switch selectedSorting {
-    case "제목 내림차순": return sortTitleDescending
-    case "내용 오름차순": return sortDescriptionDescending
-    case "내용 내림차순": return sortDescriptionAscending
-    default: return sortTitleAscending
-    }
-}
-
-let selectedSorting = "제목 내림차순"
-datas = selectSorting(selectedSorting)(datas)
