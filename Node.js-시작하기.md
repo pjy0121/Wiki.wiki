@@ -48,7 +48,7 @@ var server = app.listen(app.get('port'), function() {
 });
 ```
 다음으로 package.js 파일의 "scripts"의 "start" 프로퍼티를 "node app.js"로 바꿔준다.
-이렇게 하면 ```npm start```를 통해 프로젝트를 실행하면<br>
+이렇게 하면 프로젝트를 실행하면<br>
 ```node app.js```를 한 것과 같은 효과를 얻는다.
 
 
