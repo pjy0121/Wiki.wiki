@@ -22,7 +22,7 @@ express --ejs --css sass --git
 이 dependency들은 웹페이지를 만들 때 사용자들이 공통적으로 필요로하는 것들을 express가 package.json에 알아서 추가해 준 것들이다.<br>
 다음 명령어를 입력하면 서버가 열린다. DEBUG를 하는 이유는 연결된 포트 번호를 알려주기 때문이다.
 ```
-DEBUG=node:* npm start
+npm start
 ```
 브라우저에서 http://localhost:3000 으로 들어가보면 확인할 수 있다.
 
