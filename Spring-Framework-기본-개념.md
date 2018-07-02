@@ -1,3 +1,8 @@
+Spring framework가 제공해줄 수 있는 것들
+: Spring Boot offers a fast way to build applications. It looks at your classpath and at beans you have configured, makes reasonable assumptions about what you’re missing, and adds it. With Spring Boot you can focus more on business features and less on infrastructure.
+
+: Spring Boot doesn’t generate code or make edits to your files. Instead, when you start up your application, Spring Boot dynamically wires up beans and settings and applies them to your application context.
+
 1. DI(Dependency Injection, 의존성 주입)
 
 어떤 객체를 만들기 위해서는 다른 객체를 부품으로 사용해야할 수가 있다.
