@@ -14,3 +14,7 @@ The main() method uses Spring Boot’s SpringApplication.run() method to launch 
 - **외부에서 B, C 객체를 생성한 후 setter메소드나 A 객체의 생성자를 통하여 A에 집어넣어 줄 경우 의존성을 외부에서 주입한다고 한다.**
 
 Spring에서는 후자를 채택하고 있으며 이를 DI라고 한다.
+
+2. IoC(Inversion of Control, 제어 역행)
+
+3. AOP(Aspect-Oriented Programming, 관점 지향 프로그래밍)
