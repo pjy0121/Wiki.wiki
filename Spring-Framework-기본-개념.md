@@ -3,6 +3,8 @@ Spring Boot가 제공해줄 수 있는 것들
 
 : Spring Boot doesn’t generate code or make edits to your files. Instead, when you start up your application, Spring Boot dynamically wires up beans and settings and applies them to your application context.
 
+The main() method uses Spring Boot’s SpringApplication.run() method to launch an application. Did you notice that there wasn’t a single line of XML? No web.xml file either. This web application is 100% pure Java and you didn’t have to deal with configuring any plumbing or infrastructure.
+
 1. DI(Dependency Injection, 의존성 주입)
 
 어떤 객체를 만들기 위해서는 다른 객체를 부품으로 사용해야할 수가 있다.
