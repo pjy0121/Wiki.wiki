@@ -1,3 +1,5 @@
+### 1. MVC 패턴
+
 Spring Boot가 제공해줄 수 있는 것들
 : Spring Boot offers a fast way to build applications. It looks at your classpath and at beans you have configured, makes reasonable assumptions about what you’re missing, and adds it. With Spring Boot you can focus more on business features and less on infrastructure.
 
