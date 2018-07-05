@@ -1,9 +1,9 @@
 ## 1. MVC 패턴
 : 하나의 어플리케이션을 Model, View, Controller로 분리시킨 디자인 패턴
 
-Model : 클래스로 정의한, 어떤 정보를 담고 있는 객체(or POJO)<br>
-View : Model에 들어가있는 데이터가 UI에 나타나게 하는 것과 관련된 코드(HTML, xml 등)<br>
-Controller : Model 객체에 대한 데이터 플로우 컨트롤, 데이터 플로우 과정에서 데이터가 바뀔 때마다 View를 업데이트<br>
+**Model** : 클래스로 정의한, 어떤 정보를 담고 있는 객체(or POJO)<br>
+**View** : Model에 들어가있는 데이터가 UI에 나타나게 하는 것과 관련된 코드(HTML, xml 등)<br>
+**Controller** : Model 객체에 대한 데이터 플로우 컨트롤, 데이터 플로우 과정에서 데이터가 바뀔 때마다 View를 업데이트<br>
 
 Controller는 Model이 담고 있는 정보를 조작하고, 바뀐 내용으로 View를 업데이트 한다.
 1. 사용자는 어플리케이션의 View를 보고 해당 뷰의 인터페이스(UI)를 통해 원하는 명령을 내린다.
