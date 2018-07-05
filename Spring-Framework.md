@@ -1,4 +1,17 @@
-### 1. MVC 패턴
+## 1. MVC 패턴
+: 하나의 어플리케이션을 Model, View, Controller로 분리시킨 디자인 패턴
+
+Model : 클래스로 정의한, 어떤 정보를 담고 있는 객체(or POJO)<br>
+View : Model에 들어가있는 데이터가 UI에 나타나게 하는 것과 관련된 코드(HTML, xml 등)<br>
+Controller : Model 객체에 대한 데이터 플로우 컨트롤, 데이터 플로우 과정에서 데이터가 바뀔 때마다 View를 업데이트<br>
+
+Controller는 Model이 담고 있는 정보를 조작하고, 바뀐 내용으로 View를 업데이트 한다.
+1. 사용자는 어플리케이션의 View를 보고 해당 뷰의 인터페이스(UI)를 통해 원하는 명령을 내린다.
+2. 이 명령을 해당 인터페이스와 연결된 Controller 객체가 받아 수행한다.
+(명령을 내리는 행위는 Controller 객체의 필드 메소드를 호출하는 행위이다. Controller는 Model 객체와 View 객체를
+각각 필드로 갖고 있고, 해당 객체를 변화시키는 로직을 필드 메소드 안에서 호출한다.)
+3. Controller는 Model이 갖고 있는 데이터를 변화시키고 새로운 View를 만든다.
+5. 사용자가 새로운 View를 보게 된다.
 
 Spring Boot가 제공해줄 수 있는 것들
 : Spring Boot offers a fast way to build applications. It looks at your classpath and at beans you have configured, makes reasonable assumptions about what you’re missing, and adds it. With Spring Boot you can focus more on business features and less on infrastructure.
