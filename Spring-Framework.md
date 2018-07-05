@@ -14,7 +14,7 @@
 4. 사용자가 새로운 View를 보게 된다.
 
 ## 2. Spring Boot
-: Spring framework의 여러 Dependency 추가 및 프로젝트 환경 세팅 등 설정을 간편하게 해주는 도구
+: Spring framework의 여러 Dependency 추가 및 프로젝트 환경설정 등을 간편하게 해주는 도구
 
 Spring Boot가 제공해줄 수 있는 것들
 : Spring Boot offers a fast way to build applications. It looks at your classpath and at beans you have configured, makes reasonable assumptions about what you’re missing, and adds it. With Spring Boot you can focus more on business features and less on infrastructure.
