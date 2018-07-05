@@ -1,5 +1,5 @@
 ## 1. MVC 패턴
-: 하나의 어플리케이션을 Model, View, Controller로 분리시킨 디자인 패턴
+: 하나의 어플리케이션 동작에 필요한 요소들을 Model, View, Controller로 분리시킨 디자인 패턴
 
 **Model** : 클래스로 정의한, 어떤 정보를 담고 있는 객체(or POJO)<br>
 **View** : Model에 들어가있는 데이터가 UI에 나타나게 하는 것과 관련된 코드(HTML, xml 등)<br>
