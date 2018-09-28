@@ -3,5 +3,5 @@
 - [Twitter Bootstrap 적용하기](/pjy0121/Wiki/wiki/Twitter-Bootstrap-적용하기)
 
 ### C++
-- [1. 참조자와 r-value](/pjy0121/Wiki/wiki/C++-참조자와-r-value)
-- 
+- [참조자](/pjy0121/Wiki/wiki/C++-참조자)
+- [생성자와 소멸자)(/pjy0121/Wiki/wiki/C++-생성자와-소멸자)
