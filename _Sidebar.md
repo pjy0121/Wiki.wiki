@@ -3,9 +3,9 @@
 - [Twitter Bootstrap 적용하기](/pjy0121/Wiki/wiki/Twitter-Bootstrap-적용하기)
 
 ### C++
-1. [namespace](/pjy0121/Wiki/wiki/cpp-namespace)
-2. [overloading](/pjy0121/Wiki/wiki/cpp-overloading)
-3. [모호성](/pjy0121/Wiki/wiki/cpp-모호성)
+    1. [namespace](/pjy0121/Wiki/wiki/cpp-namespace)
+    2. [overloading](/pjy0121/Wiki/wiki/cpp-overloading)
+    3. [모호성](/pjy0121/Wiki/wiki/cpp-모호성)
 4. [참조자](/pjy0121/Wiki/wiki/cpp-참조자)
 5. [범위기반 for문](/pjy0121/Wiki/wiki/cpp-범위기반-for문)
 6. [inline 함수](/pjy0121/Wiki/wiki/cpp-inline-함수)
