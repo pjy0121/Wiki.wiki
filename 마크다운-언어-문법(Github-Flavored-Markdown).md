@@ -29,7 +29,6 @@
 - #### #### : h4
 
 ---
-<span style="color:red">some **This is Red Bold.** text</span>
 
 ### 2. 글자 모양
 - #### 글씨 진하게(bold)
