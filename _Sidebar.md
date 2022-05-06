@@ -14,5 +14,5 @@
 9. [동적할당](/pjy0121/Wiki/wiki/cpp-동적할당)
 10. [상속](/pjy0121/Wiki/wiki/cpp-상속)
 11. [가상 함수](/pjy0121/Wiki/wiki/cpp-가상-함수)
-
-
+12. [Make](/pjy0121/Wiki/wiki/cpp-Make)
+13. [CMake](/pjy0121/Wiki/wiki/cpp-CMake)
