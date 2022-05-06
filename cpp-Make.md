@@ -6,7 +6,7 @@ make
 sudo make install
 ```
 
-위 세 줄로 Makefile 안에 있는 내용 빌드 가능
+위 세 줄로 Makefile 안에 있는 내용 빌드 가능<br>
 (1) 아주 많은 파일들에 대한 컴파일, 링크 과정을 연속적으로 수행 가능<br>
 (2) 자주 사용되는 빌드 규칙(built-in Rule)들은 기술하지 않아도 내부적으로 처리해줌<br>
 (3) incremental build(변경된 소스코드에 의존성이 있는 대상들만 rebuild)<br>
