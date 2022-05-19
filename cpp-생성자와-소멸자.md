@@ -101,9 +101,36 @@ public:
 };
 ```
 
-<u>모든 기반 클래스의 소멸자는 가상함수로 만들어야 한다.</u><br>
-다형성에 의해 기반 클래스 타입으로 참조하고 있던 객체가 소멸될 때 이게 기반 클래스 타입인지 파생 클래스 타입인지 알 수가 없는데, 파생 클래스 타입의 객체였을 경우 해당 클래스의 소멸자가 호출되지 않는 문제가 발생한다.<br>
-따라서 소멸자를 가상함수로 만들어 소멸자 호출 시 가상함수 테이블로부터 타입 조사를 거치도록 해야 한다.
+#### 4. 모든 기반 클래스의 소멸자는 가상함수로 만들어야 한다!
+다형성에 의해 base type으로 참조하고 있던 객체가 소멸될 때 이게 base type인지 derived type인지 알 수가 없는데, 기본적으로 컴파일 시에 포인터의 타입에 따라 호출되는 함수가 결정되기 때문에 기반 클래스의 소멸자만 호출될 것이다. 만약 derived type의 객체였을 경우 해당 클래스의 소멸자가 호출되지 않는 문제가 발생한다. 따라서 소멸자를 가상함수로 만들어 소멸자 호출 시 가상함수 테이블로부터 타입 조사를 거치도록 해야 한다.
+
+하지만 소멸자를 가상함수로 만드는 것은 가상함수 테이블 생성, 참조 등의 overhead가 발생하므로 소멸자를 protected로 만들어줌으로써 base type으로는 절대 delete하지 못하게 하는 방식으로도 가능하다.
+
+> "A base class destructor should be either public and virtual, or protected and non-virtual" (C++ Core Guidelines)
+
+```cpp
+class Base
+{
+protected:    // protected non-virtual
+    ~Base() {}
+};
+
+class Derived : public Base
+{
+public:
+    Derived() { std::cout << "Derived()" << std::endl; }
+    ~Derived() { std::cout << "~Derived()" << std::endl; }
+};
+int main()
+{
+    Derived* p1 = new Derived;
+    delete p1;
+
+    Base* p2 = new Derived;
+    delete p2;    // compile error : 소멸자 접근 불가
+    delete static_cast<Derived*>(p2);	// Derived type으로 casting해서 delete
+}
+```
 
 #### 4. protected 생성자의 의미
 생성자를 protected로 만들면 자신의 객체는 생성할 수 없으나 파생 클래스의 객체는 생성할 수 있으므로, 추상적 존재(기반 클래스)와 구체적 존재(파생 클래스)를 명시할 수 있다.
