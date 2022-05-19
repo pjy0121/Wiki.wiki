@@ -73,19 +73,25 @@ main 함수 안에서 생성한 객체(지역변수)들은 main 함수가 종료
 피카츄소멸
 
 #### 3. 상속 시 생성자와 소멸자
-기반 클래스의 default 생성자가 없으면 자식 클래스 생성자 선언 시 컴파일 에러가 나므로 직접 기반 클래스의 생성자를 호출해줘야 함
+- 파생 클래스 생성자의 원리<br>
+: 파생 클래스에서 기반 클래스의 생성자를 호출하지 않을 경우, 컴파일러가 파생 클래스 생성자 호출 이전에 기반 클래스의 default 생성자를 호출한다.
+- 파생 클래스 소멸자의 원리<br>
+: 파생 클래스 소멸자 끝에 컴파일러가 기반 클래스의 소멸자를 호출한다.
+
 ```cpp
 class Derived : public Base
 {
+    int age;
+    std::string name;
 public:
-    // 컴파일러가 Derived() : Base() 로 변경 => 만약 Base()가 없으면 컴파일 에러
+    // 컴파일러가 Derived() : Base() 로 변경 => 만약 Base()가 없으면 compile error
     Derived() { std::cout << "Derived()" << std::endl; }
 	
     // 컴파일러가 Derived(int a) : Base() 로 변경
-    Derived(int a) { std::cout << "Derived(int)" << std::endl; }
+    Derived(int age) { std::cout << "Derived(int)" << std::endl; }
 
     // 기반 클래스의 생성자 직접 호출
-    Derived(double a) : Base(a) { std::cout << "Derived(double)" << std::endl; }
+    Derived(int age, const std::string& name) : Base(age), name(name) { std::cout << "Derived(double)" << std::endl; }
 
     ~Derived() 
     { 
@@ -94,3 +100,28 @@ public:
     }
 };
 ```
+
+#### 4. protected 생성자의 의미
+protected 생성자 : 자신의 객체는 생성할 수 없으나 파생 클래스의 객체는 생성할 수 있으므로,<br>
+추상적 존재(기반 클래스)와 구체적 존재(파생 클래스)를 명시할 수 있음.
+
+ex) 동물은 객체가 있는 것이 어색하지만 개는 객체로 존재할 수 있다
+```cpp
+class Animal
+{
+protected:
+    Animal() {}
+};
+class Dog : public Animal
+{
+public:
+    Dog() {}
+};
+int main()
+{
+    // Animal a;	// 접근할 수 없으므로 compile error
+    Dog d;
+}
+```
+
+
