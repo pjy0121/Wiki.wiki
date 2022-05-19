@@ -71,3 +71,26 @@ main 함수 안에서 생성한 객체(지역변수)들은 main 함수가 종료
 파이리소멸<br>
 라이츄소멸<br>
 피카츄소멸
+
+#### 3. 상속 시 생성자와 소멸자
+기반 클래스의 default 생성자가 없으면 자식 클래스 생성자 선언 시 컴파일 에러가 나므로 직접 기반 클래스의 생성자를 호출해줘야 함
+```cpp
+class Derived : public Base
+{
+public:
+    // 컴파일러가 Derived() : Base() 로 변경 => 만약 Base()가 없으면 컴파일 에러
+    Derived() { std::cout << "Derived()" << std::endl; }
+	
+    // 컴파일러가 Derived(int a) : Base() 로 변경
+    Derived(int a) { std::cout << "Derived(int)" << std::endl; }
+
+    // 기반 클래스의 생성자 직접 호출
+    Derived(double a) : Base(a) { std::cout << "Derived(double)" << std::endl; }
+
+    ~Derived() 
+    { 
+        std::cout << "~Derived()" << std::endl;
+        // 컴파일러가 끝에 Base::~Base() 를 추가해줌
+    }
+};
+```
