@@ -17,4 +17,4 @@
 12. [Make](/pjy0121/Wiki/wiki/cpp-Make)
 13. [CMake](/pjy0121/Wiki/wiki/cpp-CMake)
 14. [lambda function](/pjy0121/Wiki/wiki/lambda-function)
-15. [smart pointer][/pjy0121/Wiki/wiki/smart-pointer)
+15. [smart pointer](/pjy0121/Wiki/wiki/smart-pointer)
