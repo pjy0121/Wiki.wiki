@@ -8,6 +8,7 @@ dynamic_cast : 실제 객체가 해당 타입일 때만 성공. 아니면 0(null
 => 가상함수 테이블에 자식의 type에 대한 정보를 넣어 놓음
 
 - 참고 예제
+```cpp
 #include <iostream>
 
 // upcasting3-1.cpp
@@ -44,3 +45,4 @@ void NewYear(Dog* p)
 	NewYear(static_cast<Animal*>(p));	// NewYear(p) 라고 해버리면 이 함수에 대한 재귀호출이 됨. casting 필요
 	p->color = 10;
 }
+```
