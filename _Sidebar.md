@@ -16,6 +16,6 @@
 11. [가상 함수](/pjy0121/Wiki/wiki/cpp-가상-함수)
 12. [Make](/pjy0121/Wiki/wiki/cpp-Make)
 13. [CMake](/pjy0121/Wiki/wiki/cpp-CMake)
-14. [lambda function](/pjy0121/Wiki/wiki/cpp-lambda-function)
+14. [함수 포인터](/pjy0121/Wiki/wiki/cpp-함수-포인터)
 15. [smart pointer](/pjy0121/Wiki/wiki/cpp-smart-pointer)
 16. [type casting](/pjy0121/Wiki/wiki/cpp-type-casting)
