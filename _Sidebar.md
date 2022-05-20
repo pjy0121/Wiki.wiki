@@ -19,3 +19,4 @@
 14. [함수 포인터](/pjy0121/Wiki/wiki/cpp-함수-포인터)
 15. [smart pointer](/pjy0121/Wiki/wiki/cpp-smart-pointer)
 16. [type casting](/pjy0121/Wiki/wiki/cpp-type-casting)
+17. [전처리기](pjy0121/Wiki/wiki/cpp-전처리기)
