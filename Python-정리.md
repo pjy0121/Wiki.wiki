@@ -18,6 +18,7 @@
    * [2. Sets](#2-sets)
    * [3. Dictionaries](#3-dictionaries)
    * [4. Tuples](#4-tuples)
+   * [5. Comprehension](#5-comprehension)
 
 * [Part C. Loop문](#part-c-loop문)
 
@@ -330,6 +331,39 @@ print type(t)    # "<type 'tuple'>"
 print d[t]    # "5" - x에 해당하는 값 출력
 print d[(1, 2)]    # "1" - d[(1, 3)] 을 출력하면 error
 ```
+
+### 5. Comprehension
+어떤 iterable의 각 원소들에 특정 조건으로 필터링한 list, set, dictionary를 쉽게 만들 수 있다.<br>
+list comprehension : [element for element in iterable],<br>
+set comprehension : {element for element in iterable},<br>
+dict comprehension : {key:value for key, value in iterable}<br>
+
+```python
+list1 = [x ** 2 for x in range(1, 5)]
+print(list1)    # "[1, 4, 9, 16]"
+
+list2 = [(x, y) for x in range(1, 7) if x > 3 for y in range(1, 4) if x + y == 7]
+print(list2)    # "{(4, 3), (5, 2), (6, 1)}"
+
+# 위 comprehension을 block 형태로 풀어 쓴 형태
+list3 = []
+for x in range(1, 7):
+    if x > 3:
+        for y in range(1, 4):
+            if x + y == 7:
+                list3.append((x, y))
+print(list3)    # "{(4, 3), (5, 2), (6, 1)}"
+```
+
+# matrix를 이용하여 matrix의 전치행렬(transpose) 구하기
+# transpose : [[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]
+matrix = [
+    [1, 2, 3, 4],
+    [5, 6, 7, 8],
+    [9, 10, 11, 12]
+]
+
+[x for x in inner for inner in matrix]
 
 ***
 
