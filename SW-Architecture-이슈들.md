@@ -33,9 +33,20 @@ problem domain에 따라 적절한 소프트웨어 개발 방법론을 선택 �
 #### Iterative Model
 : SDLC의 각 단계를 여러 cycle을 거치며 진행하는 소프트웨어 개발 방법론.<br>
 - Incremental Model, Evolutionary Model, Component-Based Development(CBD), Iterative(Agile) Model, (Retional) Unified Process(UP) 등 많은 방법론들이 있었지만, 이제는 개념적으로만 남아 있고 거의 통합됐다고 보면 된다.<br>
-- Waterfall 모델의 일부 단계에 반복을 추가하거나 여러 번의 prototype을 산출하여 feedback을 반영하거나 구현 범위를 나눠 각 구현 범위에 대해 SDLC를 진행한 후 합치는 등 여러 방식의 iteration 방식을 적용할 수 있다.<br>
+- Waterfall 모델의 일부 단계에 반복을 추가하거나 여러 번의 prototype을 산출하여 feedback을 반영하거나 구현 범위를 나눠 각 구현 범위에 대해 아주 가벼운 설계를 포함한 SDLC를 진행한 후 합치는 등 여러 방식의 iteration 방식을 적용할 수 있다.<br>
 - 요구사항이 불확실하거나 빠른 변화에 대응해야 하는 프로젝트에 적합하다.<br>
 
+#### Agile Model
+: 보통 설계보다 개발에 중점을 두며, 매우 짧은 개발 주기로 돌아가는 XP(eXtreme Programming)나 테스트 중심의 TDD(Test-Driven-Development) 등이 쓰일 수 있다.<br>
+
+#### Unified Process
+: Unified Process는 Iterative Model 중 하나로, OOAD 개발 방법론 중 사실상의 industry standard.<br>
+- mini waterfall cycle을 3주 주기로 반복한다.
+
+- 주요 특성
+    - risk-driven
+    - client-driven
+    - architecture-centric
 
 ## UML(Unified Modeling Language)
 : 시스템을 분석, 설계 및 문서화하기 위해 사용되며, 소프트웨어 개발 과정에서 많은 이해 관계자들 간의 의사소통을 촉진하기 위해 사용되는 표준 시각적 모델링 언어. 본래 2.0에서 13개의 diagram이 있었으나, 2.2에서 profile diagram이 추가되어 14개가 되었다.<br>OOA에서는 Use Case Diagram이, OOD에서는 Sequence Diagram과 Class Diagram이 주가 된다.
@@ -126,162 +137,166 @@ OOAD에는 UML Diagram들을 사용하며, 다음과 같은 과정을 한 단계
 
 
 ## OOP의 주요 특성
-- Abstraction(추상화) : 어떤 객체의 복잡한 세부 사항은 감추고 중요한 측면을 강조하는 프로그래밍 기법. 복잡한 대상을 추상화하여 단순한 객체로 모델링 한다. 현실의 대상을 클래스로, 클래스를 인터페이스로 추상화할 수 있다.
+#### Abstraction(추상화)
+: 어떤 객체의 복잡한 세부 사항은 감추고 중요한 측면을 강조하는 프로그래밍 기법. 복잡한 대상을 추상화하여 단순한 객체로 모델링 한다. 현실의 대상을 클래스로, 클래스를 인터페이스로 추상화할 수 있다.
 
-- Encapsulation(캡슐화) : 내부적으로 어떻게 동작하는지 몰라도 쉽게 사용할 수 있도록 하는 프로그래밍 기법. 객체가 외부에 노출해야 하는 부분과 노출하지 않아야 하는 부분을 명확하게 구분하여 정보 은닉(information hiding)이 가능하다.
+#### Encapsulation(캡슐화) : 내부적으로 어떻게 동작하는지 몰라도 쉽게 사용할 수 있도록 하는 프로그래밍 기법. 객체가 외부에 노출해야 하는 부분과 노출하지 않아야 하는 부분을 명확하게 구분하여 정보 은닉(information hiding)이 가능하다.
 
-- Inheritance(상속) : 클래스를 계층화하여 기반 클래스가 가지고 있는 속성과 기능들을 파생 클래스가 가지게 하는 것. UML에서는 generalization이라고 부른다.
-    - is-a 관계(is a kind of : 파생 클래스 객체가 곧 기반 클래스 객체일 때)를 나타내는 경우에 적합하다.<br>
+#### Inheritance(상속) 
+: 클래스를 계층화하여 기반 클래스가 가지고 있는 속성과 기능들을 파생 클래스가 가지게 하는 것. UML에서는 generalization이라고 부른다.
+- is-a 관계(is a kind of : 파생 클래스 객체가 곧 기반 클래스 객체일 때)를 나타내는 경우에 적합하다.<br>
     ex) 컴퓨터는 전자기기이다.
-    - 클래스의 재사용성을 높이고 다형성을 이룰 수 있다는 장점이 있지만 상속은 기본적으로 파생 클래스에서 기반 클래스를 볼 수 있는 형태이므로 두 클래스가 서로 강하게 결합되며 캡슐화가 깨지는 방식이다. 상속을 남발하면 클래스 간의 결합도가 높아지고 의존성이 복잡해져 기반 클래스의 변경에 대해 파생 클래스의 구현을 바꿔야 하는 등 변화에 유연하게 대처하기 어렵다. 
-    - 다중 상속으로 인한 문제가 발생할 수 있다.
+- 클래스의 재사용성을 높이고 다형성을 이룰 수 있다는 장점이 있지만 상속은 기본적으로 파생 클래스에서 기반 클래스를 볼 수 있는 형태이므로 두 클래스가 서로 강하게 결합되며 캡슐화가 깨지는 방식이다. 상속을 남발하면 클래스 간의 결합도가 높아지고 의존성이 복잡해져 기반 클래스의 변경에 대해 파생 클래스의 구현을 바꿔야 하는 등 변화에 유연하게 대처하기 어렵다. 
+- 다중 상속으로 인한 문제가 발생할 수 있다.
 
-- Polymorphism(다형성) : 하나의 인터페이스로 context에 따라 각기 다른 구현으로 동작할 수 있는 능력. 즉 동일한 코드가 상황(객체의 종류)에 따라 다르게 동작하게 만드는 방법이다. 
-    - 상속과 함께 객체 지향 프로그래밍의 핵심 특징 중 하나이며, 여러 클래스들을 일관된 방식으로 다룰 수 있어 코드의 재사용성, 가독성, 유지보수성이 향상된다. 
-    - 인터페이스 혹은 상속을 통해 한 type의 참조 변수로 여러 type의 객체를 참조할 수 있도록 함으로써 객체(부품)를 다른 것으로 바꿔 낄 수 있도록 만들어 프로그램의 확장을 유연하게 한다. 
+#### Polymorphism(다형성)
+: 하나의 인터페이스로 context에 따라 각기 다른 구현으로 동작할 수 있는 능력. 즉 동일한 코드가 상황(객체의 종류)에 따라 다르게 동작하게 만드는 방법이다. 
+- 상속과 함께 객체 지향 프로그래밍의 핵심 특징 중 하나이며, 여러 클래스들을 일관된 방식으로 다룰 수 있어 코드의 재사용성, 가독성, 유지보수성이 향상된다. 
+- 인터페이스 혹은 상속을 통해 한 type의 참조 변수로 여러 type의 객체를 참조할 수 있도록 함으로써 객체(부품)를 다른 것으로 바꿔 낄 수 있도록 만들어 프로그램의 확장을 유연하게 한다. 
 
-    ![image](https://user-images.githubusercontent.com/26163564/169324689-32cf7720-4d59-4b25-8b20-ec10e5896bb9.png)
+![image](https://user-images.githubusercontent.com/26163564/169324689-32cf7720-4d59-4b25-8b20-ec10e5896bb9.png)
 
-    - 기본적으로 다형성은 기반 클래스 멤버들이 주소 상에서 파생 클래스의 고유 멤버들보다 앞에 놓이기 때문에, 즉, 기반 클래스 타입의 객체를 기반 클래스의 타입으로 참조했을 때 객체의 시작 주소에 기반 클래스의 멤버가 들어있기 때문에 가능하다.
+- 기본적으로 다형성은 기반 클래스 멤버들이 주소 상에서 파생 클래스의 고유 멤버들보다 앞에 놓이기 때문에, 즉, 기반 클래스 타입의 객체를 기반 클래스의 타입으로 참조했을 때 객체의 시작 주소에 기반 클래스의 멤버가 들어있기 때문에 가능하다.
 
-    ```cpp
-    class Animal
-    {
-    public:
-        int age;
-    };
-    class Dog : public Animal
-    {
-    public:
-        int color;
-    };
-    int main()
-    {
-        Dog d;
-        Dog* p1 = &d;
-    
-        /* 다형성을 이용한 upcasting */
-        Animal* p2 = &d;
-        p2->age = 10;    // 상속받은 멤버인 age가 고유 멤버인 color보다 앞에 있기 때문에 Animal형으로 가리켰을 때 age에 접근이 가능함
-        p2->color = 10;    // compile error : 실제 메모리 상에서는 Dog 객체이기 때문에 color에 대한 공간은 있지만 Animal형으로 가리켰기 때문에 참조 불가
+ex)
+```cpp
+class Animal
+{
+public:
+    int age;
+};
+class Dog : public Animal
+{
+public:
+    int color;
+};
+int main()
+{
+    Dog d;
+    Dog* p1 = &d;
+ 
+    /* 다형성을 이용한 upcasting */
+    Animal* p2 = &d;
+    p2->age = 10;    // 상속받은 멤버인 age가 고유 멤버인 color보다 앞에 있기 때문에 Animal형으로 가리켰을 때 age에 접근이 가능함
+    p2->color = 10;    // compile error : 실제 메모리 상에서는 Dog 객체이기 때문에 color에 대한 공간은 있지만 Animal형으로 가리켰기 때문에 참조 불가
+     static_cast<Dog*>(p3)->color = 10;    // Dog 고유 멤버에 접근 가능. 단, p2가 가리키는 곳에 Dog 객체가 들어있다는 것이 확실할 때만 사용
+}
+```
 
-        static_cast<Dog*>(p3)->color = 10;    // Dog 고유 멤버에 접근 가능. 단, p2가 가리키는 곳에 Dog 객체가 들어있다는 것이 확실할 때만 사용
-    }
-    ```
-
-- Composition : 객체를 다른 객체의 속성으로 포함 시켜 구현하는 방식.
-    - 객체 간의 결합도가 낮아 클래스 간 의존성이 줄어들고 런타임에 객체를 변경하거나 대체할 수 있는 동적 구성이 가능해 다형성을 이룰 수 있다는 장점이 있다. 하지만 추가적인 코드 작성이 필요하며, 여러 객체를 조합하면 복잡성이 증가할 수 있다.
-    - has-a 관계(어떤 객체가 다른 객체를 포함하는 관계일 때)를 나타내는 경우에 적합하다.<br>
+#### Composition : 객체를 다른 객체의 속성으로 포함 시켜 구현하는 방식.
+- 객체 간의 결합도가 낮아 클래스 간 의존성이 줄어들고 런타임에 객체를 변경하거나 대체할 수 있는 동적 구성이 가능해 다형성을 이룰 수 있다는 장점이 있다. 하지만 추가적인 코드 작성이 필요하며, 여러 객체를 조합하면 복잡성이 증가할 수 있다.
+- has-a 관계(어떤 객체가 다른 객체를 포함하는 관계일 때)를 나타내는 경우에 적합하다.<br>
     ex) 컴퓨터는 CPU를 가지고 있다.
 
 ### ⭕ 다형성을 구현하는 방법 - Inheritance vs Composition
 다형성을 구현하는 방법에는 다음 두 가지가 있다.<br>
-- 상속(Inheritance)을 통한 구현<br>
-    : 코드 재사용성이 높아 적은 코드로 간결하게 구현할 수 있으며, 클래스 간의 관계가 명확히 보인다는 장점이 있는 반면, 결합도가 높아 유지보수가 어려울 수 있고, 다중 상속으로 인한 문제가 발생할 수 있다.<br>
 
-    **구현 과정**<br>
-    (1) 부모 클래스에서 가상 함수(Virtual Function)를 선언하고 자식 클래스들에서 overriding 한다.<br>
-    (2) client 코드에서 부모 클래스의 포인터나 참조를 사용하여 다양한 자식 클래스 객체들을 처리하도록 코드를 작성한다.<br>
-    (3) runtime에 Virtual Table을 검색하여 객체의 실제 type에 따라 가상 함수가 동적으로 바인딩되어 적절한 자식 클래스 메소드가 호출된다.<br>
+#### 상속(Inheritance)을 통한 구현
+: 코드 재사용성이 높아 적은 코드로 간결하게 구현할 수 있으며, 클래스 간의 관계가 명확히 보인다는 장점이 있는 반면, 결합도가 높아 유지보수가 어려울 수 있고, 다중 상속으로 인한 문제가 발생할 수 있다.<br>
 
-    ex)
-    ```cpp
-    #include <iostream>
-    using namespace std;
+- 구현 과정<br>
+(1) 부모 클래스에서 가상 함수(Virtual Function)를 선언하고 자식 클래스들에서 overriding 한다.<br>
+(2) client 코드에서 부모 클래스의 포인터나 참조를 사용하여 다양한 자식 클래스 객체들을 처리하도록 코드를 작성한다.<br>
+(3) runtime에 Virtual Table을 검색하여 객체의 실제 type에 따라 가상 함수가 동적으로 바인딩되어 적절한 자식 클래스 메소드가 호출된다.<br>
 
-    class Animal {
-    public:
-        virtual void makeSound() {
-            cout << "Some generic animal sound\n";
-        }
-    };
+ex)
+```cpp
+#include <iostream>
+using namespace std;
 
-    class Dog : public Animal {
-    public:
-        void makeSound() override {
-            cout << "Woof!\n";
-        }
-    };
-
-    class Cat : public Animal {
-    public:
-        void makeSound() override {
-            cout << "Meow!\n";
-        }
-    };
-
-    int main() {
-        Animal* animal1 = new Dog();    // Dog 객체를 Animal 포인터로 가리킴
-        Animal* animal2 = new Cat();    // Cat 객체를 Animal 포인터로 가리킴
-
-        animal1->makeSound();    // "Woof!"
-        animal2->makeSound();    // "Meow!"
-
-        delete animal1;
-        delete animal2;
-
-        return 0;
+class Animal {
+public:
+    virtual void makeSound() {
+        cout << "Some generic animal sound\n";
     }
-    ```
+};
 
-- Composition을 통한 구현<br>
-    : 인터페이스를 통해 클래스 간 결합도가 낮추고 의존성을 최소화할 수 있으며 runtime에 동작할 객체를 동적으로 결정할 수 있다. 하지만 상대적으로 많은 wrapping 코드가 필요해져 복잡해진다.<br>
-
-    **구현 과정**<br>
-    (1) 인터페이스 혹은 추상 클래스를 설계하고 이를 구현하는 클래스들을 만든다.<br>
-    (2) 다형성을 적용할 클래스에 인터페이스 혹은 추상 클래스 type 멤버 변수를 포함시킨다(composition 시킨다).<br>
-    (3) client 코드에서 인터페이스나 추상 클래스에서 정의한 공통 메소드를 호출한다.<br>
-    (4) runtime에 composition된 멤버 변수의 type은 동적으로 결정되고, 실제 type에 따른 메소드가 호출된다.<br>
-
-    ex)
-    ```cpp
-    #include <iostream>
-    using namespace std;
-
-    class AnimalSound {
-    public:
-        virtual void makeSound() = 0;
-    };
-
-    class DogSound : public AnimalSound {
-    public:
-        void makeSound() override {
-            cout << "Woof!" << endl;
-        }
-    };
-
-    class CatSound : public AnimalSound {
-    public:
-        void makeSound() override {
-            cout << "Meow!" << endl;
-        }
-    };
-
-    class Animal {
-    private:
-        AnimalSound* sound;
-
-    public:
-        Animal(AnimalSound* sound) : sound(sound) {}
-
-        void makeSound() {
-            sound->makeSound();
-        }
-    };
-
-    int main() {
-        DogSound dogSound;
-        CatSound catSound;
-
-        Animal dog(&dogSound);    // DogSound 객체를 Animal 객체에 Composition
-        Animal cat(&catSound);    // CatSound 객체를 Animal 객체에 Composition
-
-        dog.makeSound();    // "Woof!"
-        cat.makeSound();    // "Meow!"
-
-        return 0;
+class Dog : public Animal {
+public:
+    void makeSound() override {
+        cout << "Woof!\n";
     }
-    ```
+};
+
+class Cat : public Animal {
+public:
+    void makeSound() override {
+        cout << "Meow!\n";
+        }
+};
+
+int main() {
+    Animal* animal1 = new Dog();    // Dog 객체를 Animal 포인터로 가리킴
+    Animal* animal2 = new Cat();    // Cat 객체를 Animal 포인터로 가리킴
+
+    animal1->makeSound();    // "Woof!"
+    animal2->makeSound();    // "Meow!"
+
+    delete animal1;
+    delete animal2;
+
+    return 0;
+}
+```
+
+#### Composition을 통한 구현<br>
+: 인터페이스를 통해 클래스 간 결합도가 낮추고 의존성을 최소화할 수 있으며 runtime에 동작할 객체를 동적으로 결정할 수 있다. 하지만 상대적으로 많은 wrapping 코드가 필요해져 복잡해진다.<br>
+
+- 구현 과정<br>
+(1) 인터페이스 혹은 추상 클래스를 설계하고 이를 구현하는 클래스들을 만든다.<br>
+(2) 다형성을 적용할 클래스에 인터페이스 혹은 추상 클래스 type 멤버 변수를 포함시킨다(composition 시킨다).<br>
+(3) client 코드에서 인터페이스나 추상 클래스에서 정의한 공통 메소드를 호출한다.<br>
+(4) runtime에 composition된 멤버 변수의 type은 동적으로 결정되고, 실제 type에 따른 메소드가 호출된다.<br>
+
+ex)
+```cpp
+#include <iostream>
+using namespace std;
+
+class AnimalSound {
+public:
+    virtual void makeSound() = 0;
+};
+
+class DogSound : public AnimalSound {
+public:
+    void makeSound() override {
+        cout << "Woof!" << endl;
+    }
+};
+
+class CatSound : public AnimalSound {
+public:
+    void makeSound() override {
+        cout << "Meow!" << endl;
+    }
+};
+
+class Animal {
+private:
+    AnimalSound* sound;
+
+public:
+    Animal(AnimalSound* sound) : sound(sound) {}
+
+    void makeSound() {
+        sound->makeSound();
+    }
+};
+
+int main() {
+    DogSound dogSound;
+    CatSound catSound;
+
+    Animal dog(&dogSound);    // DogSound 객체를 Animal 객체에 Composition
+    Animal cat(&catSound);    // CatSound 객체를 Animal 객체에 Composition
+
+    dog.makeSound();    // "Woof!"
+    cat.makeSound();    // "Meow!"
+
+    return 0;
+}
+```
 
 
 ## SOLID 원칙
