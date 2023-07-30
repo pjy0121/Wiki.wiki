@@ -9,7 +9,7 @@
 
 * issues
    * [절차지향(SASD) vs 객체지향(OOAD) 설계 방법론](#issue-절차지향sasd-vs-객체지향ooad-설계-방법론)
-   * [다형성을 구현하는 방법 - inheritance vs composition](#issue-다형성을-구현하는-방법---inheritance-vs-composition)
+   * [다형성을 구현하는 방법 - Inheritance vs Composition](#issue-다형성을-구현하는-방법---inheritance-vs-composition)
    * [다중 상속의 문제점](#issue-다중-상속의-문제점)
 
 # SW Architecture
@@ -80,7 +80,7 @@ OOA(Analysis) -> OOD(Design) -> OOI(Implementation)<br>
     - has-a 관계(어떤 객체가 다른 객체를 포함하는 관계일 때)를 나타내는 경우에 적합하다.<br>
     ex) 컴퓨터는 CPU를 가지고 있다.
 
-### issue. 다형성을 구현하는 방법 - inheritance vs composition
+### issue. 다형성을 구현하는 방법 - Inheritance vs Composition
 다형성을 구현하는 방법에는 다음 두 가지가 있다.<br>
 - 상속(Inheritance)을 통한 구현<br>
     : 코드 재사용성이 높아 적은 코드로 간결하게 구현할 수 있으며, 클래스 간의 관계가 명확히 보인다는 장점이 있는 반면, 결합도가 높아 유지보수가 어려울 수 있고, 다중 상속으로 인한 문제가 발생할 수 있다.<br>
