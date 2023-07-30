@@ -296,7 +296,7 @@ ISP(Interface segregation principle) | 인터페이스 분리 원칙 | 특정 �
 DIP(Dependency inversion principle) | 의존관계 역전 원칙 | 프로그래머는 추상화에 의존 해야지, 구체화에 의존하면 안된다. 의존성 주입은 이 원칙을 따르는 방법 중 하나다.
 
 
-### issue) Inheritance vs Association vs Aggregation vs Composition
+### Inheritance vs Association vs Aggregation vs Composition
 <<작성필요>><br>
 Inheritance (상속) : 클래스 간의 계층 구조를 구축하는 데 사용
 
