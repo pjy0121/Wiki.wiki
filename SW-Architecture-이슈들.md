@@ -1,5 +1,6 @@
 * [소프트웨어 공학](#소프트웨어-공학)
-   * [UML](#umlunified-modeling-language)
+   * [SDLC(Software Development Life Cycle)](#sldcsoftware-development-life-cycle)
+   * [UML(Unified Modeling Language)](#umlunified-modeling-language)
 
 * [Object Oriented Programming](#object-oriented-programming)
    * [OOP의 과정](#oop의-과정)
@@ -15,6 +16,15 @@
    * [다중 상속의 문제점](#issue-다중-상속의-문제점)
 
 # 소프트웨어 공학
+
+## SDLC(Software Development Life Cycle)
+#### Waterfall Model
+<<작성 필요>>
+#### Agile Model
+<<작성 필요>>
+#### Unified Process
+<<작성 필요>>
+
 
 ## UML(Unified Modeling Language)
 : 시스템을 분석, 설계 및 문서화하기 위해 사용되며, 소프트웨어 개발 과정에서 많은 이해 관계자들 간의 의사소통을 촉진하기 위해 사용되는 표준 시각적 모델링 언어. 본래 2.0에서 13개의 diagram이 있었으나, 2.2에서 profile diagram이 추가되어 14개가 되었다.<br>OOA에서는 Use Case Diagram이, OOD에서는 Sequence Diagram과 Class Diagram이 주가 된다.
