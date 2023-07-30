@@ -1,8 +1,10 @@
-* [SW Architecture](#sw-architecture)
+* [소프트웨어 공학](#소프트웨어-공학)
+   * [UML](#umlunified-modeling-language)
+
+* [Object Oriented Programming](#object-oriented-programming)
    * [OOP의 과정](#oop의-과정)
    * [OOP의 주요 특성](#oop의-주요-특성)
    * [SOLID 원칙](#solid-원칙)
-   * [UML](#umlunified-modeling-language)
    * [Inheritance vs Association vs Aggregation vs Composition](#inheritance-vs-association-vs-aggregation-vs-composition)
    * [다형성](#다형성polymorphism)
    * [디자인 패턴](#디자인-패턴design-pattern)
@@ -11,6 +13,51 @@
    * [절차지향(SASD) vs 객체지향(OOAD) 설계 방법론](#issue-절차지향sasd-vs-객체지향ooad-설계-방법론)
    * [다형성을 구현하는 방법 - Inheritance vs Composition](#issue-다형성을-구현하는-방법---inheritance-vs-composition)
    * [다중 상속의 문제점](#issue-다중-상속의-문제점)
+
+# 소프트웨어 공학
+
+## UML(Unified Modeling Language)
+: 시스템을 분석, 설계 및 문서화하기 위해 사용되며, 소프트웨어 개발 과정에서 많은 이해 관계자들 간의 의사소통을 촉진하기 위해 사용되는 표준 시각적 모델링 언어. 본래 2.0에서 13개의 diagram이 있었으나, 2.2에서 profile diagram이 추가되어 14개가 되었다.<br>OOA에서는 Use Case Diagram이, OOD에서는 Sequence Diagram과 Class Diagram이 주가 된다.
+
+![image](https://github.com/pjy0121/Wiki/assets/26163564/6efea82b-b50d-4080-8c2a-9aaedb2dae78)
+
+#### Use Case Diagram
+: external actor와 우리의 시스템을 어떻게 사용하는지를 시나리오 기반의 텍스트와 그림으로 표현하는 diagram. 각각의 use case에 해당하는 시나리오를 텍스트로 적은 테이블(ex) fully dressed form)까지 함께 작성하는 것이 좋다.<br>
+
+**구성 요소**<br>
+
+(1) Actor
+: 시스템과 상호작용하는 개체. 사람 모양 그림으로 표현한다.
+- 왼쪽에 그려지는 Actor는 시스템 외부에서 시스템과 상호작용하는 사용자 또는 외부 시스템을 나타낸다. 시스템의 기능을 사용하거나 시스템으로부터 정보를 받는 주체를 왼쪽 Actor로 선정하면 된다.<br>
+ex) 시스템의 사용자, 고객, 외부 서비스, 다른 시스템 등
+
+- 오른쪽에 그려지는 Actor는 주로 시스템 자체에 의해 수행되는 백그라운드 작업이나 시스템의 일부로서의 다른 부분을 나타낸다. 시스템 내부에서 동작하며 외부 사용자와는 직접적으로 상호작용하지 않는 주체를 오른쪽 Actor로 선정하면 된다.<br>
+ex) 시스템의 내부 프로세스, 자동화된 작업, 데이터베이스, 기타 서비스 등<br>
+
+(2) Use Case<br>
+: Actor와 연결되어 시스템이 수행하는 기능적인 요구사항을 나타내는 요소. 동그라미로 표현한다.
+- Use Case 안에 사용자 또는 Actor가 시스템으로부터 기대하는 결과를 기술한다. 따라서 하나의 Use Case "어떤 것을" 시스템이 "어떻게" 수행하는지를 나타낸다.
+
+(3) Association(연관)<br>
+Use Case와 Actor 간의 관계. Actor와 Use Case 사이의 실선으로 표현한다. 
+- 하나의 Actor가 여러 Use Case와 연관되거나, 하나의 Use Case가 여러 Actor와 연관될 수 있다.
+
+(4) Include(포함)<br>
+하나의 Use Case가 다른 Use Case를 포함하는 관계. 점선 화살표로 표현하며, ```<<include>>```를 써준다.
+- 어떤 기능을 행하는데 반드시 내부적으로 수행되어야 하는 기능을 의미하며, 두 Use Case 간의 선후관계를 의미하는 것이 아니다. 
+- 포함되는 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
+
+(5) Extend(확장)<br>
+하나의 Use Case가 다른 Use Case를 확장하는 관계. 점선 화살표로 표현하며, ```<<extend>>```를 써준다.
+- 추가적인 기능이 필요한 상황에서 다른 Use Case를 확장하여 기능을 추가하는 것을 의미한다.
+- 추가 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
+
+#### Sequence Diagram
+<<작성필요>><br>
+#### Class Diagram
+<<작성필요>><br>
+
+
 
 # SW Architecture
 ### issue. 절차지향(SASD) vs 객체지향(OOAD) 설계 방법론
@@ -30,6 +77,7 @@ OOA(Analysis) -> OOD(Design) -> OOI(Implementation)<br>
 <<작성필요>><br>
 (3) OOI<br>
 <<작성필요>><br>
+
 
 ## OOP의 주요 특성
 - Abstraction(추상화) : 어떤 객체의 복잡한 세부 사항은 감추고 중요한 측면을 강조하는 프로그래밍 기법. 복잡한 대상을 추상화하여 단순한 객체로 모델링 한다. 현실의 대상을 클래스로, 클래스를 인터페이스로 추상화할 수 있다.
@@ -189,6 +237,7 @@ OOA(Analysis) -> OOD(Design) -> OOI(Implementation)<br>
     }
     ```
 
+
 ## SOLID 원칙
 : 객체지향 설계의 5대 원칙
 
@@ -200,48 +249,6 @@ LSP(Liskov substitution principle) | 리스코프 치환 원칙 | 프로그램�
 ISP(Interface segregation principle) | 인터페이스 분리 원칙 | 특정 클라이언트를 위한 인터페이스 여러 개가 범용 인터페이스 하나보다 낫다.
 DIP(Dependency inversion principle) | 의존관계 역전 원칙 | 프로그래머는 추상화에 의존 해야지, 구체화에 의존하면 안된다. 의존성 주입은 이 원칙을 따르는 방법 중 하나다.
 
-
-## UML(Unified Modeling Language)
-: 시스템을 분석, 설계 및 문서화하기 위해 사용되며, 소프트웨어 개발 과정에서 많은 이해 관계자들 간의 의사소통을 촉진하기 위해 사용되는 표준 시각적 모델링 언어. 본래 2.0에서 13개의 diagram이 있었으나, 2.2에서 profile diagram이 추가되어 14개가 되었다.<br>OOA에서는 Use Case Diagram이, OOD에서는 Sequence Diagram과 Class Diagram이 주가 된다.
-
-![image](https://github.com/pjy0121/Wiki/assets/26163564/6efea82b-b50d-4080-8c2a-9aaedb2dae78)
-
-#### Use Case Diagram
-: external actor와 우리의 시스템을 어떻게 사용하는지를 시나리오 기반의 텍스트와 그림으로 표현하는 diagram. 각각의 use case에 해당하는 시나리오를 텍스트로 적은 테이블(ex) fully dressed form)까지 함께 작성하는 것이 좋다.<br>
-
-**구성 요소**<br>
-
-(1) Actor
-: 시스템과 상호작용하는 개체. 사람 모양 그림으로 표현한다.
-- 왼쪽에 그려지는 Actor는 시스템 외부에서 시스템과 상호작용하는 사용자 또는 외부 시스템을 나타낸다. 시스템의 기능을 사용하거나 시스템으로부터 정보를 받는 주체를 왼쪽 Actor로 선정하면 된다.<br>
-ex) 시스템의 사용자, 고객, 외부 서비스, 다른 시스템 등
-
-- 오른쪽에 그려지는 Actor는 주로 시스템 자체에 의해 수행되는 백그라운드 작업이나 시스템의 일부로서의 다른 부분을 나타낸다. 시스템 내부에서 동작하며 외부 사용자와는 직접적으로 상호작용하지 않는 주체를 오른쪽 Actor로 선정하면 된다.<br>
-ex) 시스템의 내부 프로세스, 자동화된 작업, 데이터베이스, 기타 서비스 등<br>
-
-(2) Use Case<br>
-: Actor와 연결되어 시스템이 수행하는 기능적인 요구사항을 나타내는 요소. 동그라미로 표현한다.
-- Use Case 안에 사용자 또는 Actor가 시스템으로부터 기대하는 결과를 기술한다. 따라서 하나의 Use Case "어떤 것을" 시스템이 "어떻게" 수행하는지를 나타낸다.
-
-(3) Association(연관)<br>
-Use Case와 Actor 간의 관계. Actor와 Use Case 사이의 실선으로 표현한다. 
-- 하나의 Actor가 여러 Use Case와 연관되거나, 하나의 Use Case가 여러 Actor와 연관될 수 있다.
-
-(4) Include(포함)<br>
-하나의 Use Case가 다른 Use Case를 포함하는 관계. 점선 화살표로 표현하며, ```<<include>>```를 써준다.
-- 어떤 기능을 행하는데 반드시 내부적으로 수행되어야 하는 기능을 의미하며, 두 Use Case 간의 선후관계를 의미하는 것이 아니다. 
-- 포함되는 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
-
-(5) Extend(확장)<br>
-하나의 Use Case가 다른 Use Case를 확장하는 관계. 점선 화살표로 표현하며, ```<<extend>>```를 써준다.
-- 추가적인 기능이 필요한 상황에서 다른 Use Case를 확장하여 기능을 추가하는 것을 의미한다.
-- 추가 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
-
-
-#### Sequence Diagram
-<<작성필요>><br>
-#### Class Diagram
-<<작성필요>><br>
 
 ### issue) Inheritance vs Association vs Aggregation vs Composition
 <<작성필요>><br>
