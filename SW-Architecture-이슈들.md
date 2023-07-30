@@ -43,10 +43,10 @@ problem domain에 따라 적절한 소프트웨어 개발 방법론을 선택 �
 : Unified Process는 Iterative Model 중 하나로, OOAD 개발 방법론 중 사실상의 industry standard.<br>
 - mini waterfall cycle을 3주 주기로 반복한다.
 
-- 주요 특성
-    - risk-driven
-    - client-driven
-    - architecture-centric
+- 주요 특성<br>
+(1) risk-driven<br>
+(2) client-driven<br>
+(3) architecture-centric<br>
 
 ## UML(Unified Modeling Language)
 : 시스템을 분석, 설계 및 문서화하기 위해 사용되며, 소프트웨어 개발 과정에서 많은 이해 관계자들 간의 의사소통을 촉진하기 위해 사용되는 표준 시각적 모델링 언어. 본래 2.0에서 13개의 diagram이 있었으나, 2.2에서 profile diagram이 추가되어 14개가 되었다.<br>OOA에서는 Use Case Diagram이, OOD에서는 Sequence Diagram과 Class Diagram이 주가 된다.
@@ -56,33 +56,15 @@ problem domain에 따라 적절한 소프트웨어 개발 방법론을 선택 �
 #### Use Case Diagram
 : external actor와 시스템에 대한 <u>기능적 요구사항</u>(Use Case)을 시나리오 기반의 텍스트와 그림으로 표현하는 diagram. 각각의 Use Case에 해당하는 시나리오를 텍스트로 적은 테이블(ex) Fully Dressed Form)까지 함께 작성하는 것이 좋다.<br>
 
-**구성 요소**<br>
+- 구성 요소<br>
 
-(1) Actor
-: 시스템과 상호작용하는 개체. 사람 모양 그림으로 표현한다.
-- 왼쪽에 그려지는 Actor는 시스템 외부에서 시스템과 상호작용하는 사용자 또는 외부 시스템을 나타낸다. 시스템의 기능을 사용하거나 시스템으로부터 정보를 받는 주체를 왼쪽 Actor로 선정하면 된다.<br>
-ex) 시스템의 사용자, 고객, 외부 서비스, 다른 시스템 등
-
-- 오른쪽에 그려지는 Actor는 주로 시스템 자체에 의해 수행되는 백그라운드 작업이나 시스템의 일부로서의 다른 부분을 나타낸다. 시스템 내부에서 동작하며 외부 사용자와는 직접적으로 상호작용하지 않는 주체를 오른쪽 Actor로 선정하면 된다.<br>
-ex) 시스템의 내부 프로세스, 자동화된 작업, 데이터베이스, 기타 서비스 등<br>
-
-(2) Use Case<br>
-: Actor와 연결되어 시스템이 수행하는 기능적인 요구사항을 나타내는 요소. 동그라미로 표현한다.
-- Use Case 안에 사용자 또는 Actor가 시스템으로부터 기대하는 결과를 기술한다. 따라서 하나의 Use Case "어떤 것을" 시스템이 "어떻게" 수행하는지를 나타낸다.
-
-(3) Association(연관)<br>
-Use Case와 Actor 간의 관계. Actor와 Use Case 사이의 실선으로 표현한다. 
-- 하나의 Actor가 여러 Use Case와 연관되거나, 하나의 Use Case가 여러 Actor와 연관될 수 있다.
-
-(4) Include(포함)<br>
-하나의 Use Case가 다른 Use Case를 포함하는 관계. 점선 화살표로 표현하며, ```<<include>>```를 써준다.
-- 어떤 기능을 행하는데 반드시 내부적으로 수행되어야 하는 기능을 의미하며, 두 Use Case 간의 선후관계를 의미하는 것이 아니다. 
-- 포함되는 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
-
-(5) Extend(확장)<br>
-하나의 Use Case가 다른 Use Case를 확장하는 관계. 점선 화살표로 표현하며, ```<<extend>>```를 써준다.
-- 추가적인 기능이 필요한 상황에서 다른 Use Case를 확장하여 기능을 추가하는 것을 의미한다.
-- 추가 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
+구성 요소 | 정의 | 표현 방식 | Description
+------------- | ------------- | ------------- | -------------
+Actor | 시스템과 상호작용하는 개체(entity) | 사람 모양 그림 | - 왼쪽에 그려지는 Actor는 시스템 외부에서 시스템과 상호작용하는 사용자 또는 외부 시스템을 나타낸다. 시스템의 기능을 사용하거나 시스템으로부터 정보를 받는 주체를 왼쪽 Actor로 선정하면 된다.<br>ex) 시스템의 사용자, 고객, 외부 서비스, 다른 시스템 등<br><br>- 오른쪽에 그려지는 Actor는 주로 시스템 자체에 의해 수행되는 백그라운드 작업이나 시스템의 일부로서의 다른 부분을 나타낸다. 시스템 내부에서 동작하며 외부 사용자와는 직접적으로 상호작용하지 않는 주체를 오른쪽 Actor로 선정하면 된다.<br>ex) 시스템의 내부 프로세스, 자동화된 작업, 데이터베이스, 기타 서비스 등
+Use Case | Actor와 연결되어 시스템이 수행하는 기능적인 요구사항을 나타내는 요소 | 동그라미와 Text | Use Case 안에 사용자 또는 Actor가 시스템으로부터 기대하는 결과를 기술한다. 따라서 하나의 Use Case "어떤 것을" 시스템이 "어떻게" 수행하는지를 나타낸다.
+Association(연관) | Use Case와 Actor 간의 관계 | Actor와 Use Case 사이의 실선 | 하나의 Actor가 여러 Use Case와 연관되거나, 하나의 Use Case가 여러 Actor와 연관될 수 있다.
+Include(포함) | 하나의 Use Case가 다른 Use Case를 포함하는 관계 | 두 Use Case 사이의 점선 화살표와 ```<<include>>``` 표시 | - 어떤 기능을 행하는데 반드시 내부적으로 수행되어야 하는 기능을 의미하며, 두 Use Case 간의 선후관계를 의미하는 것이 아니다.<br>- 포함되는 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
+Extend(확장) | 하나의 Use Case가 다른 Use Case를 확장하는 관계 | 두 Use Case 사이의 점선 화살표와 ```<<extend>>``` 표시 | - 추가적인 기능이 필요한 상황에서 다른 Use Case를 확장하여 기능을 추가하는 것을 의미한다.<br>- 추가 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
 
 #### Sequence Diagram
 Domain Model에 있는 객체들을 Role로 삼고 모든 Use Case들에 대하여 Use Case를 하나씩 가져 와서 operation으로 구성하고 이를 class diagram에 채워가는 방식으로 incremental하게 설계해나간다.<br>
