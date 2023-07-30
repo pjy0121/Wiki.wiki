@@ -32,7 +32,7 @@
 ![image](https://github.com/pjy0121/Wiki/assets/26163564/6efea82b-b50d-4080-8c2a-9aaedb2dae78)
 
 #### Use Case Diagram
-: external actor와 우리의 시스템을 어떻게 사용하는지(🔸기능적 요구사항)를 시나리오 기반의 텍스트와 그림으로 표현하는 diagram. 각각의 use case에 해당하는 시나리오를 텍스트로 적은 테이블(ex) fully dressed form)까지 함께 작성하는 것이 좋다.<br>
+: external actor와 시스템에 대한 <u>기능적 요구사항</u>(Use Case)을 시나리오 기반의 텍스트와 그림으로 표현하는 diagram. 각각의 Use Case에 해당하는 시나리오를 텍스트로 적은 테이블(ex) Fully Dressed Form)까지 함께 작성하는 것이 좋다.<br>
 
 **구성 요소**<br>
 
