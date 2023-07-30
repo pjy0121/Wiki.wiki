@@ -37,16 +37,32 @@ problem domain에 따라 적절한 소프트웨어 개발 방법론을 선택 �
 - 요구사항이 불확실하거나 빠른 변화에 대응해야 하는 프로젝트에 적합하다.<br>
 
 #### Agile Model
-: 보통 설계보다 개발에 중점을 두며, 매우 짧은 개발 주기로 돌아가는 XP(eXtreme Programming)나 테스트 중심의 TDD(Test-Driven-Development) 등이 쓰일 수 있다.<br>
+: Iterative Model 중 하나로, 보통 설계보다 개발에 중점을 두며, 매우 짧은 개발 주기로 돌아가는 XP(eXtreme Programming)나 테스트 중심의 TDD(Test-Driven-Development) 등이 쓰일 수 있다.<br>
 
 #### Unified Process
-: Unified Process는 Iterative Model 중 하나로, OOAD 개발 방법론 중 사실상의 industry standard.<br>
+: Iterative Model 중 하나로, OOAD 개발 방법론 중 사실상의 industry standard.<br>
 - mini waterfall cycle을 3주 주기로 반복한다.
 
 - 주요 특성<br>
 (1) risk-driven<br>
+    - Architecture-risky한(특정 Architecture로 구현되어야 하는) 요구사항들을 먼저 찾고, 여러 대안 Architecture들을 적용해보면서 적절한 Architecture를 결정한 다음 나머지를 구현해야 한다.<br>
+    - valuable to client한(UI/UX같이 client가 민감하게 생각하는) 요구사항들을 먼저 찾고, 미리 구현해보고 피드백을 받아야 한다.
+<<작성 필요>><br>
+
 (2) client-driven<br>
+iteration이 끝나면 requirement workshop을 한다.<br>
+<<작성 필요>><br>
+
 (3) architecture-centric<br>
+<<작성 필요>><br>
+
+- Development Cycle<br>
+(1) inc.<br>
+(2) Elaboration phase<br>
+(3) Construction phase<br>
+(4) transition phase<br>
+<<작성 필요>><br>
+
 
 ## UML(Unified Modeling Language)
 : 시스템을 분석, 설계 및 문서화하기 위해 사용되며, 소프트웨어 개발 과정에서 많은 이해 관계자들 간의 의사소통을 촉진하기 위해 사용되는 표준 시각적 모델링 언어. 본래 2.0에서 13개의 diagram이 있었으나, 2.2에서 profile diagram이 추가되어 14개가 되었다.<br>OOA에서는 Use Case Diagram이, OOD에서는 Sequence Diagram과 Class Diagram이 주가 된다.
@@ -87,7 +103,8 @@ Domain Model에 있는 객체들을 Role로 삼고 모든 Use Case들에 대하�
 ## OOP의 과정
 OOA(Analysis) -> OOD(Design) -> OOI(Implementation)<br>
 
-OOAD에는 UML Diagram들을 사용하며, 다음과 같은 과정을 한 단계씩 진행하는 Waterfall 방식이나 여러 Cycle을 거치는 Iterative한 방식으로 진행할 수 있다.
+OOAD에는 UML Diagram들을 사용하며, 다음과 같은 과정을 한 단계씩 진행하는 Waterfall 방식이나 여러 Cycle을 거치는 Iterative한 방식으로 진행할 수 있다. 사실상의 표준은 Unified Process(UP) 기반의 Iterative OOAD이다.
+
 ```
 (1) 모든 Use Case들을 다 찾는다.
 (2) 객체들을 다 찾아서 Domain Model을 그린다.
