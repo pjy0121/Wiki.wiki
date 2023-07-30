@@ -8,7 +8,7 @@
    * [디자인 패턴](#디자인-패턴design-pattern)
 
 * issues
-   * [절차지향(SASD) vs 객체지향(OOAD) 설계 방법론](#issue-절차지향SASD-vs-객체지향OOAD-설계-방법론)
+   * [절차지향(SASD) vs 객체지향(OOAD) 설계 방법론](#issue-절차지향sasd-vs-객체지향ooad-설계-방법론)
    * [다형성을 구현하는 방법 - inheritance vs composition](#issue-다형성을-구현하는-방법---inheritance-vs-composition)
    * [다중 상속의 문제점](#issue-다중-상속의-문제점)
 
