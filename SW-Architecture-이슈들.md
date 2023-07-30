@@ -31,7 +31,7 @@ problem domain에 따라 적절한 소프트웨어 개발 방법론을 선택 �
 - 요구사항 변경, 잘못된 설계 등에 유연하게 대처할 수 없다는 단점이 있다.<br>
 
 #### Iterative Model
-: SDLC의 각 단계를 여러 cycle을 거치며 진행하는 소프트웨어 개발 방법론.
+: SDLC의 각 단계를 여러 cycle을 거치며 진행하는 소프트웨어 개발 방법론.<br>
 - Incremental Model, Evolutionary Model, Component-Based Development(CBD), Iterative(Agile) Model, (Retional) Unified Process(UP) 등 많은 방법론들이 있었지만, 이제는 개념적으로만 남아 있고 거의 통합됐다고 보면 된다.<br>
 - Waterfall 모델의 일부 단계에 반복을 추가하거나 여러 번의 prototype을 산출하여 feedback을 반영하거나 구현 범위를 나눠 각 구현 범위에 대해 SDLC를 진행한 후 합치는 등 여러 방식의 iteration 방식을 적용할 수 있다.<br>
 - 요구사항이 불확실하거나 빠른 변화에 대응해야 하는 프로젝트에 적합하다.<br>
