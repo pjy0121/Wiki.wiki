@@ -63,6 +63,7 @@ Use Case와 Actor 간의 관계. Actor와 Use Case 사이의 실선으로 표현
 - 추가 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
 
 #### Sequence Diagram
+Domain Model에 있는 객체들을 Role로 삼고 모든 Use Case들에 대하여 Use Case를 하나씩 가져 와서 operation으로 구성하고 이를 class diagram에 채워가는 방식으로 incremental하게 설계해나간다.<br>
 <<작성필요>><br>
 #### Class Diagram
 <<작성필요>><br>
@@ -82,22 +83,35 @@ Use Case와 Actor 간의 관계. Actor와 Use Case 사이의 실선으로 표현
 ## OOP의 과정
 OOA(Analysis) -> OOD(Design) -> OOI(Implementation)<br>
 
-(1) OOA : problem domain에 대한 requirement, object identification 단계<br>
-- 소프트웨어가 사용되는 환경의 application domain을 이해하고 요구사항을 정의한다.<br>
-=> Use Case Diagram과 SRS(Software Requirements Specification) 산출
+OOAD에는 UML Diagram들을 사용하며, 다음과 같은 과정을 한 단계씩 진행하는 Waterfall 방식이나 여러 Cycle을 거치는 Iterative한 방식으로 진행할 수 있다.
+```
+(1) 모든 Use Case들을 다 찾는다.
+(2) 객체들을 다 찾아서 Domain Model을 그린다.
+----------------------------------------------------------------------------------------------------------------------- OOA
+(3) (1), (2) 에서 찾은 모든 Use Case들에 대해 (4), (5)를 반복한다.
+(4) Domain Model에 있는 객체들 사이에서 Use Case에 따른 시나리오를 파악하고, 이를 Sequence Diagram으로 나타낸다.
+(5) Sequence Diagram을 통해 나온 operation들을 Class Diagram에 추가한다.
+----------------------------------------------------------------------------------------------------------------------- OOD
+(6) 설계에 입각하여 프로그래밍 & 테스팅한다.
+----------------------------------------------------------------------------------------------------------------------- OOP
+```
 
-- 정의된 요구사항에 따라 필요한 class와 object를 정의한다.<br>
-=> 추상화된 개념적 모델(Domain Model) 산출
+- OOA : problem domain에 대한 requirement, object identification 단계<br>
+    - 소프트웨어가 사용되는 환경의 application domain을 이해하고 요구사항을 정의한다.<br>
+    => Use Case Diagram과 SRS(Software Requirements Specification) 산출
 
-(2) OOD : 추상적인 모델을 실제로 구현 가능한 객체로 만들고, 객체들 간의 상호작용을 정의하는 단계<br>
-- 클래스들 간의 관계와 객체들이 가져야 하는 데이터(attribute)와 행위(operation)를 정의한다.<br>
-=> static한 Class Diagram 산출
+    - 정의된 요구사항에 따라 필요한 class와 object를 정의한다.<br>
+    => 추상화된 개념적 모델(Domain Model) 산출
 
-- 요구사항을 만족시키기 위해 객체들이 상호작용하는 구체적인 시나리오를 정의한다.<br>
-=> dynamic한 Sequence Diagram 산출
+- OOD : 추상적인 모델을 실제로 구현 가능한 객체로 만들고, 객체들 간의 상호작용을 정의하는 단계<br>
+    - 클래스들 간의 관계와 객체들이 가져야 하는 데이터(attribute)와 행위(operation)를 정의한다.<br>
+    => static한 Class Diagram 산출
 
-(3) OOI<br>
-<<작성필요>><br>
+    - 요구사항을 만족시키기 위해 객체들이 상호작용하는 구체적인 시나리오를 정의한다.<br>
+    => dynamic한 Sequence Diagram 산출
+
+- OOI<br>
+    <<작성필요>><br>
 
 
 ## OOP의 주요 특성
