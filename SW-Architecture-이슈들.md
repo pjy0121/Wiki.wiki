@@ -1,4 +1,4 @@
-* [객체지향](#객체지향)
+* [SW Architecture](#sw-architecture)
    * [OOP의 과정](#oop의-과정)
    * [OOP의 주요 특성](#oop의-주요-특성)
    * [SOLID 원칙](#solid-원칙)
