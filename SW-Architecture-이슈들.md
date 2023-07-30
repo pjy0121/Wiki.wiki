@@ -10,10 +10,10 @@
    * [다형성](#다형성polymorphism)
    * [디자인 패턴](#디자인-패턴design-pattern)
 
-* issues
-   * [절차지향(SASD) vs 객체지향(OOAD) 설계 방법론](#issue-절차지향sasd-vs-객체지향ooad-설계-방법론)
-   * [다형성을 구현하는 방법 - Inheritance vs Composition](#issue-다형성을-구현하는-방법---inheritance-vs-composition)
-   * [다중 상속의 문제점](#issue-다중-상속의-문제점)
+* ⭕ issues
+   * [절차지향(SASD) vs 객체지향(OOAD) 설계 방법론](#-절차지향sasd-vs-객체지향ooad-설계-방법론)
+   * [다형성을 구현하는 방법 - Inheritance vs Composition](#-다형성을-구현하는-방법---inheritance-vs-composition)
+   * [다중 상속의 문제점](#-다중-상속의-문제점)
 
 # 소프트웨어 공학
 
@@ -32,7 +32,7 @@
 ![image](https://github.com/pjy0121/Wiki/assets/26163564/6efea82b-b50d-4080-8c2a-9aaedb2dae78)
 
 #### Use Case Diagram
-: external actor와 우리의 시스템을 어떻게 사용하는지를 시나리오 기반의 텍스트와 그림으로 표현하는 diagram. 각각의 use case에 해당하는 시나리오를 텍스트로 적은 테이블(ex) fully dressed form)까지 함께 작성하는 것이 좋다.<br>
+: external actor와 우리의 시스템을 어떻게 사용하는지(🔸기능적 요구사항)를 시나리오 기반의 텍스트와 그림으로 표현하는 diagram. 각각의 use case에 해당하는 시나리오를 텍스트로 적은 테이블(ex) fully dressed form)까지 함께 작성하는 것이 좋다.<br>
 
 **구성 요소**<br>
 
@@ -70,7 +70,7 @@ Use Case와 Actor 간의 관계. Actor와 Use Case 사이의 실선으로 표현
 
 
 # SW Architecture
-### issue. 절차지향(SASD) vs 객체지향(OOAD) 설계 방법론
+### ⭕ 절차지향(SASD) vs 객체지향(OOAD) 설계 방법론
 설계 방법론 | 절차지향(Structured Analysis and Design) | 객체지향(Object Oriented Analysis and Design)
 ------------- | ------------- | -------------
 주요 관심사 | data manipulation을 하기 위한 procedure들, 내부 동작을 위한 알고리즘과 자료구조 | 객체들, 객체들 간의 관계와 상호작용(object collaboration message passing) 
@@ -81,10 +81,21 @@ Use Case와 Actor 간의 관계. Actor와 Use Case 사이의 실선으로 표현
 
 ## OOP의 과정
 OOA(Analysis) -> OOD(Design) -> OOI(Implementation)<br>
-(1) OOA<br>
-<<작성필요>><br>
-(2) OOD<br>
-<<작성필요>><br>
+
+(1) OOA : problem domain에 대한 requirement, object identification 단계<br>
+- 소프트웨어가 사용되는 환경의 application domain을 이해하고 요구사항을 정의한다.<br>
+=> Use Case Diagram과 SRS(Software Requirements Specification) 산출
+
+- 정의된 요구사항에 따라 필요한 class와 object를 정의한다.<br>
+=> 추상화된 개념적 모델(Domain Model) 산출
+
+(2) OOD : 추상적인 모델을 실제로 구현 가능한 객체로 만들고, 객체들 간의 상호작용을 정의하는 단계<br>
+- 클래스들 간의 관계와 객체들이 가져야 하는 데이터(attribute)와 행위(operation)를 정의한다.<br>
+=> static한 Class Diagram 산출
+
+- 요구사항을 만족시키기 위해 객체들이 상호작용하는 구체적인 시나리오를 정의한다.<br>
+=> dynamic한 Sequence Diagram 산출
+
 (3) OOI<br>
 <<작성필요>><br>
 
@@ -138,7 +149,7 @@ OOA(Analysis) -> OOD(Design) -> OOI(Implementation)<br>
     - has-a 관계(어떤 객체가 다른 객체를 포함하는 관계일 때)를 나타내는 경우에 적합하다.<br>
     ex) 컴퓨터는 CPU를 가지고 있다.
 
-### issue. 다형성을 구현하는 방법 - Inheritance vs Composition
+### ⭕ 다형성을 구현하는 방법 - Inheritance vs Composition
 다형성을 구현하는 방법에는 다음 두 가지가 있다.<br>
 - 상속(Inheritance)을 통한 구현<br>
     : 코드 재사용성이 높아 적은 코드로 간결하게 구현할 수 있으며, 클래스 간의 관계가 명확히 보인다는 장점이 있는 반면, 결합도가 높아 유지보수가 어려울 수 있고, 다중 상속으로 인한 문제가 발생할 수 있다.<br>
@@ -317,7 +328,7 @@ Composition: Aggregation의 특별한 경우인데, 이것을 "죽음의" 연관
 
 한 문제는 여러 개의 선택지를 가질 수 있고, 선택지는 여러 문제에 속할 수 없습니다. 문제를 소멸 시킬 때, 선택지도 함께 소멸될 것입니다.
 
-### issue. 다중 상속의 문제점
+### ⭕ 다중 상속의 문제점
 C++은 다중 상속이 지원되지만 java는 다중 상속의 여러가지 위험성 때문에 지원하지 않는다.
 
 - 다이아몬드 문제(Diamond Problem) : 클래스 D가 클래스 A로부터 파생된 두 개 이상의 클래스(B, C)로부터 상속을 받았다고 가정해보자. A의 함수를 B, C가 각자 overriding 했다면 클래스 D를 통해 해당 함수를 호출했을 때 어떤 함수가 불려야 하는지가 모호해지는 문제가 생긴다.
