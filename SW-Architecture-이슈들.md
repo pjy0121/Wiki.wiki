@@ -100,22 +100,24 @@ OOAD에는 UML Diagram들을 사용하며, 다음과 같은 과정을 한 단계
 -------------------------------------------------------- OOP ---------------------------------------------------
 ```
 
-- OOA : problem domain에 대한 requirement, object identification 단계<br>
-    - 소프트웨어가 사용되는 환경의 application domain을 이해하고 요구사항을 정의한다.<br>
+#### OOA
+: problem domain에 대한 requirement, object identification 단계<br>
+- 소프트웨어가 사용되는 환경의 application domain을 이해하고 요구사항을 정의한다.<br>
     => Use Case Diagram과 SRS(Software Requirements Specification) 산출
 
-    - 정의된 요구사항에 따라 필요한 class와 object를 정의한다.<br>
+- 정의된 요구사항에 따라 필요한 class와 object를 정의한다.<br>
     => 추상화된 개념적 모델(Domain Model) 산출
 
-- OOD : 추상적인 모델을 실제로 구현 가능한 객체로 만들고, 객체들 간의 상호작용을 정의하는 단계<br>
-    - 클래스들 간의 관계와 객체들이 가져야 하는 데이터(attribute)와 행위(operation)를 정의한다.<br>
+#### OOD
+: 추상적인 모델을 실제로 구현 가능한 객체로 만들고, 객체들 간의 상호작용을 정의하는 단계<br>
+- 클래스들 간의 관계와 객체들이 가져야 하는 데이터(attribute)와 행위(operation)를 정의한다.<br>
     => static한 Class Diagram 산출
 
-    - 요구사항을 만족시키기 위해 객체들이 상호작용하는 구체적인 시나리오를 정의한다.<br>
+- 요구사항을 만족시키기 위해 객체들이 상호작용하는 구체적인 시나리오를 정의한다.<br>
     => dynamic한 Sequence Diagram 산출
 
-- OOI<br>
-    <<작성필요>><br>
+#### OOI
+<<작성필요>><br>
 
 
 ## OOP의 주요 특성
@@ -361,7 +363,7 @@ C++은 다중 상속이 지원되지만 java는 다중 상속의 여러가지 �
 : 널리 사용되는 Coding Style에 이름을 부여 한 것<br>
 GoF(Gangs Of Four)'s Design Pattern : 1994년에 4명의 C++ 개발자가 만든 책의 제목으로, 23개의 디자인 패턴을 소개<br>
 
-DOTO : 한 눈에 보는 디자인 패턴 Keyword 요약 정리<br>
+<<작성 필요 : 한 눈에 보는 디자인 패턴 Keyword 요약 정리>><br>
 
 #### (1) Prototype Pattern
 : 견본이 되는 객체를 만들고 견본 객체를 복사(clone)해서 새로운 객체를 만드는 패턴.<br>
