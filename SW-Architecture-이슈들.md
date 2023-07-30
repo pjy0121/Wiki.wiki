@@ -8,10 +8,20 @@
    * [디자인 패턴](#디자인-패턴design-pattern)
 
 * issues
+   * [절차지향(SASD) vs 객체지향(OOAD) 설계 방법론](#issue-절차지향SASD-vs-객체지향OOAD-설계-방법론)
    * [다형성을 구현하는 방법 - inheritance vs composition](#issue-다형성을-구현하는-방법---inheritance-vs-composition)
    * [다중 상속의 문제점](#issue-다중-상속의-문제점)
 
-# 객체지향
+# SW Architecture
+### issue. 절차지향(SASD) vs 객체지향(OOAD) 설계 방법론
+설계 방법론 | 절차지향(Structured Analysis and Design) | 객체지향(Object Oriented Analysis and Design)
+------------- | ------------- | -------------
+주요 관심사 | data manipulation을 하기 위한 procedure들, 내부 동작을 위한 알고리즘과 자료구조 | 객체들, 객체들 간의 관계와 상호작용(object collaboration message passing) 
+개발 방식 | Top-Down Divide & Conquer 방식 | Bottom-Up
+주요 Diagram | - SA : DFD(Data Flow Diagram)<br>- SD : Structed Chart | - OOA : Use Case Diagram<br>- OOD : Sequence Diagram, Class Diagram
+주요 특징 | - 데이터와 함수가 분리되어 있고 데이터가 함수로 전달되어 처리됨<br>- 데이터와 함수가 모두 외부로 노출됨<br>- 필요한 메모리를 직접 관리할 수 있기 때문에 메모리 사용 최적화, low-level 메모리 조작, 입출력 작업과 같은 시스템 수준 제어에 효율적<br>=> 하드웨어 제어가 필요한 low-level/임베디드 프로그래밍<br>- 코드의 재사용성이 낮고 복잡한 프로젝트의 관리가 어렵고 유지보수성이 떨어짐 | - 데이터와 관련 함수를 클래스로 묶어 객체를 통해 참조<br>- Encapsulation(캡슐화)를 통해 내부 데이터와 구현을 외부에 감추고 외부에서는 객체의 인터페이스를 통해 상호작용<br>- 여러 구성 요소가 얽혀 있는 복잡한 시스템 구현에 적합함
+ 
+
 ## OOP의 과정
 OOA(Analysis) -> OOD(Design) -> OOI(Implementation)<br>
 (1) OOA<br>
