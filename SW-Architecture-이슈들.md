@@ -86,7 +86,7 @@ iteration이 끝나면 requirement workshop을 한다.<br>
 
 ex)
 
-<img width="500" alt="image" src="https://github.com/pjy0121/Wiki/assets/26163564/3525ea0f-ef89-4999-955b-6bc8be642964">
+<img width="511" alt="image" src="https://github.com/pjy0121/Wiki/assets/26163564/c3394b13-21b8-4bb8-b6db-378850479287">
 
 #### Sequence Diagram
 Domain Model에 있는 객체들을 Role로 삼고 모든 Use Case들에 대하여 Use Case를 하나씩 가져 와서 operation(parameter 포함)으로 구성하고 이를 class diagram에 채워가는 방식으로 incremental하게 설계해나간다.<br>
