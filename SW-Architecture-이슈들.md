@@ -151,11 +151,12 @@ OOAD에는 UML Diagram들을 사용하며, 다음과 같은 과정을 한 단계
 
 #### OOA
 : problem domain에 대한 requirement, object identification 단계<br>
-- 소프트웨어가 사용되는 환경의 application domain을 이해하고 요구사항을 정의한다.<br>
+- 소프트웨어가 사용되는 환경의 application domain을 이해하고 기능적/비기능적 요구사항을 정의한다.<br>
     => Use Case Diagram과 SRS(Software Requirements Specification) 산출
 
 - 정의된 요구사항에 따라 필요한 class와 object를 정의한다.<br>
     => 추상화된 개념적 모델(Domain Model) 산출
+    => 클래스 다이어그램의 초안이 됨
 
 #### OOD
 : 추상적인 모델을 실제로 구현 가능한 객체로 만들고, 객체들 간의 상호작용을 정의하는 단계<br>
@@ -167,6 +168,15 @@ OOAD에는 UML Diagram들을 사용하며, 다음과 같은 과정을 한 단계
 
 #### OOI
 <<작성필요>><br>
+
+
+### ⭕ 기능적 요구사항 vs 비기능적 요구사항
+
+&nbsp; | 기능적 요구사항(Functional Requirements) | 비기능적 요구사항(Non-Functional Requirements, NFR)
+------ | ------ | ------
+정의 | 소프트웨어가 무엇을 해야 하는지, 사용자를 위해 제공하는 서비스와 기능이 무엇인지 기술 | 소프트웨어의 품질 특성이나 성능에 대한 제약조건들을 기술
+예시 | 입/출력, 데이터의 종류, 이루어지는 계산, 시점, 동기화 등 | 하드웨어 제약, 개발 환경, 사용할 개발 방법론, 품질 관련 제약 사항 등
+상세 예시 | - 사용자가 이메일을 작성할 수 있어야 한다.<br>- 사용자가 수신한 이메일을 읽을 수 있어야 한다.<br>- 사용자가 이메일을 삭제할 수 있어야 한다. | - 응답시간(Response Time): 이메일을 읽거나 보낼 때 시스템은 2초 이내에 응답해야 한다.<br>- 사용성(Usability): 사용자는 최소한의 훈련을 받고도 이메일을 쉽게 작성하고 관리할 수 있어야 한다.<br>- 보안(Security): 사용자의 이메일과 개인 정보는 암호화되어 전송되어야 한다.
 
 
 ## OOP의 주요 특성
