@@ -174,7 +174,7 @@ OOAD에는 UML Diagram들을 사용하며, 다음과 같은 과정을 한 단계
 
 ### ⭕ 기능적 요구사항 vs 비기능적 요구사항
 
-&nbsp; | 기능적 요구사항(Functional Requirements) | 비기능적 요구사항(Non-Functional Requirements, NFR)
+분류 | 기능적 요구사항(Functional Requirements) | 비기능적 요구사항(Non-Functional Requirements, NFR)
 :------: | ------ | ------
 **정의** | 소프트웨어가 무엇을 해야 하는지, 사용자를 위해 제공하는 서비스와 기능이 무엇인지 기술 | 소프트웨어의 품질 특성이나 성능에 대한 제약조건들을 기술
 **예시** | 입/출력, 데이터의 종류, 이루어지는 계산, 시점, 동기화 등 | 하드웨어 제약, 개발 환경, 사용할 개발 방법론, 품질 관련 제약 사항 등
