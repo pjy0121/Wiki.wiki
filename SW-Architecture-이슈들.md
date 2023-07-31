@@ -81,8 +81,11 @@ iteration이 끝나면 requirement workshop을 한다.<br>
 **Actor** | 시스템과 상호작용하는 개체(entity) | 사람 모양 그림 | - 왼쪽에 그려지는 Actor는 시스템 외부에서 시스템과 상호작용하는 사용자 또는 외부 시스템을 나타낸다. 시스템의 기능을 사용하거나 시스템으로부터 정보를 받는 주체를 왼쪽 Actor로 선정하면 된다.<br>ex) 시스템의 사용자, 고객, 외부 서비스, 다른 시스템 등<br><br>- 오른쪽에 그려지는 Actor는 주로 시스템 자체에 의해 수행되는 백그라운드 작업이나 시스템의 일부로서의 다른 부분을 나타낸다. 시스템 내부에서 동작하며 외부 사용자와는 직접적으로 상호작용하지 않는 주체를 오른쪽 Actor로 선정하면 된다.<br>ex) 시스템의 내부 프로세스, 자동화된 작업, 데이터베이스, 기타 서비스 등
 **Use Case** | Actor와 연결되어 시스템이 수행하는 기능적인 요구사항을 나타내는 요소 | 동그라미와 Text | Use Case 안에 사용자 또는 Actor가 시스템으로부터 기대하는 결과를 기술한다. 따라서 하나의 Use Case "어떤 것을" 시스템이 "어떻게" 수행하는지를 나타낸다.
 **Association(연관)** | Use Case와 Actor 간의 관계 | Actor와 Use Case 사이의 실선 | 하나의 Actor가 여러 Use Case와 연관되거나, 하나의 Use Case가 여러 Actor와 연관될 수 있다.
-**Include(포함)** | 하나의 Use Case가 다른 Use Case를 포함하는 관계 | 두 Use Case 사이의 점선 화살표와 ```<<include>>``` 표시 | - 어떤 기능을 행하는데 반드시 내부적으로 수행되어야 하는 기능을 의미하며, 두 Use Case 간의 선후관계를 의미하는 것이 아니다.<br>- 포함되는 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
-**Extend(확장)** | 하나의 Use Case가 다른 Use Case를 확장하는 관계 | 두 Use Case 사이의 점선 화살표와 ```<<extend>>``` 표시 | - 추가적인 기능이 필요한 상황에서 다른 Use Case를 확장하여 기능을 추가하는 것을 의미한다.<br>- 추가 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
+**Include(포함)** | 하나의 Use Case가 다른 Use Case를 포함하는 관계 | 두 Use Case 사이의 점선 화살표와 ```<<include>>``` 표시 | - 어떤 기능을 행하는데 반드시 내부적으로 수행되어야 하는 기능을 의미하며, 두 Use Case 간의 선후관계를 의미하는 것이 아니다.<br>- 포함되는 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.<br>ex) 기본 Use Case : "티켓 구매", 포함 Use Case : "결제"
+**Extend(확장)** | 하나의 Use Case가 다른 Use Case를 확장하는 관계 | 두 Use Case 사이의 점선 화살표와 ```<<extend>>``` 표시 | - optional한 추가 기능이 있는 상황에서 다른 Use Case를 확장하여 기능을 추가하는 것을 의미한다.<br>- 추가 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.<br>ex) 기본 Use Case : "티켓 구매", 확장 Use Case : "할인 쿠폰 적용"
+
+ex)
+<img width="361" alt="image" src="https://github.com/pjy0121/Wiki/assets/26163564/3525ea0f-ef89-4999-955b-6bc8be642964">
 
 #### Sequence Diagram
 Domain Model에 있는 객체들을 Role로 삼고 모든 Use Case들에 대하여 Use Case를 하나씩 가져 와서 operation(parameter 포함)으로 구성하고 이를 class diagram에 채워가는 방식으로 incremental하게 설계해나간다.<br>
