@@ -15,6 +15,8 @@
    * [절차지향(SASD) vs 객체지향(OOAD) 설계 방법론](#-절차지향sasd-vs-객체지향ooad-설계-방법론)
    * [다형성을 구현하는 방법 - Inheritance vs Composition](#-다형성을-구현하는-방법---inheritance-vs-composition)
    * [다중 상속의 문제점](#-다중-상속의-문제점)
+   * [기능적 요구사항 vs 비기능적 요구사항](#-기능적-요구사항-vs-비기능적-요구사항)
+
 
 # 소프트웨어 공학
 
@@ -75,12 +77,12 @@ iteration이 끝나면 requirement workshop을 한다.<br>
 - 구성 요소<br>
 
 구성 요소 | 정의 | 표현 방식 | Description
-------------- | ------------- | ------------- | -------------
-Actor | 시스템과 상호작용하는 개체(entity) | 사람 모양 그림 | - 왼쪽에 그려지는 Actor는 시스템 외부에서 시스템과 상호작용하는 사용자 또는 외부 시스템을 나타낸다. 시스템의 기능을 사용하거나 시스템으로부터 정보를 받는 주체를 왼쪽 Actor로 선정하면 된다.<br>ex) 시스템의 사용자, 고객, 외부 서비스, 다른 시스템 등<br><br>- 오른쪽에 그려지는 Actor는 주로 시스템 자체에 의해 수행되는 백그라운드 작업이나 시스템의 일부로서의 다른 부분을 나타낸다. 시스템 내부에서 동작하며 외부 사용자와는 직접적으로 상호작용하지 않는 주체를 오른쪽 Actor로 선정하면 된다.<br>ex) 시스템의 내부 프로세스, 자동화된 작업, 데이터베이스, 기타 서비스 등
-Use Case | Actor와 연결되어 시스템이 수행하는 기능적인 요구사항을 나타내는 요소 | 동그라미와 Text | Use Case 안에 사용자 또는 Actor가 시스템으로부터 기대하는 결과를 기술한다. 따라서 하나의 Use Case "어떤 것을" 시스템이 "어떻게" 수행하는지를 나타낸다.
-Association(연관) | Use Case와 Actor 간의 관계 | Actor와 Use Case 사이의 실선 | 하나의 Actor가 여러 Use Case와 연관되거나, 하나의 Use Case가 여러 Actor와 연관될 수 있다.
-Include(포함) | 하나의 Use Case가 다른 Use Case를 포함하는 관계 | 두 Use Case 사이의 점선 화살표와 ```<<include>>``` 표시 | - 어떤 기능을 행하는데 반드시 내부적으로 수행되어야 하는 기능을 의미하며, 두 Use Case 간의 선후관계를 의미하는 것이 아니다.<br>- 포함되는 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
-Extend(확장) | 하나의 Use Case가 다른 Use Case를 확장하는 관계 | 두 Use Case 사이의 점선 화살표와 ```<<extend>>``` 표시 | - 추가적인 기능이 필요한 상황에서 다른 Use Case를 확장하여 기능을 추가하는 것을 의미한다.<br>- 추가 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
+:-------------: | ------------- | ------------- | -------------
+**Actor** | 시스템과 상호작용하는 개체(entity) | 사람 모양 그림 | - 왼쪽에 그려지는 Actor는 시스템 외부에서 시스템과 상호작용하는 사용자 또는 외부 시스템을 나타낸다. 시스템의 기능을 사용하거나 시스템으로부터 정보를 받는 주체를 왼쪽 Actor로 선정하면 된다.<br>ex) 시스템의 사용자, 고객, 외부 서비스, 다른 시스템 등<br><br>- 오른쪽에 그려지는 Actor는 주로 시스템 자체에 의해 수행되는 백그라운드 작업이나 시스템의 일부로서의 다른 부분을 나타낸다. 시스템 내부에서 동작하며 외부 사용자와는 직접적으로 상호작용하지 않는 주체를 오른쪽 Actor로 선정하면 된다.<br>ex) 시스템의 내부 프로세스, 자동화된 작업, 데이터베이스, 기타 서비스 등
+**Use Case** | Actor와 연결되어 시스템이 수행하는 기능적인 요구사항을 나타내는 요소 | 동그라미와 Text | Use Case 안에 사용자 또는 Actor가 시스템으로부터 기대하는 결과를 기술한다. 따라서 하나의 Use Case "어떤 것을" 시스템이 "어떻게" 수행하는지를 나타낸다.
+**Association(연관)** | Use Case와 Actor 간의 관계 | Actor와 Use Case 사이의 실선 | 하나의 Actor가 여러 Use Case와 연관되거나, 하나의 Use Case가 여러 Actor와 연관될 수 있다.
+**Include(포함)** | 하나의 Use Case가 다른 Use Case를 포함하는 관계 | 두 Use Case 사이의 점선 화살표와 ```<<include>>``` 표시 | - 어떤 기능을 행하는데 반드시 내부적으로 수행되어야 하는 기능을 의미하며, 두 Use Case 간의 선후관계를 의미하는 것이 아니다.<br>- 포함되는 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
+**Extend(확장)** | 하나의 Use Case가 다른 Use Case를 확장하는 관계 | 두 Use Case 사이의 점선 화살표와 ```<<extend>>``` 표시 | - 추가적인 기능이 필요한 상황에서 다른 Use Case를 확장하여 기능을 추가하는 것을 의미한다.<br>- 추가 기능 쪽에서 화살표가 시작되어 기본 기능 쪽으로 이어진다.
 
 #### Sequence Diagram
 Domain Model에 있는 객체들을 Role로 삼고 모든 Use Case들에 대하여 Use Case를 하나씩 가져 와서 operation(parameter 포함)으로 구성하고 이를 class diagram에 채워가는 방식으로 incremental하게 설계해나간다.<br>
@@ -124,12 +126,12 @@ iteration over a collection 기능도 확인하기<br>
 
 # SW Architecture
 ### ⭕ 절차지향(SASD) vs 객체지향(OOAD) 설계 방법론
-설계 방법론 | 절차지향(Structured Analysis and Design) | 객체지향(Object Oriented Analysis and Design)
-------------- | ------------- | -------------
-주요 관심사 | data manipulation을 하기 위한 procedure들, 내부 동작을 위한 알고리즘과 자료구조 | 객체들, 객체들 간의 관계와 상호작용(object collaboration message passing) 
-개발 방식 | Top-Down Divide & Conquer 방식 | Bottom-Up
-주요 Diagram | - SA : DFD(Data Flow Diagram)<br>- SD : Structed Chart | - OOA : Use Case Diagram<br>- OOD : Sequence Diagram, Class Diagram
-주요 특징 | - 데이터와 함수가 분리되어 있고 데이터가 함수로 전달되어 처리됨<br>- 데이터와 함수가 모두 외부로 노출됨<br>- 필요한 메모리를 직접 관리할 수 있기 때문에 메모리 사용 최적화, low-level 메모리 조작, 입출력 작업과 같은 시스템 수준 제어에 효율적<br>=> 하드웨어 제어가 필요한 low-level/임베디드 프로그래밍<br>- 코드의 재사용성이 낮고 복잡한 프로젝트의 관리가 어렵고 유지보수성이 떨어짐 | - 데이터와 관련 함수를 클래스로 묶어 객체를 통해 참조<br>- Encapsulation(캡슐화)를 통해 내부 데이터와 구현을 외부에 감추고 외부에서는 객체의 인터페이스를 통해 상호작용<br>- 여러 구성 요소가 얽혀 있는 복잡한 시스템 구현에 적합함
+**설계 방법론** | 절차지향(Structured Analysis and Design) | 객체지향(Object Oriented Analysis and Design)
+:-------------: | ------------- | -------------
+**주요 관심사** | data manipulation을 하기 위한 procedure들, 내부 동작을 위한 알고리즘과 자료구조 | 객체들, 객체들 간의 관계와 상호작용(object collaboration message passing) 
+**개발 방식** | Top-Down Divide & Conquer 방식 | Bottom-Up
+**주요 Diagram** | - SA : DFD(Data Flow Diagram)<br>- SD : Structed Chart | - OOA : Use Case Diagram<br>- OOD : Sequence Diagram, Class Diagram
+**주요 특징** | - 데이터와 함수가 분리되어 있고 데이터가 함수로 전달되어 처리됨<br>- 데이터와 함수가 모두 외부로 노출됨<br>- 필요한 메모리를 직접 관리할 수 있기 때문에 메모리 사용 최적화, low-level 메모리 조작, 입출력 작업과 같은 시스템 수준 제어에 효율적<br>=> 하드웨어 제어가 필요한 low-level/임베디드 프로그래밍<br>- 코드의 재사용성이 낮고 복잡한 프로젝트의 관리가 어렵고 유지보수성이 떨어짐 | - 데이터와 관련 함수를 클래스로 묶어 객체를 통해 참조<br>- Encapsulation(캡슐화)를 통해 내부 데이터와 구현을 외부에 감추고 외부에서는 객체의 인터페이스를 통해 상호작용<br>- 여러 구성 요소가 얽혀 있는 복잡한 시스템 구현에 적합함
  
 
 ## OOP의 과정
