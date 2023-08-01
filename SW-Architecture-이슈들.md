@@ -9,7 +9,7 @@
    * [SOLID 원칙](#solid-원칙)
    * [Inheritance vs Association vs Aggregation vs Composition](#inheritance-vs-association-vs-aggregation-vs-composition)
    * [다형성](#다형성polymorphism)
-   * [설계 패턴](#설계-패턴architecture-patterns)
+   * [아키텍처 패턴](#아키텍처-패턴architecture-patterns)
    * [디자인 패턴](#디자인-패턴design-patterns)
 
 * ⭕ issues
@@ -426,7 +426,7 @@ C++은 다중 상속이 지원되지만 java는 다중 상속의 여러가지 �
 - 복잡성 증대 : 클래스들 간의 관계(의존성)가 매우 복잡해지며, 상속 받은 필드와 메소드에 대한 추적이 쉽지가 않다. 이에 따라 코드 가독성이 떨어질 수 있다.
 - 결합도 증가 : 클래스 간의 결합도가 증가한다. 어떤 클래스의 변경에 의해 다른 클래스들이 영향을 받을 가능성이 높아져 소스코드 유지보수가 어려워질 수 있다.
 
-## 설계 패턴(Architecture Patterns)
+## 아키텍처 패턴(Architecture Patterns)
 
 
 ## 디자인 패턴(Design Patterns)
