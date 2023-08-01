@@ -1,5 +1,5 @@
 # 이슈들
-[SW Architecture 이슈들](/pjy0121/Wiki/wiki/sw-architecture-이슈들)
+- [SW Architecture 이슈들](/pjy0121/Wiki/wiki/sw-architecture-이슈들)
 
 ### Node.js
 - [Node.js 시작하기](/pjy0121/Wiki/wiki/nodejs-시작하기)
