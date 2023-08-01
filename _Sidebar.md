@@ -1,6 +1,9 @@
+# 이슈들
+[SW Architecture 이슈들](/pjy0121/Wiki/wiki/sw-architecture-이슈들)
+
 ### Node.js
-- [Node.js 시작하기](/pjy0121/Wiki/wiki/Node.js-시작하기)
-- [Twitter Bootstrap 적용하기](/pjy0121/Wiki/wiki/Twitter-Bootstrap-적용하기)
+- [Node.js 시작하기](/pjy0121/Wiki/wiki/nodejs-시작하기)
+- [Twitter Bootstrap 적용하기](/pjy0121/Wiki/wiki/twitter-bootstrap-적용하기)
 
 ### C++
 1. [namespace](/pjy0121/Wiki/wiki/cpp-namespace)
@@ -14,8 +17,8 @@
 9. [동적할당](/pjy0121/Wiki/wiki/cpp-동적할당)
 10. [상속](/pjy0121/Wiki/wiki/cpp-상속)
 11. [가상 함수](/pjy0121/Wiki/wiki/cpp-가상-함수)
-12. [Make](/pjy0121/Wiki/wiki/cpp-Make)
-13. [CMake](/pjy0121/Wiki/wiki/cpp-CMake)
+12. [Make](/pjy0121/Wiki/wiki/cpp-make)
+13. [CMake](/pjy0121/Wiki/wiki/cpp-cmake)
 14. [함수 포인터](/pjy0121/Wiki/wiki/cpp-함수-포인터)
 15. [smart pointer](/pjy0121/Wiki/wiki/cpp-smart-pointer)
 16. [type casting](/pjy0121/Wiki/wiki/cpp-type-casting)
