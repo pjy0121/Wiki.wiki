@@ -433,7 +433,7 @@ C++은 다중 상속이 지원되지만 java는 다중 상속의 여러가지 �
 - 변화와 확장에 유연하고 잘 구조화된 객체지향 시스템을 설계할 수 있다.
 - 개발자들 사이에서 간결하고 효과적인 의사소통 수단이 된다.
 
-![image](https://github.com/pjy0121/Wiki/assets/26163564/9d02a7dc-3749-4e61-b6fa-ea7417e4c0f5)
+![image](https://github.com/pjy0121/Wiki/assets/26163564/9c3bc249-0c3c-4f87-9c89-9fb12c436fe6)
 
 
 #### (1) Prototype Pattern
