@@ -440,12 +440,15 @@ C++은 다중 상속이 지원되지만 java는 다중 상속의 여러가지 �
 
 - Creational Patterns<br>
 : 생성의 책임을 클라이언트가 갖는 것이 아니라 다른 클래스나 객체에게 위임하여 객체 간의 결합도를 낮추고 객체 생성의 복잡도를 숨기는 방법. 즉, 클라이언트는 new 연산자를 사용하지 않고도 객체를 제공 받을 수 있다.
+**"Separate creation"**
 
 - Structural Patterns<br>
 : 클래스와 객체 조합하여 더 크고 복잡한 구조를 만드는 방법. 클래스들 사이의 관계를 조직화하고, 인터페이스를 통해 상호작용하도록 설계하여 유지보수와 확장을 용이하게 한다.
+**"Organize classes and objects"**
 
 - Behavioral Patterns<br>
 : 객체들의 행동 방식과 책임 분배에 초점을 맞춰 소프트웨어 구조를 단순화하고 유연성을 제공하는 방법.
+**"Assigning responsibilities"**
 
 - Class Scope Patterns<br>
 : Class들의 관계만을 이용해 정의된 패턴들.
