@@ -1,8 +1,13 @@
 # 이슈들
 - [SW Architecture 이슈들](/pjy0121/Wiki/wiki/sw-architecture-이슈들)
+- [네트워크 이슈들](/pjy0121/Wiki/wiki/네트워크-이슈들)
+- [운영체제 이슈들](/pjy0121/Wiki/wiki/네트워크-이슈들)
+- [컴퓨터 구조 이슈들](/pjy0121/Wiki/wiki/컴퓨터 구조-이슈들)
+- [클라우드 이슈들](/pjy0121/Wiki/wiki/클라우드-이슈들)
 
 ### Web Programming
 - [Node.js 시작하기](/pjy0121/Wiki/wiki/nodejs-시작하기)
+- [마크다운 언어 문법(Github Flavored Markdown)](/pjy0121/Wiki/wiki/마크다운-언어-문법-github-flavored-markdown)
 
 ### C++
 1. [namespace](/pjy0121/Wiki/wiki/cpp-namespace)
