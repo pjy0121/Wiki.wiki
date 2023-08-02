@@ -99,7 +99,7 @@ Message | - 객체들이 주고 받는 데이터(request & response)와 객체 �
 Life Line | 객체의 생명 주기를 나타내는 수직선 | 점선 | - 객체가 메시지와 상호작용하는 기간, 즉, 객체의 메소드 호출 시간과 반환 시간을 표시하는 데 사용된다.
 Activation | . | .
 
-- 메시지의 종류
+- **메시지의 종류**<br>
 (1) Synchronous Message (동기 메시지)<br>
 -▶<br>
 : 호출된 메서드의 실행이 완료되기 전까지 호출자 객체가 기다리는 메시지입니다.
@@ -144,8 +144,7 @@ s1 :Sale은 Sale class의 instance s1 이라고 보면 되고, :Sale은 Sale cla
 Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<br>
 
 
-
-- Combined Fragments and Operators
+- **Combined Fragments and Operators**
 : 여러 시나리오를 한 장에 압축하여 그리기 위해 존재하는 사전 정의된 요소들<br>
 Fragment| 기능 | Description
 :------: | ------ | ------
