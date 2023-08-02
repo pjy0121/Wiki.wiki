@@ -145,7 +145,7 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
 
 
 - **Combined Fragments and Operators**<br>
-: 여러 시나리오를 한 장에 압축하여 그리기 위해 존재하는 사전 정의된 요소들
+: 여러 시나리오를 한 장에 압축하여 그리기 위해 존재하는 사전 정의된 요소들. 각 Fragment의 범위를 큰 사각형으로 감싸서 시각적으로 표현한다.
 
 Fragment | 기능 | Description
 :------: | ------ | ------
