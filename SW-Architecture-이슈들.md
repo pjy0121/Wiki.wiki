@@ -98,50 +98,26 @@ ex)
 **Message** | - 객체들이 주고 받는 데이터(request & response)와 객체 간의 상호작용(메소드 호출과 반환)을 동시에 나타내는 화살표 | 메시지의 종류(하단에 기술)에 따른 화살표 | - 화살표의 방향은 data flow를 나타낸다.<br>- Diagram의 밑으로 갈수록 시간 순으로 나중에 호출되는 것이다. 단, 두 시나리오 간 dependency가 없을 경우, 실제 호출 순서는 바뀌어도 상관 없다. 특히 **```[seq]```** fragment가 있을 경우에는 반대로 그려진 순서대로 무조건 따르진 않는 다는 것을 것을 의미하기 때문에 모든 가능한 순서를 고려해야 하며, **```[strict]```** fragment가 있을 경우에는 이와 반대로 그려진 순서대로 해석해야 한다.<br>- 밖에서 Role로 들어오는 메시지를 Found Message, 밖으로 나가는 메시지를 Lost Message라 부른다. 이 두 메시지는 호출에 시간 간격이 발생하지 않는다고 가정한다.<br>- 호출부터 도달까지 시간이 걸리는 걸 표현하기 위해 대각선으로 그리는 Time-consuming Message가 있다. 보통 다른 네트워크 상에 있는 주체 간의 통신을 표현할 때 사용된다.
 **Life Line** | 객체의 생명 주기를 나타내는 수직선 | 점선 | - 객체가 메시지와 상호작용하는 기간, 즉, 객체의 메소드 호출 시간과 반환 시간을 표시하는 데 사용된다.
 **Activation** | . | .
+<br>
 
 - **메시지의 종류**<br>
-    (1) Synchronous Message (동기 메시지)<br>
-    -▶<br>
-    : 호출된 메서드의 실행이 완료되기 전까지 호출자 객체가 기다리는 메시지입니다.
-    호출자 객체는 호출된 메서드의 결과를 받기 위해 호출이 완료될 때까지 대기합니다.
-    화살표의 실선으로 표현됩니다. return이 올 때까지 기다리는 방식이므로 대부분의 경우 Sync와 Response(ACK) 메시지가 세트로 사용되며, Response는 생략될 수 있다.
 
-    (2) Asynchronous Message (비동기 메시지)<br>
-    ㅡ><br>
-    : 호출된 메서드의 실행과 상관없이 호출자 객체가 바로 실행을 계속하는 메시지입니다.
-    호출된 메서드의 실행 결과를 호출자 객체가 기다리지 않고 다음 동작을 수행합니다.
-    화살표의 점선으로 표현됩니다.
-    다른 thread를 통해 실행시키는 명령만 Async를 사용한다.
-
-    (3) Return Message (반환 메시지)<br>
-    <---<br>
-    : 호출된 메서드가 반환 값을 가질 때 사용되는 메시지입니다.
-    호출자 객체가 호출된 메서드의 결과를 받을 때 사용됩니다.
-    화살표에 return과 함께 표시됩니다.
-
-    (4) Create Message (생성 메시지)<br>
-    ---><br>
-    : 객체가 생성될 때 사용되는 메시지입니다.
-    생성자를 호출하는 메시지로, 객체의 생명주기를 시작합니다.
-    객체 이름 옆에 create와 함께 표시됩니다.
-    Instance Creation(new)을 할 때는 생성하는 쪽 Role을 생성되는 클래스 Role보다 위에 그리고, 정중앙에 점선(--->)이 들어가게 그린다.
-
-    (5) Destroy Message (소멸 메시지)<br>
-    -▶<br>
-    : 객체가 소멸될 때 사용되는 메시지입니다.
-    소멸자를 호출하는 메시지로, 객체의 생명주기를 종료합니다.
-    객체 이름 옆에 destroy와 함께 표시됩니다.
-    delete를 할 경우엔 Synchronous(-▶)에 ```<<destroy>>```를 붙여주고 화살표 끝에 X로 표시한다.<br>
-
-    (6) Self-Message (자체 메시지)<br>
-    : 객체 자신에게 메시지를 보내는 메시지입니다.
-    객체의 메서드가 자신의 다른 메서드를 호출하는 경우에 사용됩니다.
-    객체 이름 옆에 self와 함께 표시됩니다.
-
+    Message Type | 표현 방식 | 기능 | Description
+    :------: | -------- | -------- | -------- |
+    Synchronous Message<br>(동기 메시지) | 실선 & 채워진 화살표(ㅡ▶) | 메소드 실행 후 return이 올 때까지 기다림 | return이 올 때까지 기다리는 방식이므로 대부분의 경우 Sync와 Response(ACK) 메시지가 세트로 사용된다.
+    Asynchronous Message<br>(비동기 메시지) | 실선 화살표(ㅡ>) | 메소드 실행 후 return을 기다리지 않고 다음 실행으로 넘어감 | 다른 thread를 통한 실행만 Async 방식으로 표현한다.
+    Return Message<br>(반환 메시지) | 되돌아오는 점선 화살표(<--) | 호출된 메소드의 결과를 return | &nbsp;
+    Create Message<br>(생성 메시지) | Role의 정중앙에 들어가는 점선 화살표(-->)<br>+ ```<<create>>``` 텍스트 | 대상 객체(Role)에 대한 instance 생성 | 생성하는 쪽 Role이 반드시 Diagram 위쪽에 위치해야 한다.
+    Destroy Message<br>(소멸 메시지) | Sync 메시지<br>+ ```<<destroy>>``` 텍스트<br>+ 화살표 끝 X 표시 | 대상 객체(Role)에 대한 instance 소멸 | &nbsp;
+    Self Message<br>(자체 메시지) | 자신에게서 나가서 자신에게 들어오는 Sync 메시지 | 자신의 메소드 호출 | &nbsp;
+<br>
 
 s1 :Sale은 Sale class의 instance s1 이라고 보면 되고, :Sale은 Sale class의 어떤 instance라고 보면 되고, instance 이름만 나타내고 클래스 이름도 생략해도 된다. instance가 없는 abstract class의 경우 ```<<metaclass>>```를 붙이면 된다. 여러 개일 경우 sales: ArrayList<Sale> 이런 식으로 표현해도 된다.<br>
 Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<br>
 
+- **Guard**<br>
+: 단일 메시지에 대해 ```[condition]```을 명시하여 조건을 적용할 수 있다.<br>
+<<사진 필요>><br>
 
 - **Combined Fragments and Operators**<br>
 : 여러 시나리오를 한 장에 압축하여 그리기 위해 존재하는 사전 정의된 요소들. 각 Fragment의 범위를 큰 사각형으로 감싸서 시각적으로 표현한다.
