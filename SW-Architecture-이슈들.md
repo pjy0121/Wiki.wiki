@@ -112,7 +112,7 @@ ex)
     Self Message<br>(자체 메시지) | 자신에게서 나가서 자신에게 들어오는 Sync 메시지 | 자신의 메소드 호출 | &nbsp;
 <br>
 
-s1 :Sale은 Sale class의 instance s1 이라고 보면 되고, :Sale은 Sale class의 어떤 instance라고 보면 되고, instance 이름만 나타내고 클래스 이름도 생략해도 된다. instance가 없는 abstract class의 경우 **```<<metaclass>>```**를 붙이면 된다. 여러 개일 경우 sales: ArrayList<Sale> 이런 식으로 표현해도 된다.<br>
+s1 :Sale은 Sale class의 instance s1 이라고 보면 되고, :Sale은 Sale class의 어떤 instance라고 보면 되고, instance 이름만 나타내고 클래스 이름도 생략해도 된다. instance가 없는 abstract class의 경우 ```<<metaclass>>```를 붙이면 된다. 여러 개일 경우 sales: ArrayList<Sale> 이런 식으로 표현해도 된다.<br>
 Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<br>
 
 - **Guard**<br>
@@ -124,10 +124,10 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
 
     Fragment | 기능 | Description
     :------: | ------ | ------
-    **```[alt]```** | switch문 | alt 범위 네모칸으로 감싼 후 점선으로 네모칸의 영역을 구분하고 맨 위에 **```[condition]```**을 써주면 각 영역 별 하나의 case를 의미한다. default case의 대해서는 보통 [else]로 표현한다. 
-    **```[opt]```** | else 없는 if문 | opt 범위 네모칸으로 감싼 후 맨 위에 **```[condition]```**을 써주면 조건 하에 실행되는 시나리오를 표현할 수 있다.
-    **```[loop]```** | for/while문 | loop(min, max) 혹은 loop(min..max) 범위 네모칸으로 감싼 후 맨 위에 **```[condition]```**을 써주면 조건 하에 최소 min번에서 최대 max번 반복 수행되는 시나리오를 표현할 수 있다.<br>ex1) loop(3, 8)이면 3번째까지는 조건을 안 보고 무조건 실행하고 4번째부터는 조건 만족 시 실행하고, 8번까지 조건을 다 만족했더라도 9번째는 실행할 수 없다.<br>ex2) loop(0, *)이면 처음부터 조건을 보고 계속 조건을 만족하면 무한 루프가 가능하다.
-    **```[break]```** | loop break | 반드시 다른 네모칸 안에 속해야 하며, break 범위 네모칸으로 감싼 후 맨 위에 **```[condition]```**을 써주면 조건을 만족할 때 break 네모칸 안의 시나리오를 실행한 뒤 밖의 네모칸도 탈출한다. 조건문을 만족하지 않으면 break 네모칸은 무시되고 밖의 네모칸 로직만 수행된다. 만약 자신을 감싸고 있는 네모칸이 없다면 전체 시나리오(전체 Sequence)의 종료를 의미한다.
+    **```[alt]```** | switch문 | alt 범위 네모칸으로 감싼 후 점선으로 네모칸의 영역을 구분하고 맨 위에 **```[condition]```** 을 써주면 각 영역 별 하나의 case를 의미한다. default case의 대해서는 보통 [else]로 표현한다. 
+    **```[opt]```** | else 없는 if문 | opt 범위 네모칸으로 감싼 후 맨 위에 **```[condition]```** 을 써주면 조건 하에 실행되는 시나리오를 표현할 수 있다.
+    **```[loop]```** | for/while문 | loop(min, max) 혹은 loop(min..max) 범위 네모칸으로 감싼 후 맨 위에 **```[condition]```** 을 써주면 조건 하에 최소 min번에서 최대 max번 반복 수행되는 시나리오를 표현할 수 있다.<br>ex1) loop(3, 8)이면 3번째까지는 조건을 안 보고 무조건 실행하고 4번째부터는 조건 만족 시 실행하고, 8번까지 조건을 다 만족했더라도 9번째는 실행할 수 없다.<br>ex2) loop(0, *)이면 처음부터 조건을 보고 계속 조건을 만족하면 무한 루프가 가능하다.
+    **```[break]```** | loop break | 반드시 다른 네모칸 안에 속해야 하며, break 범위 네모칸으로 감싼 후 맨 위에 **```[condition]```** 을 써주면 조건을 만족할 때 break 네모칸 안의 시나리오를 실행한 뒤 밖의 네모칸도 탈출한다. 조건문을 만족하지 않으면 break 네모칸은 무시되고 밖의 네모칸 로직만 수행된다. 만약 자신을 감싸고 있는 네모칸이 없다면 전체 시나리오(전체 Sequence)의 종료를 의미한다.
     **```[seq]```** | . | dependency가 없는 시나리오들 사이에서의 순서는 뒤바뀔 수 있으니 가능한 모든 시나리오를 고려해야 한다는 표시임. 사실 seq가 없어도 이렇게 고려해야 함.
     **```[strict]```** | . | . 
     **```[ref]```** | . | 이미 완성되어 있는 Sequence Diagram을 옆에 그려 놓고 **```sd 다이어그램이름```** 네모칸으로 감싸고 그걸 패키지화해서 ref 네모칸으로 그려서 재사용할 수 있다.
