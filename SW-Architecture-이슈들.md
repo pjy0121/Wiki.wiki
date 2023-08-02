@@ -68,12 +68,12 @@ iteration이 끝나면 requirement workshop을 한다.<br>
 
 
 ## UML(Unified Modeling Language)
-: 시스템을 분석, 설계 및 문서화하기 위해 사용되며, 소프트웨어 개발 과정에서 많은 이해 관계자들 간의 의사소통을 촉진하기 위해 사용되는 표준 시각적 모델링 언어. 본래 2.0에서 13개의 diagram이 있었으나, 2.2에서 profile diagram이 추가되어 14개가 되었다.<br>OOA에서는 Use Case Diagram이, OOD에서는 Sequence Diagram과 Class Diagram이 주가 된다.
+: 시스템을 분석, 설계 및 문서화하기 위해 사용되며, 소프트웨어 개발 과정에서 많은 이해 관계자들 간의 의사소통을 촉진하기 위해 사용되는 표준 시각적 모델링 언어. 본래 2.0에서 13개의 Diagram이 있었으나, 2.2에서 profile diagram이 추가되어 14개가 되었다.<br>OOA에서는 Use Case Diagram이, OOD에서는 Sequence Diagram과 Class Diagram이 주가 된다.
 
 ![image](https://github.com/pjy0121/Wiki/assets/26163564/6efea82b-b50d-4080-8c2a-9aaedb2dae78)
 
 #### Use Case Diagram
-: external actor와 시스템에 대한 <u>기능적 요구사항</u>(Use Case)을 시나리오 기반의 텍스트와 그림으로 표현하는 diagram. 각각의 Use Case에 해당하는 시나리오를 텍스트로 적은 테이블(ex) Fully Dressed Form)까지 함께 작성하는 것이 좋다.<br>
+: external actor와 시스템에 대한 <u>기능적 요구사항</u>(Use Case)을 시나리오 기반의 텍스트와 그림으로 표현하는 Diagram. 각각의 Use Case에 해당하는 시나리오를 텍스트로 적은 테이블(ex) Fully Dressed Form)까지 함께 작성하는 것이 좋다.<br>
 
 - 구성 요소<br>
 
@@ -90,40 +90,76 @@ ex)
 <img width="515" alt="image" src="https://github.com/pjy0121/Wiki/assets/26163564/a4953b53-2588-4d01-a27f-34d397ac9297">
 
 #### Sequence Diagram
-Domain Model에 있는 객체들을 Role로 삼고 모든 Use Case들에 대하여 Use Case를 하나씩 가져 와서 operation(parameter 포함)으로 구성하고 이를 class diagram에 채워가는 방식으로 incremental하게 설계해나간다.<br>
-동일한 객체가 여러 역할을 할 수 있기 때문에 Role이라고 부른다.<br>
-Class Diagram에는 메소드 정의만 있고 body는 없기 때문에 body를 채울 때 Sequence Diagram에서의 호출 구조를 보면서 채우게 된다.
+: 객체 간의 상호작용을 시각적으로 표현한 Diagram. 객체들이 주고 받는 메시지와 상호작용의 시간 순서와 병렬처리 및 동시성이 있는 부분을 쉽게 파악할 수 있다. Class Diagram에는 메소드의 정의만 있고 body는 없기 때문에 body를 채울 때는 Sequence Diagram에서의 호출 구조를 보면서 채우게 된다.
 
-Role에서 다른 Role로 화살표를 이어 operation 실행 시나리오를 나타내고, 밑으로 갈수록 시간 순으로 뒤에 호출되는 것이다. 단, 두 시나리오 간 dependency가 없을 경우 실제 호출 순서는 바뀌어도 상관 없다. 네모 상자(execution specification)를 통해 메소드의 시작과 끝 지점을 표현한다.<br>
+구성 요소 | 정의 | 표현 방식 | Description
+:-------------: | ------------- | ------------- | -------------
+Role | 객체가 시스템에서 수행하는 특정 기능이나 책임 | 사각형 | - 여러 객체가 동일한 클래스부터 생성될 수 있으며 객체마다 다른 역할을 수행할 수 있고, 동일한 객체가 시나리오마다 다른 역할을 할 수도 있기 때문에 객체가 아닌 Role이라고 부른다.<br>- 
+Message | - 객체들이 주고 받는 데이터(request & response)와 객체 간의 상호작용(메소드 호출과 반환)을 동시에 나타내는 화살표 | [메시지 종류](#메시지의-종류)에 따른 화살표 | - 화살표의 방향은 data flow를 나타낸다.<br>- Diagram의 밑으로 갈수록 시간 순으로 나중에 호출되는 것이다. 단, 두 시나리오 간 dependency가 없을 경우, 실제 호출 순서는 바뀌어도 상관 없다. 특히 ```[seq]``` fragment가 있을 경우에는 반대로 그려진 순서대로 무조건 따르진 않는 다는 것을 것을 의미하기 때문에 모든 가능한 순서를 고려해야 하며, ```[strict]``` fragment가 있을 경우에는 이와 반대로 그려진 순서대로 해석해야 한다.<br>- 밖에서 Role로 들어오는 메시지를 Found Message, 밖으로 나가는 메시지를 Lost Message라 부른다. 이 두 메시지는 호출에 시간 간격이 발생하지 않는다고 가정한다.<br>- 호출부터 도달까지 시간이 걸리는 걸 표현하기 위해 대각선으로 그리는 Time-consuming Message가 있다. 보통 다른 네트워크 상에 있는 주체 간의 통신을 표현할 때 사용된다.
+Life Line | 객체의 생명 주기를 나타내는 수직선 | 점선 | - 객체가 메시지와 상호작용하는 기간, 즉, 객체의 메소드 호출 시간과 반환 시간을 표시하는 데 사용된다.
+Activation | . | .
+
+- 메시지의 종류
+(1) Synchronous Message (동기 메시지)<br>
+-▶<br>
+: 호출된 메서드의 실행이 완료되기 전까지 호출자 객체가 기다리는 메시지입니다.
+호출자 객체는 호출된 메서드의 결과를 받기 위해 호출이 완료될 때까지 대기합니다.
+화살표의 실선으로 표현됩니다.
+return이 올 때까지 기다리는 방식이므로 대부분의 경우 Sync와 Response(ACK) 메시지가 세트로 사용되며, Response는 생략될 수 있다.
+
+(2) Asynchronous Message (비동기 메시지)<br>
+ㅡ><br>
+: 호출된 메서드의 실행과 상관없이 호출자 객체가 바로 실행을 계속하는 메시지입니다.
+호출된 메서드의 실행 결과를 호출자 객체가 기다리지 않고 다음 동작을 수행합니다.
+화살표의 점선으로 표현됩니다.
+다른 thread를 통해 실행시키는 명령만 Async를 사용한다.
+
+(3) Return Message (반환 메시지)<br>
+<---<br>
+: 호출된 메서드가 반환 값을 가질 때 사용되는 메시지입니다.
+호출자 객체가 호출된 메서드의 결과를 받을 때 사용됩니다.
+화살표에 return과 함께 표시됩니다.
+
+(4) Create Message (생성 메시지)<br>
+---><br>
+: 객체가 생성될 때 사용되는 메시지입니다.
+생성자를 호출하는 메시지로, 객체의 생명주기를 시작합니다.
+객체 이름 옆에 create와 함께 표시됩니다.
+Instance Creation(new)을 할 때는 생성하는 쪽 Role을 생성되는 클래스 Role보다 위에 그리고, 정중앙에 점선(--->)이 들어가게 그린다.
+
+(5) Destroy Message (소멸 메시지)<br>
+-▶<br>
+: 객체가 소멸될 때 사용되는 메시지입니다.
+소멸자를 호출하는 메시지로, 객체의 생명주기를 종료합니다.
+객체 이름 옆에 destroy와 함께 표시됩니다.
+delete를 할 경우엔 Synchronous(-▶)에 ```<<destroy>>```를 붙여주고 화살표 끝에 X로 표시한다.<br>
+
+(6) Self-Message (자체 메시지)<br>
+: 객체 자신에게 메시지를 보내는 메시지입니다.
+객체의 메서드가 자신의 다른 메서드를 호출하는 경우에 사용됩니다.
+객체 이름 옆에 self와 함께 표시됩니다.
+
+
 s1 :Sale은 Sale class의 instance s1 이라고 보면 되고, :Sale은 Sale class의 어떤 instance라고 보면 되고, instance 이름만 나타내고 클래스 이름도 생략해도 된다. instance가 없는 abstract class의 경우 ```<<metaclass>>```를 붙이면 된다. 여러 개일 경우 sales: ArrayList<Sale> 이런 식으로 표현해도 된다.<br>
 Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<br>
 
-밖에서 Role로 들어오는 메시지를 Found Message, 밖으로 나가는 메시지를 Lost Message라 부른다. 이 두 메시지는 호출에 시간 간격이 발생하지 않는다고 가정하는데, 반대로 호출부터 도달까지 시간이 걸리는 걸 표현하기 위해 대각선으로 그리는 Time-consuming Message가 있다. 보통 다른 네트워크 상에 있는 주체 간의 통신을 표현할 때 사용된다.<br>
-화살표는 Synchronous(-▶), Asynchronous(ㅡ>), Response(<---)가 있는데, Sync는 return이 올 때까지 기다리는 방식이므로 대부분의 경우 Sync와 Response(ACK)의 세트를 사용한다. Response는 생략될 수 있다.<br> 다른 thread를 통해 실행시키는 명령만 Async를 사용한다. Instance Creation(new)을 할 때는 생성하는 쪽 Role을 생성되는 클래스 Role보다 위에 그리고, 정중앙에 점선(--->)이 들어가게 그린다.<br> delete를 할 경우엔 Synchronous(-▶)에 ```<<destroy>>```를 붙여주고 화살표 끝에 X로 표시한다.<br>
 
-**Combined Fragments and Operators**<br>
-여러 시나리오를 한 장에 압축하여 그리기 위해 존재하는 predefined types and operations<br>
-<<사진 필요>><br>
-alt : switch문<br>
-: alt 범위 네모칸으로 감싼 후 점선으로 네모칸의 영역을 구분하고 맨 위에 ```[condition]```을 써주면 각 영역 별 하나의 case를 의미한다. default case의 대해서는 보통 [else]로 표현한다.<br> 
-opt : else 없는 if문<br>
-: opt 범위 네모칸으로 감싼 후 맨 위에 ```[condition]```을 써주면 조건 하에 실행되는 시나리오를 표현할 수 있다.
-loop : for/while문<br>
-: loop(min, max) 혹은 loop(min..max) 범위 네모칸으로 감싼 후 맨 위에 ```[condition]```을 써주면 조건 하에 최소 min번에서 최대 max번 반복 수행되는 시나리오를 표현할 수 있다.<br>
-ex1) loop(3, 8)이면 3번째까지는 조건을 안 보고 무조건 실행하고 4번째부터는 조건 만족 시 실행하고, 8번까지 조건을 다 만족했더라도 9번째는 실행할 수 없다.<br>
-ex2) loop(0, *)이면 처음부터 조건을 보고 계속 조건을 만족하면 무한 루프가 가능하다.<br>
-break : loop break<br>
-: 반드시 다른 네모칸 안에 속해야 하며, break 범위 네모칸으로 감싼 후 맨 위에 ```[condition]```을 써주면 조건을 만족할 때 break 네모칸 안의 시나리오를 실행한 뒤 밖의 네모칸도 탈출한다. 조건문을 만족하지 않으면 break 네모칸은 무시되고 밖의 네모칸 로직만 수행된다. 만약 자신을 감싸고 있는 네모칸이 없다면 전체 시나리오(전체 Sequence)의 종료를 의미한다.<br>
-seq : dependency가 없는 시나리오들 사이에서의 순서는 뒤바뀔 수 있으니 가능한 모든 시나리오를 고려해야 한다는 표시임. 사실 seq가 없어도 이렇게 고려해야 함.<br>
-<<사진 필요>><br>
 
-이미 완성되어 있는 Sequence Diagram을 옆에 그려 놓고 ```sd 다이어그램이름``` 네모칸으로 감싸고 그걸 패키지화해서 ref 네모칸으로 그려서 재사용할 수 있다.<br>
-<<사진 필요>><br>
+- Combined Fragments and Operators
+: 여러 시나리오를 한 장에 압축하여 그리기 위해 존재하는 사전 정의된 요소들<br>
+Fragment| 기능 | Description
+:------: | ------ | ------
+```[alt]``` | switch문 | alt 범위 네모칸으로 감싼 후 점선으로 네모칸의 영역을 구분하고 맨 위에 ```[condition]```을 써주면 각 영역 별 하나의 case를 의미한다. default case의 대해서는 보통 [else]로 표현한다. 
+```[opt]``` | else 없는 if문 | opt 범위 네모칸으로 감싼 후 맨 위에 ```[condition]```을 써주면 조건 하에 실행되는 시나리오를 표현할 수 있다.
+```[loop]``` | for/while문 | loop(min, max) 혹은 loop(min..max) 범위 네모칸으로 감싼 후 맨 위에 ```[condition]```을 써주면 조건 하에 최소 min번에서 최대 max번 반복 수행되는 시나리오를 표현할 수 있다.<br>ex1) loop(3, 8)이면 3번째까지는 조건을 안 보고 무조건 실행하고 4번째부터는 조건 만족 시 실행하고, 8번까지 조건을 다 만족했더라도 9번째는 실행할 수 없다.<br>ex2) loop(0, *)이면 처음부터 조건을 보고 계속 조건을 만족하면 무한 루프가 가능하다.
+```[break]``` | loop break | 반드시 다른 네모칸 안에 속해야 하며, break 범위 네모칸으로 감싼 후 맨 위에 ```[condition]```을 써주면 조건을 만족할 때 break 네모칸 안의 시나리오를 실행한 뒤 밖의 네모칸도 탈출한다. 조건문을 만족하지 않으면 break 네모칸은 무시되고 밖의 네모칸 로직만 수행된다. 만약 자신을 감싸고 있는 네모칸이 없다면 전체 시나리오(전체 Sequence)의 종료를 의미한다.
+```[seq]``` | . | dependency가 없는 시나리오들 사이에서의 순서는 뒤바뀔 수 있으니 가능한 모든 시나리오를 고려해야 한다는 표시임. 사실 seq가 없어도 이렇게 고려해야 함.
+```[strict]``` | . | . 
+```[ref]``` | . | 이미 완성되어 있는 Sequence Diagram을 옆에 그려 놓고 ```sd 다이어그램이름``` 네모칸으로 감싸고 그걸 패키지화해서 ref 네모칸으로 그려서 재사용할 수 있다.
 
 iteration over a collection 기능도 확인하기<br>
 <<사진 필요>><br>
 
-<<작성 필요>><br>
 #### Class Diagram
 <<작성 필요>><br>
 
