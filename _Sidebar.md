@@ -2,7 +2,7 @@
 - [SW Architecture 이슈들](/pjy0121/Wiki/wiki/sw-architecture-이슈들)
 - [네트워크 이슈들](/pjy0121/Wiki/wiki/네트워크-이슈들)
 - [운영체제 이슈들](/pjy0121/Wiki/wiki/네트워크-이슈들)
-- [컴퓨터 구조 이슈들](/pjy0121/Wiki/wiki/컴퓨터 구조-이슈들)
+- [컴퓨터 구조 이슈들](/pjy0121/Wiki/wiki/컴퓨터-구조-이슈들)
 - [클라우드 이슈들](/pjy0121/Wiki/wiki/클라우드-이슈들)
 
 ### Web Programming
