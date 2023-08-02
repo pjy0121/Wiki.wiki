@@ -17,7 +17,7 @@
    * [다형성을 구현하는 방법 - Inheritance vs Composition](#-다형성을-구현하는-방법---inheritance-vs-composition)
    * [다중 상속의 문제점](#-다중-상속의-문제점)
    * [기능적 요구사항 vs 비기능적 요구사항](#-기능적-요구사항-vs-비기능적-요구사항)
-
+   * [클래스 Adapter vs 객체 Adapter](#-클래스-adapter-vs-객체-adapter)
 
 # 소프트웨어 공학
 
@@ -474,3 +474,12 @@ C++은 다중 상속이 지원되지만 java는 다중 상속의 여러가지 �
 
 각 디자인 패턴에 대한 설명은 양이 방대하여 다음 페이지에 기술.<br>
 [디자인 패턴](디자인-패턴)
+
+### ⭕ 클래스 Adapter vs 객체 Adapter
+Adapter 패턴은 Class Scope로 구현할 수도 있고, Object Scope로 구현할 수도 있는데, 둘의 차이점은 다음과 같다.
+
+- 클래스 Adapter<br>
+: 상속을 통해 클래스에 대한 인터페이스를 변경하여 클래스 단위로 기능을 추가한 방식
+
+- 객체 Adapter<br>
+: 포함(Aggregation 혹은 Composition) 관계를 통하여 객체에 대한 인터페이스를 변경하여 객체 단위로 기능을 추가한 방식
