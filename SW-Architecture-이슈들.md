@@ -136,7 +136,7 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
 
 #### Class Diagram
 <<작성 필요>><br>
-
+포함 관계는 whole쪽에 마름모가 붙는다.
 
 
 # SW Architecture
