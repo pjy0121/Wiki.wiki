@@ -31,3 +31,6 @@ Deep Copy (깊은 복사):<br>
 5. 컴퓨터 구조
 6. 운영체제(프로세스 스케줄링, 멀티 스레딩)
 7. 인공지능
+
+8. SW Testing<br>
+Mock vs Stub : 진짜 객체와 똑같이 작동하도록 한 객체란 것은 동일하지만 Mock은 asserting의 target, Stub은 아님<br>
