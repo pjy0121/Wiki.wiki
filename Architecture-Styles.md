@@ -39,10 +39,6 @@
 
 #### Batch Sequential Style
 
-#### Blackboard Style
-
-<<이미지>>
-https://dz2cdn1.dzone.com/storage/temp/7702241-blackboard-pattern-components.png
 
 #### Shared Repository Style
 : 공동의 저장소(DB)와 연결된 여러 어플리케이션(Data Accessor)들에서 <u>직접 접근</u>하여 데이터를 공유하는 Architecture Style.<br>
@@ -54,6 +50,10 @@ https://mblogthumb-phinf.pstatic.net/MjAxOTAyMTZfOTAg/MDAxNTUwMjk1NjAxNDYy.v2r7d
 - 장점 : 각 어플리케이션의 입장에서는 공통 저장소에 새로운 값을 넣기만 하면 되고, 다른 쪽에서 넣은 모든 데이터도 얻을 수 있으므로 상호 간 통신이나 동기화 작업이 필요 없어 데이터 공유에 효율적이다.<br>
 - 단점 : DB Schema의 변경이 모든 어플리케이션의 구현에 영향을 미칠 수 있고, 공통 저장소가 성능 병목 지점 및 Single Point of Failure가 될 수 있다.<br>
 
+#### Blackboard Style
+
+<<이미지>>
+https://miro.medium.com/v2/resize:fit:1400/0*9W0PtgPXpCzXt9_c.jpg
 
 ### ⭕ Shared Repository Style vs Blackboard Style
 Shared Repository는 Passive한 공통 저장소의 역할만 하는 반면 Blackboard는 공통 저장소 역할을 함과 동시에 데이터의 변경을 Controller에게 알려주는 Active한 주체이다.
