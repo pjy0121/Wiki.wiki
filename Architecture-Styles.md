@@ -1,4 +1,4 @@
-* [Creational Patterns - Class Scope](#creational-patterns---class-scope)
+* [MVC Architecture Style](#mvc-architecture-style)
    * [Factory Method Pattern](#factory-method-pattern)
 
 * [Creational Patterns - Object Scope](#creational-patterns---object-scope)
@@ -10,19 +10,18 @@
 * [Structural Patterns](#structural-patterns)
 
 * ⭕ Issues
-   * [클래스 Adapter vs 객체 Adapter](#-클래스-adapter-vs-객체-adapter)
-   * [Adapter 패턴으로 구현한 STL 자료구조](#-adapter-패턴으로-구현한-stl-자료구조)
+   * [](#-클래스-adapter-vs-객체-adapter)
+   * [](#-adapter-패턴으로-구현한-stl-자료구조)
 
 ## Software Architecture Styles
 
 #### MVC Architecture Style
-객체를 생성하는 메소드를 인터페이스에 노출
 
 ### Blackboard Style
 
 ### Layered Style
 
-- Dispatcher Architecture Style
+### Dispatcher Architecture Style
 
 ### Pipes and Filters Style
 
