@@ -17,26 +17,26 @@
 
 #### MVC Architecture Style
 
-### Blackboard Style
+#### Blackboard Style
 
-### Layered Style
+#### Layered Style
 
-### Dispatcher Architecture Style
+#### Dispatcher Architecture Style
 
-### Pipes and Filters Style
+#### Pipes and Filters Style
 
-### Publish-Subscribe Style
+#### Publish-Subscribe Style
 
-### Microkernel Architecture Style
+#### Microkernel Architecture Style
 
-### Microservice Architecture Style
+#### Microservice Architecture Style
 
-### N-tier Architecture Style
+#### N-tier Architecture Style
 
-### Client Server Architecture Style
+#### Client Server Architecture Style
 
-### Peer-to-peer Architecture Style
+#### Peer-to-peer Architecture Style
 
-### Event-driven Architecture Style
+#### Event-driven Architecture Style
 
-### Shared Repository Architecture Style
+#### Shared Repository Architecture Style
