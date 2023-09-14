@@ -40,3 +40,6 @@
 #### Event-driven Architecture Style
 
 #### Shared Repository Architecture Style
+고려 시점 : 여러 어플리케이션들에서 공통된 저장소를 통해 효율적으로 데이터를 공유하고 싶을 때 사용. 어플리케이션들 입장에서는 데이터를 쓰기만 하면 끝이므로 효율적.
+장점 : 
+단점 : DB Schema의 변경이 모든 Application의 구현에 영향을 미칠 수 있고, Shared R성능 병목/Single Point of Failure가 될 수 있음
