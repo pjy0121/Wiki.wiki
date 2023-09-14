@@ -34,3 +34,9 @@ Deep Copy (깊은 복사):<br>
 
 8. SW Testing<br>
 Mock vs Stub : 진짜 객체와 똑같이 작동하도록 한 객체란 것은 동일하지만 Mock은 asserting의 target, Stub은 아님<br>
+
+Pyscript vs Pyodide (WebAssembly)<br>
+- Pyscript는 Python 코드를 Javascript 코드로 변환한 것을 브라우저에서 해석하는 방식<br>
+- Pyodide는 사용자 로컬에 웹 브라우저 샌드박스(가상 환경)를 구성하고 Python 인터프리터 + 라이브러리들을 담은 모듈을 그 안에 다운로드하여 브라우저 내에서 
+Python 코드를 실행시키는 방식<br>
+=> 서버의 개입 없이 로컬 리소스를 사용하여 코드를 실행시킨다.
