@@ -61,3 +61,51 @@ ex) 파일 시스템 : 폴더와 파일이 계층 구조로 존재하며 단일 
 
 3. Strategy 패턴
 알고리즘을 encapsulate하여 알고리즘을 런타임에 교환하여 사용할 수 있는 디자인 패턴. Client와 상관 없이 알고리즘을 변경할 수 있다는 장점이 있다. Context는 Strategy attrubute로 가지고 있으며, Concrete Strategy에서 overriding된 알고리즘들을 호출할 수 있다.
+
+
+### View
+[SW Architecture View]
+건축 구조도에 단면도(여러 층, 수직), 평면도(한 층, 수평), 배치도 등 여러 지도(View)가 있는 것처럼 SW 설계에도 여러 ViewPoint(관점)로 구조화할 수 있다.
+
+- View : 시스템을 이루는 SW요소들의 집합과 SW요소들의 연관 관계를 추상적으로 표현한 것
+- View Point : View를 구조화하는 관점
+
+단면도는 Module View,
+=> 개발자 관점의 정적인 설계. 이를 보고 코드를 작성한다. 
+ex) class나 package, DB table 등과 그것들의 관계
+평면도는 Runtime View(Component & Connector View)로 대응된다.
+=> 사용자의 기대를 만족시키기 위한 설계. 시스템 실행 시에만 존재하게 된다.
+ex) 객체, thread, process 등과 그것들의 call/return 관계
+Allocation View는 시스템 내 서로 다른 요소 사이에 발생하는 mapping 관계를 나타내는 설계이다. 
+ex) client-server 간 mapping, docker container 구성 등
+
+ex) Module View
+1층          main
+2층 split lower upper merge
+3층    config input/output
+
+ex) Runtime View => 단면도에서 한 층을 잘랐다고 보면 됨
+      lower
+split      merge
+      upper
+
+
+[Module View]
+주요한 구현 단위(모듈)를 열거하고 모듈 간 관계 표시가 중점이 됨.
+Module View는 구현을 위한 View이므로 주로 internal quality attribute(Modifiability, Reuseability 등)에 관심이 있으며, 성능, 신뢰성과 같은 runtime 품질 분석에는 부적합함.
+
+Package 단위로 보여주는 Decomposition Style이나
+<<uses>>로 표현하는 Uses Style이나 interface 구현을 의미하는 Generalization Style, Layered Style을 포함함.
+
+
+[C&C View]
+실행 시간에 존재하는 요소들(메모리에 올라가는 것들)과 그것들의 상호작용에 따른 정보의 흐름이 중점이 됨.
+Pipe and Filter, Shared Data, Publish-Subscribe, Client-Server, Peer to Peer Style을 포함함.
+
+개별 컴포넌트의 인터페이스들을 'Port'라고 부르며, 두 컴포넌트 간의 상호작용 메커니즘을 표현하기 위해 연결하는 선을 'Connector'라고 부름. Connector도 하나의 컴포넌트로 볼 수 있으며 이를 위한 인터페이스를 'Role'이라고 부름. Role은 Port와 연결되는 지점이 된다.
+성능, 신뢰성, 가용성 등이 주요 quality attribute가 된다.
+
+
+[Allocation View]
+비용 예측이나 시스템 구성 요소들의 배치를 표현하는 데 도움이 됨. Deployment View를 포함함.
+메모리와 계산 능력을 가진 단위를 노드로 부르고, 이들 간의 통신 경로나 dependency를 다이어그램 상에 표현한다. 그 과정에서 파일과 같은 산출물이 있다면 노드 내에 <<artifact>> 키워드의 사각형을 두어 표현한다. 
