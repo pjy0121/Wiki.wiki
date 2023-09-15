@@ -4,12 +4,12 @@
    * [UML(Unified Modeling Language)](#umlunified-modeling-language)
 
 * [SW Architecture](#sw-architecture)
+   * [SW 설계 과정](#sw-설계-과정)
    * [OOP의 과정](#oop의-과정)
    * [OOP의 주요 특성](#oop의-주요-특성)
    * [SOLID 원칙](#solid-원칙)
    * [디자인 패턴](#디자인-패턴design-patterns)
    * [SW Architecture Styles](#sw-architecture-styles)
-
 
 * ⭕ Issues
    * [좋은 SW Architecture란?](#-좋은-sw-architecture란)
@@ -169,6 +169,55 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
 **개발 방식** | Top-Down Divide & Conquer 방식 | Bottom-Up
 **주요 Diagram** | - SA : DFD(Data Flow Diagram)<br>- SD : Structed Chart | - OOA : Use Case Diagram<br>- OOD : Sequence Diagram, Class Diagram
 **주요 특징** | - 데이터와 함수가 분리되어 있고 데이터가 함수로 전달되어 처리됨<br>- 데이터와 함수가 모두 외부로 노출됨<br>- 필요한 메모리를 직접 관리할 수 있기 때문에 메모리 사용 최적화, low-level 메모리 조작, 입출력 작업과 같은 시스템 수준 제어에 효율적<br>=> 하드웨어 제어가 필요한 low-level/임베디드 프로그래밍<br>- 코드의 재사용성이 낮고 복잡한 프로젝트의 관리가 어렵고 유지보수성이 떨어짐 | - 데이터와 관련 함수를 클래스로 묶어 객체를 통해 참조<br>- Encapsulation(캡슐화)를 통해 내부 데이터와 구현을 외부에 감추고 외부에서는 객체의 인터페이스를 통해 상호작용<br>- 여러 구성 요소가 얽혀 있는 복잡한 시스템 구현에 적합함
+
+
+## SW 설계 과정
+Requirements Refinement (요구사항 정제) => 기능/비기능적 요구사항에 대한 명세서 SRS(Software(System) Requirement Specification)<br>
+-> System Context Analysis (Target 시스템과 도메인에 대한 분석)<br>
+-> Schematic(Skeleton) Architecture Design with Architecture Styles (골조 설계)<br>
+-> Architecture Design for Views (각 View에 따른 설계)<br>
+-> Architecture Design for NFRs (NFR을 고려한 설계)<br>
+-> Architecture Validation (마지막 검증) => 설계 결과 명세서 AD(Architecture Description 또는 Architecture Design Specification)<br>
+
+#### Requirements Refinement
+(1) 시스템의 Stakeholder 식별<br>
+(2) Functional Requirements 정제<br>
+(3) Stakeholder별 Architectural Concern 얻어내기<br>
+(4) Non-functional Requirements 정제<br>
+
+#### System Context Analysis
+(1) Boundary Context Analysis by 간단한 DFD(Data Flow Diagram)<br>
+(2) Functional Context Analysis by Usecase Diagram<br>
+(3) Information Context Analysis by Class Diagram<br>
+
+#### Schematic(Skeleton) Architecture Design with Architecture Styles<br>
+(1) Identify Types of the System<br>
+(2) Define Candidate Architecture Styles<br>
+(3) <<추가 필요>><br>
+
+#### Architecture Design for Views
+사람이 똑똑하지 않기 때문에 여러 가지 View로 나눠서 Architecture를 design해야 한다. 실제 건축에서도 View를 분리하여 설계한다. 각 View에서의 지침사항인 ViewPoint를 잘 정의하면 View 설계가 쉬워진다.<br>
+(1) Functional View : Method 관점에서의 결정. Usecase Diagram 정제.<br>
+(2) (Persistent)Information View : Data 관점에서의 결정. Class Diagram 정제.<br>
+(3) Behavior(Workflow, Process) View : Runtime 실행 순서(특히 main 함수의 control flow) 관점에서의 결정. Activity Diagram 정제<br>
+(4) Development View : 실제 구현 관점에서의 결정. mandatory if applicable<br>
+ex) 세부 알고리즘, framework, 학습 dataset, 핵심 feature 지정 등<br>
+(5) Deployment View : 시스템 설치(HW/SW/Network) 관련 결정과 운영 준비<br>
+ex) Device Node(Main Memory, Peripherals, GPU 등), Environment Node(OS 등 Application과 HW 사이의 모든 것)<br>
+
+#### Design for NFRs
+ISO 표준에서는 NFR을 4개의 Quality로 나누는데, 앞의 Quality가 다음 Quality에 영향을 미친다.<br>
+- Process Quality : 적절한 방법론<br>
+- Internal Quality : Design Quality<br>
+- External Quality : Source Code 구현의 Quality<br>
+- Quality in Use : user가 느끼는 제품의 품질. 개발 시 예상했던 요구사항과 사용자의 경험이 다를 수 있으며, 사용자 환경이 개발 환경과 다를 수 있기 때문에 External Quality와 분리된다.<br>
+
+NFR을 만족시키기 위해 각 품질 속성에 맞는 적절한 Tactic들을 평가하여 적용한다.<br>
+(1) Identify Facts and Policies : 주어진 NFR에 대해 누구나 믿을 수 있을만한 관련 지식, 표준 찾기<br>
+(2) Define Criteria for Tactics : 주어진 Fact들을 보고 도출할 수 있는 바람직한 기준 설정<br>
+(3) Define & Evaluate Candidate Tactics : 주어진 Criteria를 만족시킬 수 있는 수단(tactic)들을 찾고 Cost, Benefit 분석 후 평가<br>
+(4) Analyze impacts of Tactics : 각 View 기반 설계에 대한 영향성 분석<br>
+(5) Apply Tactics on Views : 각 View 기반 설계에 결정된 Tactic들을 반영<br>
 
 
 ## OOP의 과정
