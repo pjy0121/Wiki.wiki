@@ -24,15 +24,19 @@
 똑같은 서버를 replication해서 관리하는 구조.
 
 #### Pipe and Filter Style
+Applicable Situation
+(1) 한 시스템 안에 데이터를 처리하는 컴포넌트(Filter)가 여러 개 필요할 때
+(2) Filter 간 데이터를 송수신하는 방식이 streaming 방식(queuing)으로 가능할 때(단, 데이터를 모아서 보내는 경우엔 batch sequential style을 사용)
+(3) 한 Filter의 output을 복수 개의 Filter에 넘겨야 할 때
+
 Filter는 Data 처리 Component, Pipe는 Data를 전송하는 Component
-Data가 streaming 형태일 때 사용한다.
 
 #### Publish-Subscribe Style
 
 #### Microkernel Architecture Style
 
 #### Microservice Architecture Style
-Client와 작은 기능들을 담당하고 있는 여러 microservice들 사이에서 오케스트레이션을 해주는 gateway를 두는 구조.
+Client와 작은 기능들을 담당하고 있는 여러 microservice들 사이에서 오케스트레이션을 해주는 gateway를 두는 구조. gateway는 서비스를 제공하는 제공자가 여러 개 있을 때 interface를 adaptation해주고 현재 부하나 상태를 고려하여 service binding을 해준다.
 복잡하고 제공해야 하는 독립적인 서비스들이 많으며, 자주 확장될 수 있는 시스템에 사용한다. 각 서비스는 시스템 외부에 존재한다.
 
 What are the benefits of the style?
