@@ -1,13 +1,9 @@
-* [MVC Style](#mvc-style)
-   * [Factory Method Pattern](#factory-method-pattern)
-
-* [Creational Patterns - Object Scope](#creational-patterns---object-scope)
+* [SW Architecture Styles](#sw-architecture-styles)
+   * [MVC Style](#mvc-style)
    * [Abstract Factory Pattern](#abstract-factory-pattern)
    * [Builder Pattern](#builder-pattern)
    * [Prototype Pattern](#prototype-pattern)
    * [Singleton Pattern](#singleton-pattern)
-
-* [Structural Patterns](#structural-patterns)
 
 * ⭕ Issues
    * [Shared Repository Style vs Blackboard Style](#-shared-repository-style-vs-blackboard-style)
