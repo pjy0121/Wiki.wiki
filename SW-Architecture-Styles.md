@@ -48,7 +48,9 @@ Applicable Situation
 여러 서비스 또는 컴포넌트끼리 통신을 해야 하는 상황. 특히 Message Queue 및 event-based 시스템에서 주로 사용된다.
 
 장점 : 
-Client-Server가 Decoupling되어 Client는 Server의 상황이나 위치 등을 신경 쓰지 않아도 된다.
+(1) Client-Server가 Decoupling되어 Client는 Server의 상황이나 위치 등을 신경 쓰지 않아도 된다.
+(2) Broker Node에서 트래픽 관리 및 Load Balancing 작업을 할 수 있다.
+
 단점 :
 (1) Broker가 성능 병목 지점 및 Single Point of Failure가 될 수 있다. 
 (2) Message Passing이 두 배로 늘어나기 때문에 런타임 오버헤드가 생긴다.
