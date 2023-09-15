@@ -68,10 +68,10 @@ dependency가 Relationship을 상속, association이 dependency를 상속(part o
 - 요구사항이 변할 것을 미리 감안해서 변할 수 있는 것들은 변화에 유연하게 설계해야 함(open-closed principle)
 즉, Design == Implementation 이다!!!!!!!!
 
-[SW 설계 과정(GREEN Methodology)]
-Requirements Refinement (요구사항 정제) => 기능/비기능적 요구사항에 대한 명세서인 SRS(Software(System) Requirement Specification) 작성<br>
--> System Context Analysis (Target 시스템과 도메인에 대한 분석)<br>
--> Schematic(Skeleton) Architecture Design with Architecture Styles (골조 설계)<br>
--> Architecture Design for Views (각 View에 따른 설계)<br>
--> Architecture Design for NFRs (NFR을 고려한 설계) => 설계 결과 명세서인 AD(Architecture Description 또는 Architecture Design Specification) 작성<br>
--> Architecture Validation (마지막 검증)<br>
+## SW 설계 과정(GREEN Methodology)
+**Requirements Refinement** (요구사항 정제) => 기능/비기능적 요구사항에 대한 명세서인 SRS(Software(System) Requirement Specification)<br>
+-> **System Context Analysis** (Target 시스템과 도메인에 대한 분석)<br>
+-> **Schematic(Skeleton)** Architecture Design with Architecture Styles (골조 설계)<br>
+-> **Architecture Design for Views** (각 View에 따른 설계)<br>
+-> **Architecture Design for NFRs** (NFR을 고려한 설계) 
+-> **Architecture Validation** (마지막 검증) => 설계 결과 명세서인 AD(Architecture Description 또는 Architecture Design Specification)<br>
