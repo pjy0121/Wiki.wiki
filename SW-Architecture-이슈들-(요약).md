@@ -7,9 +7,9 @@ overriding :
 overloading : 
 
 ### 2. OOAD
-usecase diagram : 시스템의 외부 actor와 FR을 정의 / Actor, Usecase, Association(제어의 흐름), Include(내부적으로 수행되는 기능), Extend(추가 기능)
-class diagram : 클래스의 field, operation, 클래스 간 관계 정의 / class, relationships(generalization, dependency(메소드 인자로 받음), association(양쪽 클래스가 equal 관계), aggregation(포함 관계. part object이 없으면 whole object 생성 불가), composition(포함 관계. part object이 없으면 whole object 생성 불가 + 함께 소멸))
-sequence diagram : 객체 간의 상호작용을 시각적으로 표현 => 시간 순서, 병렬처리/동시성 파악 쉬움, / Role, Message(Sync, Async, Return, Create, Destroy, Self), Life Line(호출~반환 표현), Guard(단일 조건문), Fragments(alt : switch~case, opt : if, loop, break, seq : dependency 없는 시나리오들 간 가능한 모든 순서 고려) 
+usecase diagram : 시스템의 외부 actor와 FR을 정의 / Actor, Usecase, Association(제어의 흐름), Include(내부적으로 수행되는 기능), Extend(추가 기능)<br>
+class diagram : 클래스의 field, operation, 클래스 간 관계 정의 / class, relationships(generalization, dependency(메소드 인자로 받음), association(양쪽 클래스가 equal 관계), aggregation(포함 관계. part object이 없으면 whole object 생성 불가), composition(포함 관계. part object이 없으면 whole object 생성 불가 + 함께 소멸))<br>
+sequence diagram : 객체 간의 상호작용을 시각적으로 표현 => 시간 순서, 병렬처리/동시성 파악 쉬움, / Role, Message(Sync, Async, Return, Create, Destroy, Self), Life Line(호출~반환 표현), Guard(단일 조건문), Fragments(alt : switch~case, opt : if, loop, break, seq : dependency 없는 시나리오들 간 가능한 모든 순서 고려)<br>
 state diagram 
 timing diagram
 activity diagram
