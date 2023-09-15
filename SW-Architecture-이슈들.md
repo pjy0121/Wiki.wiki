@@ -214,16 +214,16 @@ ex) Device Node(Main Memory, Peripherals, GPU 등), Environment Node(OS 등 Appl
 #### Architecture Design for NFRs
 ISO 표준(ISO 9126)에서는 NFR을 4개의 Quality로 나누는데, 앞의 Quality가 다음 Quality에 영향을 미친다.<br>
 
-<img width="627" alt="image" src="https://github.com/pjy0121/Wiki/assets/26163564/4e8cf2ee-7360-49f8-898f-f5d0687d9142">
+<img width="627" alt="image" src="https://github.com/pjy0121/Wiki/assets/26163564/4e8cf2ee-7360-49f8-898f-f5d0687d9142"><br>
 
 - Process Quality : 적절한 방법론<br>
 - Internal Quality : Design Quality<br>
 - External Quality : Source Code 구현의 Quality<br>
 - Quality in Use : user가 느끼는 제품의 품질. 개발 시 예상했던 요구사항과 사용자의 경험이 다를 수 있으며, 사용자 환경이 개발 환경과 다를 수 있기 때문에 External Quality와 분리된다.<br>
 
-![ISO 9126 qualities](https://github.com/pjy0121/Wiki/assets/26163564/e2117961-e57d-48d4-8f7f-661f3202c13f)
+<img width="663" alt="image" src="https://github.com/pjy0121/Wiki/assets/26163564/cb119100-f0af-4d15-94ee-cdbc17f638ce"><br>
 
-NFR을 만족시키기 위해 각 품질 속성에 맞는 적절한 Tactic들을 평가하여 적용한다.<br>
+시스템의 NFR을 만족 시키기 위해 각 품질 속성에 맞는 적절한 Tactic들을 평가하여 적용한다.<br>
 (1) Identify Facts and Policies : 주어진 NFR에 대해 누구나 믿을 수 있을만한 관련 지식, 표준 찾기<br>
 (2) Define Criteria for Tactics : 주어진 Fact들을 보고 도출할 수 있는 바람직한 기준 설정<br>
 (3) Define & Evaluate Candidate Tactics : 주어진 Criteria를 만족시킬 수 있는 수단(tactic)들을 찾고 Cost, Benefit 분석 후 평가<br>
