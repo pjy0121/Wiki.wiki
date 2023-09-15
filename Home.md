@@ -114,10 +114,14 @@ ex) Device Node(Main Memory, Peripherals, GPU 등), Environment Node(OS 등 Appl
 
 #### Design for NFRs
 ISO 표준에서는 NFR을 4개의 Quality로 나누는데, 앞의 Quality가 다음 Quality에 영향을 미친다.<br>
-(1) Process Quality : 적절한 방법론<br>
-(2) Internal Quality : Design Quality<br>
-(3) External Quality : Source Code 구현의 Quality<br>
-(4) Quality in Use : user가 느끼는 제품의 품질. 개발 시 예상했던 요구사항과 사용자의 경험이 다를 수 있으며, 사용자 환경이 개발 환경과 다를 수 있기 때문에 External Quality와 분리된다.<br>
+- Process Quality : 적절한 방법론<br>
+- Internal Quality : Design Quality<br>
+- External Quality : Source Code 구현의 Quality<br>
+- Quality in Use : user가 느끼는 제품의 품질. 개발 시 예상했던 요구사항과 사용자의 경험이 다를 수 있으며, 사용자 환경이 개발 환경과 다를 수 있기 때문에 External Quality와 분리된다.<br>
 
 NFR을 만족시키기 위해 각 품질 속성에 맞는 적절한 Tactic들을 평가하여 적용한다.
-
+(1) Identify Facts and Policies : 주어진 NFR에 대해 누구나 믿을 수 있을만한 관련 지식, 표준 찾기
+(2) Define Criteria for Tactics : 주어진 Fact들을 보고 도출할 수 있는 바람직한 기준 설정
+(3) Define & Evaluate Candidate Tactics : 주어진 Criteria를 만족시킬 수 있는 수단(tactic)들을 찾고 Cost, Benefit 분석 후 평가
+(4) Analyze impacts of Tactics : 각 View 기반 설계에 대한 영향성 분석
+(5) Apply Tactics on Views : 각 View 기반 설계에 결정된 Tactic들을 반영
