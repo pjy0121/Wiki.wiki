@@ -40,3 +40,12 @@ Pyscript vs Pyodide (WebAssembly)<br>
 - Pyodide는 사용자 로컬에 웹 브라우저 샌드박스(가상 환경)를 구성하고 Python 인터프리터 + 라이브러리들을 담은 모듈을 그 안에 다운로드하여 브라우저 내에서 
 Python 코드를 실행시키는 방식<br>
 => 서버의 개입 없이 로컬 리소스를 사용하여 코드를 실행시킨다.
+
+※ Association vs Aggregation vs Composition vs Inheritance
+Association은 양쪽 class가 equal 관계인 반면, Aggregation과 Composition은 has/own 관계임. 표시가 있는 쪽이 whole object, 포함되는 쪽을 part object이라고 하는데, Aggregation은 part object이 없으면 whole object를 생성할 수 없다는 것을 의미함. 따라서 Constructor에 part object객체를 받는 식으로 구현되어야 한다. 반면 Composition은 part object가 없으면 whole object를 생성할 수 없으며 whole object와 part object이 함께 소멸되는 것을 보장하는 것으로, part object가 whole object의 소멸자 안에서 지워져야 함. 즉 두 객체의 생명 주기가 서로 의존적임.
+X와 Y 클래스 사이에 뭐가 맞을까?를 모르겠다면 Y없이 X객체를 생성해도 되는지 + 같이 소멸되어야 하는지 질문하면 됨!!
+
+dependency가 Relationship을 상속, association이 dependency를 상속(part object까지 갖고 있음), composition이 association을 상속(part object를 지워야된다는 조건 포함)
+inheritance Relation을 상속 받음. 다른 것들과 구분되는 관계라고 보면 됨. subclass는 whole object이 없으면 존재할 수 없음. subclass의 상속받은 attribute를 초기화 해야 하므로 생성자가 불리면 부모 클래스의 생성자가 기본적으로 호출됨. 소멸자도 마찬가지. 즉 부모에게 생성부터 소멸까지 의존하는 관계
+
+<<전체 상속 구조 그림 필요>>
