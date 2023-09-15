@@ -125,3 +125,16 @@ NFR을 만족시키기 위해 각 품질 속성에 맞는 적절한 Tactic들을
 (3) Define & Evaluate Candidate Tactics : 주어진 Criteria를 만족시킬 수 있는 수단(tactic)들을 찾고 Cost, Benefit 분석 후 평가
 (4) Analyze impacts of Tactics : 각 View 기반 설계에 대한 영향성 분석
 (5) Apply Tactics on Views : 각 View 기반 설계에 결정된 Tactic들을 반영
+
+
+
+### 디자인패턴들
+1. Factory Method 패턴
+Object를 생성하는 interface를 정의하고 어떤 Concrete Class가 생성될지는 subclass에게 맡기는 디자인 패턴. client가 실제로 어떤 객체가 생성되는지 모르며, 따라서 client의 영향 없이 객체 생성을 변경할 수 있다. ex) 기존 main에서 new ConcretePizza -> 변경 후 main에서 PizzaStore의 createPizze만 호출
+
+2. Composite 패턴
+Object의 계층 구조를 위한 디자인 패턴으로, 단일 object와 복합 object 구분 없이 동일한 인터페이스로 관리할 수 있다.
+ex) 파일 시스템 : 폴더와 파일이 계층 구조로 존재하며 단일 operation을 가진다.
+
+3. Strategy 패턴
+알고리즘을 encapsulate하여 알고리즘을 런타임에 교환하여 사용할 수 있는 디자인 패턴. Client와 상관 없이 알고리즘을 변경할 수 있다는 장점이 있다. Context는 Strategy attrubute로 가지고 있으며, Concrete Strategy에서 overriding된 알고리즘들을 호출할 수 있다.
