@@ -502,8 +502,7 @@ DIP(Dependency inversion principle) | 의존관계 역전 원칙 | 프로그래�
 각 Architecture Style에 대한 설명과 관련 이슈들은 양이 방대하여 [SW Architecture Styles](sw-architecture-styles)에 기술.<br>
 
 
-## SW Architecture Tactics
-<<보완 필요>>
+## SW Architecture Tactics <<보완 필요>>
 : 품질 속성에 영향을 주는 설계 결정. 품질 속성 시나리오에서의 자극(simulus)에 대해 기대하는 응답(response)이 나오도록 하기 위한 여러 방법 및 패턴. 여러 전술 목록들 중에서 적절한 전술을 선택하는 것은 다른 품질 속성들과의 trade off와 구현 비용 등을 고려해야 한다.
 
 ### 설계 전략 vs 설계 전술
