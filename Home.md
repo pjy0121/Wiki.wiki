@@ -42,7 +42,7 @@ Python 코드를 실행시키는 방식<br>
 => 서버의 개입 없이 로컬 리소스를 사용하여 코드를 실행시킨다.
 
 
-### ⭕ Class Diagram Relationships
+### ⭕ Relationships between Classes
 결합도 순 : Dependency < Association < Aggregation < Composition < Inheritance
 
 - Class-level Relationship
