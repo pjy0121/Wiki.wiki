@@ -68,7 +68,7 @@ dependency가 Relationship을 상속, association이 dependency를 상속(part o
 - 요구사항이 변할 것을 미리 감안해서 변할 수 있는 것들은 변화에 유연하게 설계해야 함(open-closed principle)
 즉, Design == Implementation 이다!!!!!!!!
 
-## SW 설계 과정(GREEN Methodology)
+## SW 설계 과정
 Requirements Refinement (요구사항 정제) => 기능/비기능적 요구사항에 대한 명세서 SRS(Software(System) Requirement Specification)<br>
 -> System Context Analysis (Target 시스템과 도메인에 대한 분석)<br>
 -> Schematic(Skeleton) Architecture Design with Architecture Styles (골조 설계)<br>
