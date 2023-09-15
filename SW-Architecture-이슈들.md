@@ -12,7 +12,7 @@
 
 
 * ⭕ Issues
-   * [Relationships between Classes][#-relationships-between-classes)
+   * [Relationships between Classes](#-relationships-between-classes)
    * [절차지향(SASD) vs 객체지향(OOAD) 설계 방법론](#-절차지향sasd-vs-객체지향ooad-설계-방법론)
    * [기능적 요구사항 vs 비기능적 요구사항](#-기능적-요구사항-vs-비기능적-요구사항)
    * [다형성을 구현하는 방법 - Inheritance vs Composition](#-다형성을-구현하는-방법---inheritance-vs-composition)
