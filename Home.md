@@ -58,3 +58,12 @@ Architecture Style : Design Pattern이 특정 문제 해결을 위한 해결책�
 dependency가 Relationship을 상속, association이 dependency를 상속(part object까지 갖고 있음), composition이 association을 상속(part object를 지워야된다는 조건 포함), inheritance Relation을 상속 받음.
 
 <<전체 상속 구조 그림 필요>>
+
+
+### ⭕좋은 SW Architecture란?
+- 개발 이후 유지보수가 용이한 설계(보통 유지보수 비용이 개발 비용의 2배 이상)
+- Domain Knowledge의 특성과 잘 융합된 설계
+- Stakeholder(이해관계자)들의 요구사항을 잘 만족시키고 SW 품질 사양을 만족시키는 설계
+- Design이란 Essential decision making for implementation이므로 design한 그대로 핵심 기능이 구현될 수 있어야 함. 즉, SW 구현 능력만 갖춘 누구나 design을 보고 핵심 기능을 구현할 수 있어야 할 듯?
+- 요구사항이 변할 것을 미리 감안해서 변할 수 있는 것들은 변화에 유연하게 설계해야 함(open-closed principle)
+즉, Design == Implementation 이다!!!!!!!!
