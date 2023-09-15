@@ -93,3 +93,4 @@ ISO 표준에서는 NFR을 4개의 Quality로 나누는데, 앞의 Quality가 �
 (4) Quality in Use : user가 느끼는 제품의 품질. 개발 시 예상했던 요구사항과 사용자의 경험이 다를 수 있으며, 사용자 환경이 개발 환경과 다를 수 있기 때문에 External Quality와 분리된다.<br>
 
 NFR을 만족시키기 위해 각 품질 속성에 맞는 적절한 Tactic들을 평가하여 적용한다.
+
