@@ -15,7 +15,7 @@
 => Role, Message(Sync, Async, Return, Create, Destroy, Self), Life Line(호출-반환 표현), Guard(단일 조건문), Fragments(alt : switch-case, opt : if, loop, break, seq : dependency 없는 시나리오들 간 가능한 모든 순서 고려)<br>
 - state diagram
 - timing diagram
-- activity diagram
+- activity diagram : 시스템 내 모든 유효한 실행 경로 정의
 
 ### 3. Design Patterns
 
