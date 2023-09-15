@@ -75,3 +75,21 @@ dependency가 Relationship을 상속, association이 dependency를 상속(part o
 -> **Architecture Design for Views** (각 View에 따른 설계)<br>
 -> **Architecture Design for NFRs** (NFR을 고려한 설계)<br>
 -> **Architecture Validation** (마지막 검증) => 설계 결과 명세서 AD(Architecture Description 또는 Architecture Design Specification)<br>
+
+#### Architecture Design for Views
+사람이 똑똑하지 않기 때문에 여러 가지 View로 나눠서 Architecture를 design해야 한다. 실제 건축에서도 View를 분리하여 설계한다. 각 View에서의 지침사항인 ViewPoint를 잘 정의하면 View 설계가 쉬워진다.<br>
+(1) Functional View : Method 관점에서의 결정 by Usecase Diagram<br>
+(2) (Persistent)Information View : Data 관점에서의 결정 by Class Diagram<br>
+(3) Behavior(Workflow, Process) View : Runtime 실행 순서(특히 main 함수의 control flow) 관점에서의 결정 by Activity Diagram<br>
+(4) Development View : 실제 구현 관점에서의 결정. mandatory if applicable<br>
+ex) 세부 알고리즘, framework, 학습 dataset, 핵심 feature 지정 등<br>
+(5) Deployment View : 배포 관점에서의 결정
+
+#### Design for NFRs
+ISO 표준에서는 NFR을 4개의 Quality로 나누는데, 앞의 Quality가 다음 Quality에 영향을 미친다.<br>
+(1) Process Quality : 적절한 방법론<br>
+(2) Internal Quality : Design Quality<br>
+(3) External Quality : Source Code 구현의 Quality<br>
+(4) Quality in Use : user가 느끼는 제품의 품질. 개발 시 예상했던 요구사항과 사용자의 경험이 다를 수 있으며, 사용자 환경이 개발 환경과 다를 수 있기 때문에 External Quality와 분리된다.<br>
+
+NFR을 만족시키기 위해 각 품질 속성에 맞는 적절한 Tactic들을 평가하여 적용한다.
