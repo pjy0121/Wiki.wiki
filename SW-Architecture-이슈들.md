@@ -201,7 +201,8 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
 (5) Schematic Architecture 정제
 
 #### Architecture Design for Views
-사람이 똑똑하지 않기 때문에 여러 가지 View로 나눠서 Architecture를 design해야 한다. 실제 건축에서도 View를 분리하여 설계한다. 각 View에서의 지침사항인 ViewPoint를 잘 정의하면 View 설계가 쉬워진다.<br>
+사람은 똑똑하지 않기 때문에 여러 가지 View로 나눠서 Architecture를 design해야 한다. 실제 건축에서도 View를 분리하여 설계한다. 각 View에서의 지침사항인 ViewPoint를 잘 정의하면 View 설계가 쉬워진다.<br>
+
 (1) Functional View 설계 : Method 관점에서의 결정. Usecase Diagram 정제 및 Tier별 Functional Component들 도출<br>
 (2) (Persistent)Information View 설계 : Data 관점에서의 결정. Class Diagram 정제 및 Tier별 Data Component들 도출<br>
 (3) Behavior(Workflow, Process) View 설계 : Runtime 실행 순서(특히 main 함수의 control flow) 관점에서의 결정. Activity Diagram 정제<br>
