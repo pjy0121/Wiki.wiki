@@ -69,12 +69,12 @@ dependency가 Relationship을 상속, association이 dependency를 상속(part o
 즉, Design == Implementation 이다!!!!!!!!
 
 ## SW 설계 과정(GREEN Methodology)
-**Requirements Refinement** (요구사항 정제) => 기능/비기능적 요구사항에 대한 명세서 SRS(Software(System) Requirement Specification)<br>
--> **System Context Analysis** (Target 시스템과 도메인에 대한 분석)<br>
--> **Schematic(Skeleton)** Architecture Design with Architecture Styles (골조 설계)<br>
--> **Architecture Design for Views** (각 View에 따른 설계)<br>
--> **Architecture Design for NFRs** (NFR을 고려한 설계)<br>
--> **Architecture Validation** (마지막 검증) => 설계 결과 명세서 AD(Architecture Description 또는 Architecture Design Specification)<br>
+Requirements Refinement (요구사항 정제) => 기능/비기능적 요구사항에 대한 명세서 SRS(Software(System) Requirement Specification)<br>
+-> System Context Analysis (Target 시스템과 도메인에 대한 분석)<br>
+-> Schematic(Skeleton) Architecture Design with Architecture Styles (골조 설계)<br>
+-> Architecture Design for Views (각 View에 따른 설계)<br>
+-> Architecture Design for NFRs (NFR을 고려한 설계)<br>
+-> Architecture Validation (마지막 검증) => 설계 결과 명세서 AD(Architecture Description 또는 Architecture Design Specification)<br>
 
 #### Architecture Design for Views
 사람이 똑똑하지 않기 때문에 여러 가지 View로 나눠서 Architecture를 design해야 한다. 실제 건축에서도 View를 분리하여 설계한다. 각 View에서의 지침사항인 ViewPoint를 잘 정의하면 View 설계가 쉬워진다.<br>
