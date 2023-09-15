@@ -16,6 +16,7 @@
 - state diagram
 - timing diagram
 - activity diagram : 시스템 내 모든 유효한 실행 경로 정의
+=> initial node, final node, 화살표(control flow), decision(switch-case), merge(복수 개 join)
 
 ### 3. Design Patterns
 
