@@ -3,7 +3,7 @@
    * [Software Development Process Models](#software-development-process-models)
    * [UML(Unified Modeling Language)](#umlunified-modeling-language)
 
-* [Object Oriented Programming](#object-oriented-programming)
+* [SW Architecture](#sw-architecture)
    * [OOP의 과정](#oop의-과정)
    * [OOP의 주요 특성](#oop의-주요-특성)
    * [SOLID 원칙](#solid-원칙)
@@ -12,6 +12,7 @@
 
 
 * ⭕ Issues
+   * [좋은 SW Architecture란?](#-좋은-sw-architecture란)
    * [Relationships between Classes](#-relationships-between-classes)
    * [절차지향(SASD) vs 객체지향(OOAD) 설계 방법론](#-절차지향sasd-vs-객체지향ooad-설계-방법론)
    * [기능적 요구사항 vs 비기능적 요구사항](#-기능적-요구사항-vs-비기능적-요구사항)
@@ -154,6 +155,13 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
    - Inheritance : 클래스 간의 상하 관계. subclass가 생성될 때 상속 받은 attribute들을 초기화해야 하기 때문에 subclass에서 superclass의 생성자가 기본적으로 호출된다. 소멸자도 마찬가지. 즉 subclass는 superclass에 생성부터 소멸까지 의존한다.
 
 # SW Architecture
+### ⭕좋은 SW Architecture란?
+- 개발 이후 유지보수가 용이한 설계(보통 유지보수 비용이 개발 비용의 2배 이상)<br>
+- Domain Knowledge의 특성과 잘 융합된 설계<br>
+- Stakeholder(이해관계자)들의 요구사항을 잘 만족시키고 SW 품질 사양을 만족시키는 설계<br>
+- Design이란 essential decision making for implementation이므로 design한 그대로 핵심 기능이 구현될 수 있어야 한다. 즉, SW 구현 능력을 갖춘 누구나 design을 보고 핵심 기능을 구현할 수 있어야 한다.<br>
+- 요구사항이 변할 것을 미리 감안해서 변할 수 있는 것들은 변화에 유연하게 설계해야 한다.(Open-Closed Principle)<br>
+
 ### ⭕ 절차지향(SASD) vs 객체지향(OOAD) 설계 방법론
 **설계 방법론** | 절차지향(Structured Analysis and Design) | 객체지향(Object Oriented Analysis and Design)
 :-------------: | ------------- | -------------
@@ -161,7 +169,7 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
 **개발 방식** | Top-Down Divide & Conquer 방식 | Bottom-Up
 **주요 Diagram** | - SA : DFD(Data Flow Diagram)<br>- SD : Structed Chart | - OOA : Use Case Diagram<br>- OOD : Sequence Diagram, Class Diagram
 **주요 특징** | - 데이터와 함수가 분리되어 있고 데이터가 함수로 전달되어 처리됨<br>- 데이터와 함수가 모두 외부로 노출됨<br>- 필요한 메모리를 직접 관리할 수 있기 때문에 메모리 사용 최적화, low-level 메모리 조작, 입출력 작업과 같은 시스템 수준 제어에 효율적<br>=> 하드웨어 제어가 필요한 low-level/임베디드 프로그래밍<br>- 코드의 재사용성이 낮고 복잡한 프로젝트의 관리가 어렵고 유지보수성이 떨어짐 | - 데이터와 관련 함수를 클래스로 묶어 객체를 통해 참조<br>- Encapsulation(캡슐화)를 통해 내부 데이터와 구현을 외부에 감추고 외부에서는 객체의 인터페이스를 통해 상호작용<br>- 여러 구성 요소가 얽혀 있는 복잡한 시스템 구현에 적합함
- 
+
 
 ## OOP의 과정
 OOA(Analysis) -> OOD(Design) -> OOI(Implementation)<br>
