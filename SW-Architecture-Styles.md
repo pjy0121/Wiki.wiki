@@ -31,6 +31,19 @@ Data가 streaming 형태일 때 사용한다.
 #### Microkernel Architecture Style
 
 #### Microservice Architecture Style
+Client와 작은 기능들을 담당하고 있는 여러 microservice들 사이에서 오케스트레이션을 해주는 gateway를 두는 구조.
+복잡하고 제공해야 하는 독립적인 서비스들이 많으며, 자주 확장될 수 있는 시스템에 사용한다. 각 서비스는 시스템 외부에 존재한다.
+
+What are the benefits of the style?
+새로운 서비스 추가에 유리하며 공통 기능이 microservice로 분리되어 재사용성이 높아져서 비용 절감, 중간에 있는 gateway가 각각의 service들에 대한 오케스트레이션을 담당하여 load balancing 가능, 개별 service에 대한 별도 배포가 가능하도록 docker 같은 linux container 기술들을 접목시키기에 적합함, 하나의 service가 죽더라도 시스템 전체가 마비되지는 않음(high availability), 소비자(consumer) 입장에서는 수많은 기능 중 원하는 기능을 선택하여 제공받을 수 있음
+=> provider 입장과 consumer 입장에서 따로 설명할 수 있으면 좋을 듯. 특히 consumer 입장이 중요
+
+- What are the drawbacks of the style?
+시스템의 구조가 복잡해지고 네트워크 상의 통신에 의한 overhead가 있을 수 있음, 통신 과정에서의 데이터 손실이나 데이터 동기화 관련 문제를 고려해야 함, stateful session 관리가 거의 불가능함(모든 client session에 대한 중간 상태 같은 걸 저장해주지 않고 대부분의 operation들이 개별 처리됨)
+
+- 왜 microservice로 전환할까?
+user base 확보를 통해 각종 user contents, data를 확보할 수 있어 business에 도움이 되는 정보를 B2G로 팔 수 있음.
+
 
 #### N-tier Architecture Style
 tier : Architectrue 내 물리적 구성 요소. UML에서는 Node라고 부른다.
@@ -46,7 +59,7 @@ Peer들 간의 Collaboration
 Master와 연결된 여러 Server(Slave)들에게 각자 다른 작업(dedicated service)을 할당하는 구조. 각 서버는 복제본이 아니다.
 
 #### Event-driven Architecture Style
-
+Event broker과 handler를 이용한 event 처리 구조. event 자율 처리 시스템을 만들 때 필수적임.
 
 #### Batch Sequential Style
 
