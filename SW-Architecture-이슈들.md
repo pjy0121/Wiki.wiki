@@ -7,10 +7,9 @@
    * [OOP의 과정](#oop의-과정)
    * [OOP의 주요 특성](#oop의-주요-특성)
    * [SOLID 원칙](#solid-원칙)
-   * [Inheritance vs Association vs Aggregation vs Composition](#inheritance-vs-association-vs-aggregation-vs-composition)
-   * [다형성](#다형성polymorphism)
-   * [아키텍처 패턴](#아키텍처-패턴architecture-patterns)
    * [디자인 패턴](#디자인-패턴design-patterns)
+   * [Architecture Styles](#architecture-styles)
+
 
 * ⭕ Issues
    * [Relationships between Classes][#-relationships-between-classes)
@@ -392,9 +391,6 @@ C++은 다중 상속이 지원되지만 java는 다중 상속의 여러가지 �
 - 복잡성 증대 : 클래스들 간의 관계(의존성)가 매우 복잡해지며, 상속 받은 필드와 메소드에 대한 추적이 쉽지가 않다. 이에 따라 코드 가독성이 떨어질 수 있다.
 - 결합도 증가 : 클래스 간의 결합도가 증가한다. 어떤 클래스의 변경에 의해 다른 클래스들이 영향을 받을 가능성이 높아져 소스코드 유지보수가 어려워질 수 있다.
 
-## 아키텍처 패턴(Architecture Patterns)
-<<작성 필요>>
-
 ## 디자인 패턴(Design Patterns)
 : 자주 반복되는 소프트웨어 설계 문제들에 대하여 널리 알려진 해결책에 이름을 부여 한 것.<br>
 주로 1994년에 4명의 C++ 개발자가 쓴, GoF(Gangs Of Four)'s Design Patterns로 알려져 있는 책에서 소개한 23개의 디자인 패턴을 의미한다. 그 외 특정 언어를 위한 디자인 패턴은 보통 Coding Pattern이나 Programming Idiom이라고 불린다.<br>
@@ -429,3 +425,10 @@ C++은 다중 상속이 지원되지만 java는 다중 상속의 여러가지 �
 
 각 디자인 패턴에 대한 설명과 관련 이슈들은 양이 방대하여 다음 페이지에 기술.<br>
 [디자인 패턴](디자인-패턴)
+
+
+## 아키텍처 스타일(Architecture Styles)
+: Design Pattern이 특정 문제 해결을 위한 해결책이라면 Architecture Style은 전체 시스템 구조와 관련된 해결책이다.
+
+각 Architecture Style에 대한 설명과 관련 이슈들은 양이 방대하여 다음 페이지에 기술.<br>
+[SW Architecture Styles](sw-architecture-styles)
