@@ -99,7 +99,7 @@ Requirements Refinement (요구사항 정제) => 기능/비기능적 요구사�
 #### Schematic(Skeleton) Architecture Design with Architecture Styles<br>
 (1) Identify Types of the System<br>
 (2) Define Candidate Architecture Styles<br>
-(3) 
+(3) <<추가 필요>>
 
 
 #### Architecture Design for Views
