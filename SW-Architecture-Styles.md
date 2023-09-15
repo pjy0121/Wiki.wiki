@@ -1,4 +1,4 @@
-* [MVC Architecture Style](#mvc-architecture-style)
+* [MVC Style](#mvc-style)
    * [Factory Method Pattern](#factory-method-pattern)
 
 * [Creational Patterns - Object Scope](#creational-patterns---object-scope)
@@ -13,9 +13,9 @@
    * [Shared Repository Style vs Blackboard Style](#-shared-repository-style-vs-blackboard-style)
    * [](#-adapter-패턴으로-구현한-stl-자료구조)
 
-## Software Architecture Styles
+## SW Architecture Styles
 
-#### MVC Architecture Style
+#### MVC Style
 
 #### Layered Style
 
@@ -30,14 +30,28 @@
 #### Microservice Architecture Style
 
 #### N-tier Architecture Style
+tier : Architectrue 내 물리적 구성 요소. UML에서는 Node라고 부른다.
 
 #### Client Server Architecture Style
+여러 Client 어플리케이션들이 Server가 제공하는 기능들을 공유한다. 
+단점 : Client-Server 간 네트워크 통신으로 인한 오버헤드가 있다.
 
 #### Peer-to-peer Architecture Style
 
 #### Event-driven Architecture Style
 
 #### Batch Sequential Style
+
+#### Broker Architecture Style
+Client와 Server 사이에 위치하는 Broker Node가 각자의 역할을 대신 수행해준다.
+Applicable Situation
+여러 서비스 또는 컴포넌트끼리 통신을 해야 하는 상황. 특히 Message Queue 및 event-based 시스템에서 주로 사용된다.
+
+장점 : 
+Client-Server가 Decoupling되어 Client는 Server의 상황이나 위치 등을 신경 쓰지 않아도 된다.
+단점 :
+(1) Broker가 성능 병목 지점 및 Single Point of Failure가 될 수 있다. 
+(2) Message Passing이 두 배로 늘어나기 때문에 런타임 오버헤드가 생긴다.
 
 
 #### Shared Repository Style
