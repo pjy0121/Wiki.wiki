@@ -197,11 +197,11 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
 (1) Identify Types of the System<br>
 (2) Candidate Architecture Styles 도출<br>
 (3) Candidate Architecture Styles 평가<br>
-(4) Architecture Styles 통합
-(5) Schematic Architecture 정제
+(4) Architecture Styles 통합<br>
+(5) Schematic Architecture 정제<br>
 
 #### Architecture Design for Views
-사람은 똑똑하지 않기 때문에 여러 가지 View로 나눠서 Architecture를 design해야 한다. 실제 건축에서도 View를 분리하여 설계한다. 각 View에서의 지침사항인 ViewPoint를 잘 정의하면 View 설계가 쉬워진다.<br>
+사람은 똑똑하지 않기 때문에 여러 가지 View로 나눠서 Architecture를 design해야 한다. 실제 건축에서도 View를 분리하여 설계한다. 각 View에서의 지침사항인 ViewPoint를 잘 정의하면 View 설계가 쉬워진다.
 
 (1) Functional View 설계 : Method 관점에서의 결정. Usecase Diagram 정제 및 Tier별 Functional Component들 도출<br>
 (2) (Persistent)Information View 설계 : Data 관점에서의 결정. Class Diagram 정제 및 Tier별 Data Component들 도출<br>
@@ -224,6 +224,7 @@ ISO 표준(ISO 9126)에서는 NFR을 4개의 Quality로 나누는데, 앞의 Qua
 <img width="663" alt="image" src="https://github.com/pjy0121/Wiki/assets/26163564/cb119100-f0af-4d15-94ee-cdbc17f638ce"><br>
 
 시스템의 NFR을 만족 시키기 위해 각 품질 속성에 맞는 적절한 Tactic들을 평가하여 적용한다.<br>
+
 (1) Identify Facts and Policies : 주어진 NFR에 대해 누구나 믿을 수 있을만한 관련 지식, 표준 찾기<br>
 (2) Define Criteria for Tactics : 주어진 Fact들을 보고 도출할 수 있는 바람직한 기준 설정<br>
 (3) Define & Evaluate Candidate Tactics : 주어진 Criteria를 만족시킬 수 있는 수단(tactic)들을 찾고 Cost, Benefit 분석 후 평가<br>
