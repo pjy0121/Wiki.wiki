@@ -42,6 +42,8 @@ Python 코드를 실행시키는 방식<br>
 => 서버의 개입 없이 로컬 리소스를 사용하여 코드를 실행시킨다.
 
 Class Diagram : target 시스템의 영구적인 데이터를 객체 형태로 나타내고 클래스의 attribute, operation, 클래스 간 관계 정의
+Sequence Diagram : message 전달 관계를 중점으로 객체 간의 상호작용을 보여줄 때 사용. 하나의 message 흐름을 코드 한 줄로 구현 가능.
+State Machine Diagram : 상태 전이와 그로 인한 변화(state dependent behavior)가 명확히 정의되어 있는 시스템에 대해 사용. 이런 시스템에 대해 대체할 다른 diagram이 없음. State Machine Diagram으로 설계된 내용을 구현하기 위해 State Pattern을 사용하면 좋다.
 Architecture Style : Design Pattern이 특정 문제 해결을 위한 해결책이라면 Architecture Style은 전체 시스템 구조와 관련된 해결책임.
 DFD에 대한 설명 추가
 DFD의 Data Store는 DB table => class가 됨
@@ -55,7 +57,7 @@ DFD에서 Data Store는 하나의 process에만 연결될 수 있음. 따라서 
 
 - Class-level Relationship
    - Dependency : 두 클래스의 instance 간 temporal link. 보통 A 클래스의 메소드에서 B type을 인자로 받아 사용할 때 사용한다.
-   - Association : 두 클래스의 instance 간 persistent link. 두 클래스는 포함 관계가 아니라 동등한 관계이다. 즉 양쪽의 instance는 독립적으로 생성 및 소멸된다. 보통 A 클래스에서 B type을 필드로 참조하고 있을 때 사용한다.
+   - Association : 두 클래스의 instance 간 persistent link. 두 클래스는 포함 관계가 아니라 동등한 관계이다. 즉 양쪽의 instance는 독립적으로 생성 및 소멸된다. 보통 A 클래스에서 B type을 필드로 참조하고 있을 때 사용하며, 상호 간 invocation이나 주고 받는 것이 있을 때 연결하기도 한다.
    - Aggregation : part object가 없으면 whole object를 생성할 수 없다. 즉 생성자에서 part object를 주입 받거나 생성해야 한다.
    - Composition : part object가 없으면 whole object를 생성할 수 없으며, whole object와 part object가 함께 소멸되는 것이 보장된다. 즉 생성자에서 part object를 주입 받거나 생성하고 소멸자에서 delete해야 한다.
 
@@ -94,10 +96,9 @@ Requirements Refinement (요구사항 정제) => 기능/비기능적 요구사�
 (2) Functional Context Analysis by Usecase Diagram
 (3) Information Context Analysis by Class Diagram
 
-#### Schematic(Skeleton) Architecture Design with Architecture Styles
-기존 골조를 설계하고 Candidate Architecture Style들을 선정한 후 평가하여 하나의 Architecture로 통합하는 과정을 거친다.
-(1) Identify Types of the System
-(2) Define Candidate Architecture Styles
+#### Schematic(Skeleton) Architecture Design with Architecture Styles<br>
+(1) Identify Types of the System<br>
+(2) Define Candidate Architecture Styles<br>
 (3) 
 
 
@@ -108,7 +109,8 @@ Requirements Refinement (요구사항 정제) => 기능/비기능적 요구사�
 (3) Behavior(Workflow, Process) View : Runtime 실행 순서(특히 main 함수의 control flow) 관점에서의 결정. Activity Diagram 정제<br>
 (4) Development View : 실제 구현 관점에서의 결정. mandatory if applicable<br>
 ex) 세부 알고리즘, framework, 학습 dataset, 핵심 feature 지정 등<br>
-(5) Deployment View : 배포 관점에서의 결정<br>
+(5) Deployment View : 시스템 설치(HW/SW/Network) 관련 결정과 운영 준비<br>
+ex) Device Node(Main Memory, Peripherals, GPU 등), Environment Node(OS 등 Application과 HW 사이의 모든 것)
 
 #### Design for NFRs
 ISO 표준에서는 NFR을 4개의 Quality로 나누는데, 앞의 Quality가 다음 Quality에 영향을 미친다.<br>
