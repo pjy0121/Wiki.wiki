@@ -1,8 +1,8 @@
 ### 1. OOP Concepts
-- abstraction(추상화) : 
-- encapsulation(캡슐화) :
-- inheritance :
-- polymorphism :
+- abstraction(추상화) : 어떤 객체의 복잡한 세부 사항은 감추고 중요한 측면을 강조하는 프로그래밍 기법
+- encapsulation(캡슐화) : 외부에 노출해야 하는 부분과 아닌 부분을 명확하게 구분하여 내부적으로 어떻게 동작하는지 몰라도 쉽게 사용할 수 있도록 하는 프로그래밍 기법
+- inheritance : 클래스를 계층화하여 기반 클래스가 가지고 있는 속성과 기능들을 파생 클래스가 가지게 하는 것
+- polymorphism : 하나의 인터페이스로 context에 따라 각기 다른 구현으로 동작할 수 있는 능력. 즉 동일한 코드가 상황(객체의 종류)에 따라 다르게 동작하게 만든다.
 - overriding :
 - overloading :
 
