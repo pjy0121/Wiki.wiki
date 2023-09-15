@@ -135,9 +135,21 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
     <<사진 필요>><br>
 
 #### Class Diagram
-<<작성 필요>><br>
+: target 시스템의 영구적인 데이터를 객체 형태로 나타내고 클래스의 attribute, operation, 클래스 간 관계 정의하는 다이어그
 포함 관계는 whole쪽에 마름모가 붙는다.
 
+### ⭕ Relationships between Classes
+결합도 순 : Dependency < Association < Aggregation < Composition < Inheritance
+<img width="445" alt="image" src="https://github.com/pjy0121/Wiki/assets/26163564/ded35295-4ae6-497b-9b6f-09f05ca632c1">
+
+- Class-level Relationship
+   - Dependency : 두 클래스의 instance 간 temporal link. 보통 A 클래스의 메소드에서 B type을 인자로 받아 사용할 때 사용한다.
+   - Association : 두 클래스의 instance 간 persistent link. 두 클래스는 포함 관계가 아니라 동등한 관계이다. 즉 양쪽의 instance는 독립적으로 생성 및 소멸된다. 보통 A 클래스에서 B type을 필드로 참조하고 있을 때 사용하며, 상호 간 invocation이나 주고 받는 것이 있을 때 연결하기도 한다.
+   - Aggregation : part object가 없으면 whole object를 생성할 수 없다. 즉 생성자에서 part object를 주입 받거나 생성해야 한다.
+   - Composition : part object가 없으면 whole object를 생성할 수 없으며, whole object와 part object가 함께 소멸되는 것이 보장된다. 즉 생성자에서 part object를 주입 받거나 생성하고 소멸자에서 delete해야 한다.
+
+- Instance-level Relationship
+   - Inheritance : 클래스 간의 상하 관계. subclass가 생성될 때 상속 받은 attribute들을 초기화해야 하기 때문에 subclass에서 superclass의 생성자가 기본적으로 호출된다. 소멸자도 마찬가지. 즉 subclass는 superclass에 생성부터 소멸까지 의존한다.
 
 # SW Architecture
 ### ⭕ 절차지향(SASD) vs 객체지향(OOAD) 설계 방법론
