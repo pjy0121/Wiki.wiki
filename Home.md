@@ -41,6 +41,8 @@ Pyscript vs Pyodide (WebAssembly)<br>
 Python 코드를 실행시키는 방식<br>
 => 서버의 개입 없이 로컬 리소스를 사용하여 코드를 실행시킨다.
 
+Class Diagram의 용도 : target 시스템의 영구적인 데이터를 객체 형태로 나타내기 위한 분석/설계 용도로 사용된다.
+
 
 ### ⭕ Relationships between Classes
 결합도 순 : Dependency < Association < Aggregation < Composition < Inheritance
