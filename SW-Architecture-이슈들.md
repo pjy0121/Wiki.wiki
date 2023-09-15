@@ -141,7 +141,7 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
 
 ### ⭕ Relationships between Classes
 결합도 순 : Dependency < Association < Aggregation < Composition < Inheritance
-<img width="445" alt="image" src="https://github.com/pjy0121/Wiki/assets/26163564/ded35295-4ae6-497b-9b6f-09f05ca632c1">
+<img width="302" alt="image" src="https://github.com/pjy0121/Wiki/assets/26163564/96924998-38fb-4603-b0d6-6594b5834cc6">
 
 - Class-level Relationship
    - Dependency : 두 클래스의 instance 간 temporal link. 보통 A 클래스의 메소드에서 B type을 인자로 받아 사용할 때 사용한다.
