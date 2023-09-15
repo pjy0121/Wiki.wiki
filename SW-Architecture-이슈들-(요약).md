@@ -13,7 +13,7 @@
 => class, relationship(dependency(두 클래스의 instance 간 temporal link. 메소드 인자로 받음), association(두 클래스의 instance 간 persistent link. 양쪽 클래스가 equal 관계), aggregation(포함 관계. part object이 없으면 whole object 생성 불가), composition(포함 관계. part object이 없으면 whole object 생성 불가 + 함께 소멸), generalization(생성부터 소멸까지 의존)), cardinality(의존 관계를 가질 수 있는 instance의 개수)<br>
 - sequence diagram : 객체 간의 상호작용을 시각적으로 표현 / 시간 순서, 병렬처리/동시성 파악 쉬움<br>
 => Role, Message(Sync, Async, Return, Create, Destroy, Self), Life Line(호출-반환 표현), Guard(단일 조건문), Fragments(alt : switch-case, opt : if, loop, break, seq : dependency 없는 시나리오들 간 가능한 모든 순서 고려)<br>
-- state diagram<br>
+- state machine diagram<br>
 - timing diagram<br>
 - activity diagram : 시스템 내 모든 유효한 실행 경로 정의<br>
 => initial node, final node, 화살표(control flow), decision(switch-case), merge(복수 개 join)
