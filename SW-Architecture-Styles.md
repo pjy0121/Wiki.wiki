@@ -17,7 +17,8 @@
 
 #### MVC Style
 
-#### Layered Style
+#### Layered Architecture Style
+복잡성 관리를 위해 바로 하위 layer와만 dependency를 가지게 하고 하위 layer와도 interface를 통해서만 참조하도록 하여 상위 layer가 하위 layer들의 변경에 영향을 받지 않도록 함
 
 #### Dispatcher Architecture Style
 똑같은 서버를 replication해서 관리하는 구조.
@@ -41,7 +42,7 @@ What are the benefits of the style?
 - What are the drawbacks of the style?
 시스템의 구조가 복잡해지고 네트워크 상의 통신에 의한 overhead가 있을 수 있음, 통신 과정에서의 데이터 손실이나 데이터 동기화 관련 문제를 고려해야 함, stateful session 관리가 거의 불가능함(모든 client session에 대한 중간 상태 같은 걸 저장해주지 않고 대부분의 operation들이 개별 처리됨)
 
-- 왜 microservice로 전환할까?
+- 왜 Microservice Architecture로 전환할까?
 user base 확보를 통해 각종 user contents, data를 확보할 수 있어 business에 도움이 되는 정보를 B2G로 팔 수 있음.
 
 
