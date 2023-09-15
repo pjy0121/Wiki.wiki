@@ -44,89 +44,12 @@ Python 코드를 실행시키는 방식<br>
 Class Diagram : target 시스템의 영구적인 데이터를 객체 형태로 나타내고 클래스의 attribute, operation, 클래스 간 관계 정의
 Sequence Diagram : message 전달 관계를 중점으로 객체 간의 상호작용을 보여줄 때 사용. 하나의 message 흐름을 코드 한 줄로 구현 가능.
 State Machine Diagram : 상태 전이와 그로 인한 변화(state dependent behavior)가 명확히 정의되어 있는 시스템에 대해 사용. 이런 시스템에 대해 대체할 다른 diagram이 없음. State Machine Diagram으로 설계된 내용을 구현하기 위해 State Pattern을 사용하면 좋다.
-Architecture Style : Design Pattern이 특정 문제 해결을 위한 해결책이라면 Architecture Style은 전체 시스템 구조와 관련된 해결책임.
 DFD에 대한 설명 추가
 DFD의 Data Store는 DB table => class가 됨
 context view에서는 data flow의 이름은 표현하지 않고 화살표만 표현하면 됨.
 DFD에서 Data Store는 하나의 process에만 연결될 수 있음. 따라서 두 개의 process에 연결되어야 하는 Data Store가 있다면 둘 다에 존재해야 함
 이전 기록, 즉, session (result of business logic)data는 반드시 저장되어야 함.
 모든 data flow는 process와 이루어져야 함!!
-
-### ⭕ Relationships between Classes
-결합도 순 : Dependency < Association < Aggregation < Composition < Inheritance
-
-- Class-level Relationship
-   - Dependency : 두 클래스의 instance 간 temporal link. 보통 A 클래스의 메소드에서 B type을 인자로 받아 사용할 때 사용한다.
-   - Association : 두 클래스의 instance 간 persistent link. 두 클래스는 포함 관계가 아니라 동등한 관계이다. 즉 양쪽의 instance는 독립적으로 생성 및 소멸된다. 보통 A 클래스에서 B type을 필드로 참조하고 있을 때 사용하며, 상호 간 invocation이나 주고 받는 것이 있을 때 연결하기도 한다.
-   - Aggregation : part object가 없으면 whole object를 생성할 수 없다. 즉 생성자에서 part object를 주입 받거나 생성해야 한다.
-   - Composition : part object가 없으면 whole object를 생성할 수 없으며, whole object와 part object가 함께 소멸되는 것이 보장된다. 즉 생성자에서 part object를 주입 받거나 생성하고 소멸자에서 delete해야 한다.
-
-- Instance-level Relationship
-   - Inheritance : 클래스 간의 상하 관계. subclass가 생성될 때 상속 받은 attribute들을 초기화해야 하기 때문에 subclass에서 superclass의 생성자가 기본적으로 호출된다. 소멸자도 마찬가지. 즉 subclass는 superclass에 생성부터 소멸까지 의존한다.
-
-dependency가 Relationship을 상속, association이 dependency를 상속(part object까지 갖고 있음), composition이 association을 상속(part object를 지워야된다는 조건 포함), inheritance Relation을 상속 받음.
-
-<<전체 상속 구조 그림 필요>>
-
-
-### ⭕좋은 SW Architecture란? <<<<<<각 내용 확인 후 보수 필요>>>>>>
-- 개발 이후 유지보수가 용이한 설계(보통 유지보수 비용이 개발 비용의 2배 이상)
-- Domain Knowledge의 특성과 잘 융합된 설계
-- Stakeholder(이해관계자)들의 요구사항을 잘 만족시키고 SW 품질 사양을 만족시키는 설계
-- Design이란 Essential decision making for implementation이므로 design한 그대로 핵심 기능이 구현될 수 있어야 함. 즉, SW 구현 능력만 갖춘 누구나 design을 보고 핵심 기능을 구현할 수 있어야 할 듯?
-- 요구사항이 변할 것을 미리 감안해서 변할 수 있는 것들은 변화에 유연하게 설계해야 함(open-closed principle)
-즉, Design == Implementation 이다!!!!!!!!
-
-## SW 설계 과정
-Requirements Refinement (요구사항 정제) => 기능/비기능적 요구사항에 대한 명세서 SRS(Software(System) Requirement Specification)<br>
--> System Context Analysis (Target 시스템과 도메인에 대한 분석)<br>
--> Schematic(Skeleton) Architecture Design with Architecture Styles (골조 설계)<br>
--> Architecture Design for Views (각 View에 따른 설계)<br>
--> Architecture Design for NFRs (NFR을 고려한 설계)<br>
--> Architecture Validation (마지막 검증) => 설계 결과 명세서 AD(Architecture Description 또는 Architecture Design Specification)<br>
-
-#### Requirements Refinement
-(1) 시스템의 Stakeholder 식별<br>
-(2) Functional Requirements 정제<br>
-(3) Stakeholder별 Architectural Concern 얻어내기<br>
-(4) Non-functional Requirements 정제<br>
-
-#### System Context Analysis
-(1) Boundary Context Analysis by 간단한 DFD(Data Flow Diagram)
-(2) Functional Context Analysis by Usecase Diagram
-(3) Information Context Analysis by Class Diagram
-
-#### Schematic(Skeleton) Architecture Design with Architecture Styles<br>
-(1) Identify Types of the System<br>
-(2) Define Candidate Architecture Styles<br>
-(3) <<추가 필요>>
-
-
-#### Architecture Design for Views
-사람이 똑똑하지 않기 때문에 여러 가지 View로 나눠서 Architecture를 design해야 한다. 실제 건축에서도 View를 분리하여 설계한다. 각 View에서의 지침사항인 ViewPoint를 잘 정의하면 View 설계가 쉬워진다.<br>
-(1) Functional View : Method 관점에서의 결정. Usecase Diagram 정제.<br>
-(2) (Persistent)Information View : Data 관점에서의 결정. Class Diagram 정제.<br>
-(3) Behavior(Workflow, Process) View : Runtime 실행 순서(특히 main 함수의 control flow) 관점에서의 결정. Activity Diagram 정제<br>
-(4) Development View : 실제 구현 관점에서의 결정. mandatory if applicable<br>
-ex) 세부 알고리즘, framework, 학습 dataset, 핵심 feature 지정 등<br>
-(5) Deployment View : 시스템 설치(HW/SW/Network) 관련 결정과 운영 준비<br>
-ex) Device Node(Main Memory, Peripherals, GPU 등), Environment Node(OS 등 Application과 HW 사이의 모든 것)
-
-#### Design for NFRs
-ISO 표준에서는 NFR을 4개의 Quality로 나누는데, 앞의 Quality가 다음 Quality에 영향을 미친다.<br>
-- Process Quality : 적절한 방법론<br>
-- Internal Quality : Design Quality<br>
-- External Quality : Source Code 구현의 Quality<br>
-- Quality in Use : user가 느끼는 제품의 품질. 개발 시 예상했던 요구사항과 사용자의 경험이 다를 수 있으며, 사용자 환경이 개발 환경과 다를 수 있기 때문에 External Quality와 분리된다.<br>
-
-NFR을 만족시키기 위해 각 품질 속성에 맞는 적절한 Tactic들을 평가하여 적용한다.
-(1) Identify Facts and Policies : 주어진 NFR에 대해 누구나 믿을 수 있을만한 관련 지식, 표준 찾기
-(2) Define Criteria for Tactics : 주어진 Fact들을 보고 도출할 수 있는 바람직한 기준 설정
-(3) Define & Evaluate Candidate Tactics : 주어진 Criteria를 만족시킬 수 있는 수단(tactic)들을 찾고 Cost, Benefit 분석 후 평가
-(4) Analyze impacts of Tactics : 각 View 기반 설계에 대한 영향성 분석
-(5) Apply Tactics on Views : 각 View 기반 설계에 결정된 Tactic들을 반영
-
-
 
 ### 디자인패턴들
 1. Factory Method 패턴
