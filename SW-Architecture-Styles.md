@@ -20,8 +20,11 @@
 #### Layered Style
 
 #### Dispatcher Architecture Style
+똑같은 서버를 replication해서 관리하는 구조.
 
-#### Pipes and Filters Style
+#### Pipe and Filter Style
+Filter는 Data 처리 Component, Pipe는 Data를 전송하는 Component
+Data가 streaming 형태일 때 사용한다.
 
 #### Publish-Subscribe Style
 
@@ -37,8 +40,13 @@ tier : Architectrue 내 물리적 구성 요소. UML에서는 Node라고 부른�
 단점 : Client-Server 간 네트워크 통신으로 인한 오버헤드가 있다.
 
 #### Peer-to-peer Architecture Style
+Peer들 간의 Collaboration
+
+#### Master-Slave Architecture Style
+Master와 연결된 여러 Server(Slave)들에게 각자 다른 작업(dedicated service)을 할당하는 구조. 각 서버는 복제본이 아니다.
 
 #### Event-driven Architecture Style
+
 
 #### Batch Sequential Style
 
