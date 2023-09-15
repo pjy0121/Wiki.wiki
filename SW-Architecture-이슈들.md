@@ -10,6 +10,8 @@
    * [SOLID 원칙](#solid-원칙)
    * [디자인 패턴](#디자인-패턴design-patterns)
    * [SW Architecture Styles](#sw-architecture-styles)
+   * [SW Architecture Tactics](#sw-architecture-tactics)
+
 
 * ⭕ Issues
    * [좋은 SW Architecture란?](#-좋은-sw-architecture란)
@@ -498,3 +500,108 @@ DIP(Dependency inversion principle) | 의존관계 역전 원칙 | 프로그래�
 : Design Pattern이 특정 문제 해결을 위한 해결책이라면 Architecture Style은 전체 시스템 구조와 관련된 해결책이다.
 
 각 Architecture Style에 대한 설명과 관련 이슈들은 양이 방대하여 [SW Architecture Styles](sw-architecture-styles)에 기술.<br>
+
+
+## SW Architecture Tactics
+<<보완 필요>>
+: 품질 속성에 영향을 주는 설계 결정. 품질 속성 시나리오에서의 자극(simulus)에 대해 기대하는 응답(response)이 나오도록 하기 위한 여러 방법 및 패턴. 여러 전술 목록들 중에서 적절한 전술을 선택하는 것은 다른 품질 속성들과의 trade off와 구현 비용 등을 고려해야 한다.
+
+### 설계 전략 vs 설계 전술
+- 설계 전략 : Architecture 전체에 영향을 미치는 큰 결정사항(global)
+- 설계 전술 : 부분 부분에 영향을 미치는 결정사항(local)
+
+설계 전술 결정에는 다음 사항들이 고려될 수 있다.
+- 컴포넌트들에 대한 책임 할당(allocation of responsibilities) : 런타임 요소들 각각의 역할
+- 조정 모델(coordination model) : 런타임 요소들 간의 상호작용
+- 데이터 모델(data model) : 데이터를 표현하는 방식과 각 데이터의 속성
+- 리소스 관리(resource management) : 공유되는 HW/SW resource 관리
+- 아키텍처 요소 매핑(mapping architectural elements) : SW 요소와 환경 요소 사이의 매핑
+- 바인딩 시간 결정(binding time decisions) : 런타임 요소들의 life cycle과 메모리 바인딩 시점 결정
+- 기술 선택(choice of technology) : 선택된 전술을 실현하기 위한 적절한 기술 선택
+
+
+#### 소프트웨어 품질 속성
+(1) 변경 용이성(Modifiability)
+: 기능 추가나 변경, 결함 수정 등에 소모되는 시간과 비용이 얼마나 적은지를 의미
+
+(Simulus)                                   (response)
+변경 요청 -> Modificability tactics ->  기대 시간/비용 안에서 변경이 되어야 함
+
+**Modificability tactics**
+- 응집도(Cohesion) 향상
+=> 책임 재분배(책임에 따라 모듈 분할/병합)
+=> Single Responsibility Principal
+
+- Coupling 완화
+=> Dispatcher, proxy, adapter 등의 중재자 사용
+=> Encapsulation, Abstraction을 통해 concrete한 요소를 숨기고 인터페이스를 통해 상호작용
+
+- 바인딩 지연
+=> 사람의 작업이 컴퓨터의 작업보다 비싸므로 바인딩 시간을 뒤로 미뤄 컴퓨터가 가능한 변경을 수행하는 것이 비용 절약에 도움이 됨
+(complie/build time -> configuration(deploy/loading) time -> runtime)
+
+(2) Availability(가용성)
+: 사용자가 필요로할 때 작업을 수행하는 시스템의 특성. 시스템의 신뢰성에 회복에 대한 개념까지 포함한다.
+availability = uptime / (uptime + downtime)
+
+fault(crash, timing error, bad response)
+-----------> availability tactics 
+-----------> fault 회피 및 복구(system down logging, alarm, recovery mode, 일시 중지)
+
+**Availability Tactics**
+- Fault Detenction
+=> Monitoring, Ping/Echo, Heartbeat(주기적 생존 알림 전송), Voting(여러 노드들의 처리 결과로부터 오류 감지) 등
+- Recovery
+=> Exception Handling, Rollback, Active Redundancy(Hot Spare, 복제된 노드들을 모두 active 상태로 하여 작업을 양쪽에서 모두 수행), Passive Redundancy(Warm Spare, active 노드가 작업을 처리하고 나머지 passive 노드들은 주기적으로 업데이트), (Cold)Spare(실패 반영 전까지는 아무 것도 안 하다가 실패 발생 시 복제된 노드가 원본 노드를 대체), Retry, Ignore 등의 Preparation & Repair
+=> State Resynchronization, 점증적 재시작 등의 Reintroduction
+
+- Prevention
+=> Memory Leakage 등 문제가 있는 요소 제거, 통계를 사용한 예측 및 방어, 리소스 추가 등
+
+(3) Security
+: 승인 받지 않은 접근으로부터 데이터와 정보를 보호하는 능력. 기밀성/무결성/보안 공격에 대한 가용성을 포함한다.
+
+보안 공격 ------> Security Tactics -----> 공격 감지/방어/복구, 이후 추적
+
+**Security Tactics**
+- 침입 감지
+=> 알려진 패턴과 비교, 해시값/CheckSum 검증, 트래픽 이상 감지 등
+
+- 공격에 대한 저항(방어)
+=> 데이터 암호화, 사용자 Identification/Authorization/Authentication을 통한 접근 제한, 데이터/개체 분리를 통한 공격 영향 최소화, 입력 Validation
+
+- 공격 대응
+=> 접근 차단(셔터 내리는 것과 비슷), 일정 시간 정보 잠금, 알림 전송
+
+- 복구
+=> 공격 기록 관리, 시스템 및 데이터 복구
+
+
+(4) Usability(사용성)
+: 사용자가 쉽게 원하는 작업을 할 수 있게 해주는 시스템의 능력. Efficiency와 Learnability를 포함한다.
+
+시스템 효율적인 사용 ----> Usability Tactics ----> 적절한 기능 제공 및 예측
+
+- User Initiative(사용자가 주도하는 작업에 대한 반응)
+=> Cancel, Undo, pause/resume, aggregate(grouping) 등의 기능이 적절한 시점에 제공되어야 함
+=> Cancel 시 리소스가 해제되어야 함
+
+- System Initiative(시스템이 주도하는 기능)
+=> UI/UX를 고려한 기능 배치 및 구성
+=> 사용자 행위 유추나 예상 시간 계산 등 예측 작업
+
+
+(5) Performance
+: 시간적 요구사항을 만족하기 위한 소프트웨어 시스템의 능력. 사용자가 요청한 이벤트에 대해 지정된 시간 내 반응이 이루어져야 하며, latency, deadline(timeout), throughput(단위 시간 내 처리량), jitter(허용 가능한 지연 수준) 등의 수치를 고려해야 한다.
+
+transaction 요청 ---> Performance Tactics ---> 제약시간 내 transaction 처리
+
+**Performance Tactics**
+- Control Resource Damand(요구된 리소스 제어)
+=> Data Stream 내 Sampling Rate를 줄여서 처리하는 등의 연산 부하 절감
+=> Event Queuing, Event priority 관리 및 스케줄링 등
+=> 네트워크 통신 비용을 줄이거나(자원을 localize), 중재자 제거, Critical Session 최소화를 통해 지연을 줄일 수 있음
+
+- Manage Resources
+=> 자원 확장 또는 복사, Load Balancing, Caching
+=> 병렬처리, 데이터 복제를 통한 중복 관리 등
