@@ -190,8 +190,8 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
 (1) Boundary Context Analysis with 간단한 DFD(Data Flow Diagram)<br>
 (2) Functional Context Analysis with Usecase Diagram<br>
 (3) Information Context Analysis with Class Diagram<br>
-(4) Behavior Context Analysis with Activity Diagram
-(5) Acquire Additional Contexts
+(4) Behavior Context Analysis with Activity Diagram<br>
+(5) Additional Context Analysis<br>
 
 #### Schematic(Skeleton) Architecture Design with SW Architecture Styles<br>
 (1) Identify Types of the System<br>
