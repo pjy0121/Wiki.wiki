@@ -16,8 +16,10 @@
 ## SW Architecture Styles
 
 #### MVC Style
+사용자와의 interaction이 필요한 GUI 기반 어플리케이션 개발을 위한 Architecture Style. Model, View, Control Layer로 구성된다.
 
 #### Layered Architecture Style
+시스템을 고유 역할을 가진 여러 layer로 나누는 설계. 각 Layer는 독립된 R&R을 갖고, 바로 하위 layer에 대해서만 dependency를 갖는다.
 복잡성 관리를 위해 바로 하위 layer와만 dependency를 가지게 하고 하위 layer와도 interface를 통해서만 참조하도록 하여 상위 layer가 하위 layer들의 변경에 영향을 받지 않도록 함
 
 #### Dispatcher Architecture Style
@@ -28,6 +30,11 @@ Applicable Situation
 (1) 한 시스템 안에 데이터를 처리하는 컴포넌트(Filter)가 여러 개 필요할 때
 (2) Filter 간 데이터를 송수신하는 방식이 streaming 방식(queuing)으로 가능할 때(단, 데이터를 모아서 보내는 경우엔 batch sequential style을 사용)
 (3) 한 Filter의 output을 복수 개의 Filter에 넘겨야 할 때
+
+장점 : Filter는 독립적인 data 처리 모듈이므로 재사용 가능하다.
+
+#### Batch Sequential Style
+컴포넌트 사이에 Data 전송이 일어나며 Data의 처리가 순차적일 경우 사용한다.
 
 Filter는 Data 처리 Component, Pipe는 Data를 전송하는 Component
 
@@ -51,6 +58,7 @@ user base 확보를 통해 각종 user contents, data를 확보할 수 있어 bu
 
 
 #### N-tier Architecture Style
+네트워크 상에 여러 개의 물리적 computing system(tier)이 연결된 Architecture Style 
 tier : Architectrue 내 물리적 구성 요소. UML에서는 Node라고 부른다.
 
 #### Client Server Architecture Style
@@ -65,8 +73,6 @@ Master와 연결된 여러 Server(Slave)들에게 각자 다른 작업(dedicated
 
 #### Event-driven Architecture Style
 Event broker과 handler를 이용한 event 처리 구조. event 자율 처리 시스템을 만들 때 필수적임.
-
-#### Batch Sequential Style
 
 #### Broker Architecture Style
 Client와 Server 사이에 위치하는 Broker Node가 각자의 역할을 대신 수행해준다.
@@ -93,6 +99,7 @@ https://mblogthumb-phinf.pstatic.net/MjAxOTAyMTZfOTAg/MDAxNTUwMjk1NjAxNDYy.v2r7d
 - 단점 : DB Schema의 변경이 모든 어플리케이션의 구현에 영향을 미칠 수 있고, 공통 저장소가 성능 병목 지점 및 Single Point of Failure가 될 수 있다.<br>
 
 #### Blackboard Style
+문제 해결을 위해 raw data를 high level의 data로 변환해야 할 경우 사용. public dataset을 넣어둔 blockboard의 변화를 모니터링하고 다음 action을 결정하는 controller 컴포넌트가 있다.
 
 <<이미지>>
 https://miro.medium.com/v2/resize:fit:1400/0*9W0PtgPXpCzXt9_c.jpg
