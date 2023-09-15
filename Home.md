@@ -45,17 +45,15 @@ Python 코드를 실행시키는 방식<br>
 ### ⭕ Class Diagram Relationships
 약한 결합도 순 : Dependency > Association > Aggregation > Composition > Inheritance
 
-- Class-level Reliationship
-   - Dependency : 한 쪽의 변경이 다른 쪽에 영향을 미치는 관계. A 클래스에서 B type을 메소드의 인자로 받아 사용한다.
-   - Association : A 클래스에서 B type을 필드로 갖고 있고 두 클래스는 동등한 관계이다. 즉 양쪽의 instance는 독립적으로 생성 및 소멸된다.
+- Class-level Relationship
+   - Dependency : 한 쪽의 변경이 다른 쪽에 영향을 미치는 관계. 보통 A 클래스에서 B type을 메소드의 인자로 받아 사용할 때 사용한다.
+   - Association : 한 쪽에서 다른 한 쪽의 instance를 참조하는 것. 두 클래스는 포함 관계가 아니라 동등한 관계이다. 즉 양쪽의 instance는 독립적으로 생성 및 소멸된다. 보통 A 클래스에서 B type을 필드로 참조하고 있을 때 사용한다.
    - Aggregation : part object가 없으면 whole object를 생성할 수 없다. 즉 생성자에서 part object를 주입 받거나 생성해야 한다.
    - Composition : part object가 없으면 whole object를 생성할 수 없으며, whole object와 part object가 함께 소멸되는 것이 보장된다. 즉 생성자에서 part object를 주입 받거나 생성하고 소멸자에서 delete해야 한다.
 
-※ Association vs Aggregation vs Composition vs Inheritance
-Association은 양쪽 class가 equal 관계인 반면, Aggregation과 Composition은 has/own 관계임. 표시가 있는 쪽이 whole object, 포함되는 쪽을 part object이라고 하는데, Aggregation은 part object이 없으면 whole object를 생성할 수 없다는 것을 의미함. 따라서 Constructor에 part object객체를 받는 식으로 구현되어야 한다. 반면 Composition은 part object가 없으면 whole object를 생성할 수 없으며 whole object와 part object이 함께 소멸되는 것을 보장하는 것으로, part object가 whole object의 소멸자 안에서 지워져야 함. 즉 두 객체의 생명 주기가 서로 의존적임.
-X와 Y 클래스 사이에 뭐가 맞을까?를 모르겠다면 Y없이 X객체를 생성해도 되는지 + 같이 소멸되어야 하는지 질문하면 됨!!
+- Instance-level Relationship
+   - Inheritance : 클래스 간의 상하 관계. subclass가 생성될 때 상속 받은 attribute들을 초기화해야 하기 때문에 subclass에서 superclass의 생성자가 기본적으로 호출된다. 소멸자도 마찬가지. 즉 subclass는 superclass에 생성부터 소멸까지 의존한다.
 
-dependency가 Relationship을 상속, association이 dependency를 상속(part object까지 갖고 있음), composition이 association을 상속(part object를 지워야된다는 조건 포함)
-inheritance Relation을 상속 받음. 다른 것들과 구분되는 관계라고 보면 됨. subclass는 whole object이 없으면 존재할 수 없음. subclass의 상속받은 attribute를 초기화 해야 하므로 생성자가 불리면 부모 클래스의 생성자가 기본적으로 호출됨. 소멸자도 마찬가지. 즉 부모에게 생성부터 소멸까지 의존하는 관계
+dependency가 Relationship을 상속, association이 dependency를 상속(part object까지 갖고 있음), composition이 association을 상속(part object를 지워야된다는 조건 포함), inheritance Relation을 상속 받음.
 
 <<전체 상속 구조 그림 필요>>
