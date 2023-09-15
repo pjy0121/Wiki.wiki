@@ -172,12 +172,13 @@ Role 우측 상단에 1이라고 표기하면 Singleton 객체를 의미한다.<
 
 
 ## SW 설계 과정
-Requirements Refinement (요구사항 정제) => 기능/비기능적 요구사항에 대한 명세서 SRS(Software(System) Requirement Specification)<br>
--> System Context Analysis (Target 시스템과 도메인에 대한 분석)<br>
--> Schematic(Skeleton) Architecture Design with Architecture Styles (골조 설계)<br>
--> Architecture Design for Views (각 View에 따른 설계)<br>
--> Architecture Design for NFRs (NFR을 고려한 설계)<br>
--> Architecture Validation (마지막 검증) => 설계 결과 명세서 AD(Architecture Description 또는 Architecture Design Specification)<br>
+> 
+   Requirements Refinement (요구사항 정제) => 기능/비기능적 요구사항에 대한 명세서 SRS(Software(System) Requirement Specification)
+   -> System Context Analysis (Target 시스템과 도메인에 대한 분석)
+   -> Schematic(Skeleton) Architecture Design with Architecture Styles (골조 설계)
+   -> Architecture Design for Views (각 View에 따른 설계)
+   -> Architecture Design for NFRs (NFR을 고려한 설계)
+   -> Architecture Validation (마지막 검증) => 설계 결과 명세서 AD(Architecture Description 또는 Architecture Design Specification)
 
 #### Requirements Refinement
 (1) 시스템의 Stakeholder 식별<br>
