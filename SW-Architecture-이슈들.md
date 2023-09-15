@@ -4,7 +4,7 @@
    * [UML(Unified Modeling Language)](#umlunified-modeling-language)
 
 * [SW Architecture](#sw-architecture)
-   * [SW 설계 과정(GREEN Methodology)](#sw-설계-과정--green-methodology)
+   * [SW 설계 과정(GREEN Methodology)](#sw-설계-과정green-methodology)
    * [OOP의 과정](#oop의-과정)
    * [OOP의 주요 특성](#oop의-주요-특성)
    * [SOLID 원칙](#solid-원칙)
