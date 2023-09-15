@@ -8,7 +8,7 @@
    * [OOP의 주요 특성](#oop의-주요-특성)
    * [SOLID 원칙](#solid-원칙)
    * [디자인 패턴](#디자인-패턴design-patterns)
-   * [Architecture Styles](#architecture-styles)
+   * [SW Architecture Styles](#sw-architecture-styles)
 
 
 * ⭕ Issues
@@ -427,7 +427,7 @@ C++은 다중 상속이 지원되지만 java는 다중 상속의 여러가지 �
 [디자인 패턴](디자인-패턴)
 
 
-## 아키텍처 스타일(Architecture Styles)
+## SW Architecture Styles
 : Design Pattern이 특정 문제 해결을 위한 해결책이라면 Architecture Style은 전체 시스템 구조와 관련된 해결책이다.
 
 각 Architecture Style에 대한 설명과 관련 이슈들은 양이 방대하여 다음 페이지에 기술.<br>
