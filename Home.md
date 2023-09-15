@@ -42,7 +42,7 @@ Python 코드를 실행시키는 방식<br>
 => 서버의 개입 없이 로컬 리소스를 사용하여 코드를 실행시킨다.
 
 Class Diagram : target 시스템의 영구적인 데이터를 객체 형태로 나타내고 클래스의 attribute, operation, 클래스 간 관계 정의
-
+Architecture Style : Design Pattern이 특정 문제 해결을 위한 해결책이라면 Architecture Style은 전체 시스템 구조와 관련된 해결책임.
 ### ⭕ Relationships between Classes
 결합도 순 : Dependency < Association < Aggregation < Composition < Inheritance
 
