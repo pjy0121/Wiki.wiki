@@ -44,6 +44,8 @@ Python 코드를 실행시키는 방식<br>
 Class Diagram : target 시스템의 영구적인 데이터를 객체 형태로 나타내고 클래스의 attribute, operation, 클래스 간 관계 정의
 Sequence Diagram : message 전달 관계를 중점으로 객체 간의 상호작용을 보여줄 때 사용. 하나의 message 흐름을 코드 한 줄로 구현 가능.
 State Machine Diagram : 상태 전이와 그로 인한 변화(state dependent behavior)가 명확히 정의되어 있는 시스템에 대해 사용. 이런 시스템에 대해 대체할 다른 diagram이 없음. State Machine Diagram으로 설계된 내용을 구현하기 위해 State Pattern을 사용하면 좋다.
+Timing Diagram : 시간의 변화에 따른 이벤트의 발생과 그에 따른 object의 상태 전환을 표현하는 데 사용되는 다이어그램
+
 DFD에 대한 설명 추가
 DFD의 Data Store는 DB table => class가 됨
 context view에서는 data flow의 이름은 표현하지 않고 화살표만 표현하면 됨.
