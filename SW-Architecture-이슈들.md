@@ -373,7 +373,7 @@ class Cat : public Animal {
 public:
     void makeSound() override {
         cout << "Meow!\n";
-        }
+    }
 };
 
 int main() {
