@@ -77,6 +77,7 @@ iteration이 끝나면 requirement workshop을 한다.<br>
 
 #### Use Case Diagram
 : external actor와 시스템에 대한 <u>기능적 요구사항</u>(Use Case)을 시나리오 기반의 텍스트와 그림으로 표현하는 Diagram. 각각의 Use Case에 해당하는 시나리오를 텍스트로 적은 테이블(ex) Fully Dressed Form)까지 함께 작성하는 것이 좋다.<br>
+Functional Group을 찾고, 각 Functional Group에 대해 CRUD 기능을 추가하면 거의 다 찾을 수 있다.<br>
 
 - 구성 요소<br>
 
@@ -240,7 +241,7 @@ OOA(Analysis) -> OOD(Design) -> OOI(Implementation)<br>
 OOAD에는 UML Diagram들을 사용하며, 다음과 같은 과정을 한 단계씩 진행하는 Waterfall 방식이나 여러 Cycle을 거치는 Iterative한 방식으로 진행할 수 있다. 사실상의 표준은 Unified Process(UP) 기반의 Iterative OOAD이다.
 
 ```
-(1) 모든 Use Case들을 다 찾는다.
+(1) 모든 Use Case들을 다 찾는다. (Functional Group을 찾고, 각 Functional Group에 대해 CRUD 기능을 추가하면 거의 다 찾을 수 있다.)
 (2) 객체들을 다 찾아서 Domain Model을 그린다.
 -------------------------------------------------------- OOA ---------------------------------------------------
 (3) (1), (2) 에서 찾은 모든 Use Case들에 대해 (4), (5)를 반복한다.
@@ -304,7 +305,7 @@ C++은 다중 상속이 지원되지만 java는 다중 상속의 여러가지 �
 - 상속과 함께 객체 지향 프로그래밍의 핵심 특징 중 하나이며, 여러 클래스들을 일관된 방식으로 다룰 수 있어 코드의 재사용성, 가독성, 유지보수성이 향상된다. 
 - 인터페이스 혹은 상속을 통해 한 type의 참조 변수로 여러 type의 객체를 참조할 수 있도록 함으로써 객체(부품)를 다른 것으로 바꿔 낄 수 있도록 만들어 프로그램의 확장을 유연하게 한다. 
 
-![image](https://user-images.githubusercontent.com/26163564/169324689-32cf7720-4d59-4b25-8b20-ec10e5896bb9.png)
+![다형](https://user-images.githubusercontent.com/26163564/169324689-32cf7720-4d59-4b25-8b20-ec10e5896bb9.png)
 
 - 기본적으로 다형성은 기반 클래스 멤버들이 주소 상에서 파생 클래스의 고유 멤버들보다 앞에 놓이기 때문에, 즉, 기반 클래스 타입의 객체를 기반 클래스의 타입으로 참조했을 때 객체의 시작 주소에 기반 클래스의 멤버가 들어있기 때문에 가능하다.
 
