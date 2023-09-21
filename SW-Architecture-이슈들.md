@@ -77,7 +77,7 @@ iteration이 끝나면 requirement workshop을 한다.<br>
 
 #### Use Case Diagram
 : external actor와 시스템에 대한 <u>기능적 요구사항</u>(Use Case)을 시나리오 기반의 텍스트와 그림으로 표현하는 Diagram. 각각의 Use Case에 해당하는 시나리오를 텍스트로 적은 테이블(ex) Fully Dressed Form)까지 함께 작성하는 것이 좋다.<br>
-Functional Group을 찾고, 각 Functional Group에 대해 CRUD 기능을 추가하면 거의 다 찾을 수 있다.<br>
+Functional Group을 찾고, 각 Functional Group에 대해 CRUD 기능을 추가하면 Use Case를 거의 다 찾을 수 있다.<br>
 
 - 구성 요소<br>
 
