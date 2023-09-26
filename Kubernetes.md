@@ -150,8 +150,7 @@
    
 ### ⭕ 쿠버네티스의 배포 전략
 모든 인스턴스를 한 번에 내린 다음 새로운 버전의 인스턴스들을 올리는 방식인 Recreate는 새로운 인스턴스들이 시작되는 동안 시스템이 다운 상태가 되는 문제가 있다. 
-따라서 쿠버네티스에서는 인스턴스 하나를 내리고 새로운 버전 인스턴스 하나를 올리는 식으로 반복하는 RollingUpdate가 default 배포 전략이다.
-특정 deployment를 업데이트하여 새로운 배포가 시작되면 Deployment 객체는 내부적으로 빈 ReplicaSet을 생성한 후 기존 ReplicaSet에 있던 pod들을 복제한다.<br> 
+따라서 쿠버네티스에서는 인스턴스 하나를 내리고 새로운 버전 인스턴스 하나를 올리는 식으로 반복하는 RollingUpdate가 default 배포 전략이다. 한 번에 내리거나 올리는 인스턴스 수는 조정할 수 있다. 특정 deployment를 업데이트하여 새로운 배포가 시작되면 Deployment 객체는 내부적으로 빈 ReplicaSet을 생성한 후 기존 ReplicaSet에 있던 pod들을 복제한다.<br> 
 <<그림 추가>><br>
 Recreate 전략이라면 모든 pod들을 한 번에 복제할 것이고, RollingUpdate 전략이라면 기존 ReplicaSet에 있던 pod를 새로운 ReplicaSet에 복제 후 기존 pod를 제거하는 과정을 반복할 것이다.
 
