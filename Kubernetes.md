@@ -161,7 +161,8 @@ kubectl rollout status deployment/my-deployment
 kubectl rollout history deployment/my-deployment
 ```
 
-배포(Rollout)를 Rollback하고 싶은 경우 다음 명령어를 사용하면 기존 ReplicaSet과 pod들을 복원한다.
+배포(Rollout)를 Rollback하고 싶은 경우 다음 명령어를 사용하면 기존 ReplicaSet과 pod들을 복원한다. Rollback 시 특이한 점은 Revision을 이전으로 되돌리는 게 아니라 새로운 Revision을 만든다는 것이다. Revision 2에서 배포를 한 후 Revision 3인 상태에서 Rollback을 하면 Revision 3의 기록은 그대로 남고, Revision 2의 기록이 Revision 4로 변경된다. 만약 Deployment에 문제가 있어 배포가 실패해도 일부 pod들만 죽고 나머지 pod들은 기존 Revision을 유지한 채 살아있기 때문에 end user는 별로 영향을 받지 않는다.
+ 
 ```yaml
 kubectl rollout undo deployment/my-deployment
 ```
