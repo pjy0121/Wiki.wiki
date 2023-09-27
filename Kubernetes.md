@@ -122,7 +122,7 @@
    ```yaml
    ### rs-definition.yml ###
 
-   apiVersion: v1
+   apiVersion: apps/v1
    kind: ReplicaSet
    metadata:
      name: myapp-rs
@@ -143,14 +143,72 @@
            type: webapp
        spec:
          containers:
-           - name: nginx-container
-             image: nginx
+         - name: nginx-container
+           image: nginx
    ```
 
    **Deployment**<br>
    : 어플리케이션의 배포와 업데이트를 관리하기 위한 단위. RollingUpdate와 Rollback과 같은 배포 기능을 제공한다.<br>
    '업데이트' 혹은 '새로운 배포'라는 것은 어플리케이션의 신규 변경점 반영뿐아니라 replica 수 변경, label 변경, 특정 docker 컨테이너의 image 변경 등을 포함한다. Deployment를 생성하면 자동으로 ReplicaSet을 생성하여 pod들을 관리하며, kind를 제외하면 yaml 파일의 내용이 ReplicaSet과 동일하다.
    
+   **Service**<br>
+   : 쿠버네티스 환경에서 클러스터에 구성된 쿠버네티스 객체들에 대한 네트워크 접근 방법을 정의하고 관리하기 위한 객체.
+
+   ```yaml
+   ### service-definition.yml ###
+
+   apiVersion: v1
+   kind: Service
+   metadata:
+     name: myapp-service
+   spec:
+      # depends on the type of service 
+      # ...
+   ```
+
+   - ClusterIP<br>
+   https://www.google.com/url?sa=i&url=https%3A%2F%2Fnigelpoulton.com%2Fexplained-kubernetes-service-ports%2F&psig=AOvVaw07LBOHQvg5vXr4nVtGvXg_&ust=1695884031621000&source=images&cd=vfe&opi=89978449&ved=0CBAQjRxqGAoTCJjB1L2ayoEDFQAAAAAdAAAAABDMAg
+   : 클러스터 내부에 가상 IP를 만들고 동일한 역할을 하는 pod들에 하나의 인터페이스로 접근할 수 있는 기능을 통해 pod들 간 통신이 가능하도록 해주는 서비스. ClusterIP의 특정 포트로 들어온 트래픽을 지정된 label을 가진 pod들 중 하나를 선택하여 target port로 forwarding 해준다. 특정 어플리케이션에 메시지를 보내고 싶을 때 어플리케이션의 pod들을 모니터링하고 있는 ClusterIP 서비스에 메시지를 보내면 ClusterIP가 Load Balancing을 해서 해당 어플리케이션이 떠 있는 pod들 중 하나로 보내준다. (Load Balancing 알고리즘은 없고 round-robin 방식으로 트래픽을 forwarding할 pod를 선정한다.)
+
+   ```yaml
+   spec:
+     type: ClusterIP    # default이므로 생략 가능
+     ports:    # 하나의 service는 여러 port들을 listening 가능
+     - targetPort: 80    # 없으면 port와 동일하게 설정
+       port: 80    # 필수
+     selector:
+       app: myapp
+       type: webapp
+   ```
+
+   - NodePort<br>
+   : 노드의 특정 Port로 들어온 요청이 내부 Pod로 접근 가능하도록 해주는 서비스. 특정 pod에 웹 서버 컨테이너가 떠 있다고 가정하자. 사용자는 브라우저에 해당 pod의 IP가 아닌 노드의 IP와 특정 port가 포함된 URL을 이용하여 접속한다. NodePort 서비스는 특정 node port를 Listening하고 있다가 해당 port로 들어오는 모든 트래픽을 지정된 label을 가진 pod들 중 하나를 선택하여 target port로 forwarding 해준다. (정확히는 NodePort 서비스가 생성될 때 ClusterIP 서비스도 생성되므로 NodePort 서비스는 ClusterIP 서비스로 트래픽을 forwarding한다.)
+   https://ap-northeast-2-02900067-view.menlosecurity.com/c/0/i/aHR0cHM6Ly9pbWcxLmRhdW1jZG4ubmV0L3RodW1iL1IxMjgweDAvP3Njb2RlPW10aXN0b3J5MiZmbmFtZT1odHRwcyUzQSUyRiUyRmJsb2cua2FrYW9jZG4ubmV0JTJGZG4lMkZtTUREdSUyRmJ0cTRyeUZLNW1WJTJGQkNsaGlsa2dQbG1teGNLWmlUdFJkMSUyRmltZy5wbmc~
+
+   ```yaml
+   spec:
+     type: NodePort
+     ports:
+     - targetPort: 80    # 없으면 port와 동일하게 설정
+       port: 80    # 필수
+       nodePort: 30008    # 없으면 30000 ~ 32767 중 free port로 자동 설정
+     selector:
+       app: myapp
+       type: webapp
+   ```
+
+   - Load Balancer<br>
+   : 클러스터 내부의 어플리케이션에 하나의 도메인으로 접근할 수 있도록 해주는 서비스. 사용자가 특정 어플리케이션에 도메인 주소를 통해 접근하면 클러스터를 구성하는 노드들 중 하나를 선택하고 그 안에 있는 pod에 접근할 수 있도록 해준다. Load Balancer 서비스는 클라우드 업체(AWS, GCP, Azure 등)가 제공하는 Load Balancer 리소스를 사용하여 동작하기 때문에 클라우드 환경에서만 사용할 수 있으며, On-premise 환경에서는 다른 Load Balancing 솔루션을 이용해야 한다.
+   
+   ```yaml
+   spec:
+     type: LoadBalancer
+     ports:
+     - targetPort: 80    # 없으면 port와 동일하게 설정
+       port: 80    # 필수
+       nodePort: 30008    # 없으면 30000 ~ 32767 중 free port로 자동 설정
+   ```
+
 ### ⭕ 쿠버네티스의 배포 전략
 모든 인스턴스를 한 번에 내린 다음 새로운 버전의 인스턴스들을 올리는 방식인 Recreate는 새로운 인스턴스들이 시작되는 동안 시스템이 다운 상태가 되는 문제가 있다. 
 따라서 쿠버네티스에서는 인스턴스 하나를 내리고 새로운 버전 인스턴스 하나를 올리는 식으로 반복하는 RollingUpdate가 default 배포 전략이다. 한 번에 내리거나 올리는 인스턴스 수는 조정할 수 있다. 특정 deployment를 업데이트하여 새로운 배포가 시작되면 Deployment 객체는 내부적으로 빈 ReplicaSet을 생성한 후 기존 ReplicaSet에 있던 pod들을 복제한다.<br> 
