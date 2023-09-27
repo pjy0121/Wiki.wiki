@@ -152,7 +152,7 @@
    '업데이트' 혹은 '새로운 배포'라는 것은 어플리케이션의 신규 변경점 반영뿐아니라 replica 수 변경, label 변경, 특정 docker 컨테이너의 image 변경 등을 포함한다. Deployment를 생성하면 자동으로 ReplicaSet을 생성하여 pod들을 관리하며, kind를 제외하면 yaml 파일의 내용이 ReplicaSet과 동일하다.
    
    **Service**<br>
-   : 쿠버네티스 환경에서 클러스터에 구성된 쿠버네티스 객체들에 대한 네트워크 접근 방법을 정의하고 관리하기 위한 객체.
+   : 쿠버네티스 환경에서 클러스터에 구성된 쿠버네티스 객체들에 대한 네트워크 접근 방법을 정의하고 관리하기 위한 객체. 서비스의 selector에 특정 label을 지정하면 그 label에 속하는 pod들이 서비스의 end point들이 된다. 만약 end point가 0이라면 label이 제대로 설정되지 않았다는 뜻이다.
 
    ```yaml
    ### service-definition.yml ###
