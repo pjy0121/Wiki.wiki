@@ -111,3 +111,8 @@ Pipe and Filter, Shared Data, Publish-Subscribe, Client-Server, Peer to Peer Sty
 [Allocation View]
 비용 예측이나 시스템 구성 요소들의 배치를 표현하는 데 도움이 됨. Deployment View를 포함함.
 메모리와 계산 능력을 가진 단위를 노드로 부르고, 이들 간의 통신 경로나 dependency를 다이어그램 상에 표현한다. 그 과정에서 파일과 같은 산출물이 있다면 노드 내에 <<artifact>> 키워드의 사각형을 두어 표현한다. 
+
+
+
+[네트워크]
+- SSH(Secure Shell) : 원격 컴퓨터의 터미널 세션을 안전하게 제어하기 위한 통신 프로토콜. 어떤 shell을 쓰든 SSH로 원격 로그인 및 터미널 제어가 가능하며, SCP(Secure Copy Protocol나 SFTP(Secure File Transfer Protocol) 등의 프로토콜 확장을 사용한다면 파일 전송도 가능하다. SSH 기본 Port는 22번이다.
