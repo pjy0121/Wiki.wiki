@@ -167,8 +167,9 @@
    ```
 
    - ClusterIP<br>
-   https://www.google.com/url?sa=i&url=https%3A%2F%2Fnigelpoulton.com%2Fexplained-kubernetes-service-ports%2F&psig=AOvVaw07LBOHQvg5vXr4nVtGvXg_&ust=1695884031621000&source=images&cd=vfe&opi=89978449&ved=0CBAQjRxqGAoTCJjB1L2ayoEDFQAAAAAdAAAAABDMAg
    : 클러스터 내부에 가상 IP를 만들고 동일한 역할을 하는 pod들에 하나의 인터페이스로 접근할 수 있는 기능을 통해 pod들 간 통신이 가능하도록 해주는 서비스. ClusterIP의 특정 포트로 들어온 트래픽을 지정된 label을 가진 pod들 중 하나를 선택하여 target port로 forwarding 해준다. 특정 어플리케이션에 메시지를 보내고 싶을 때 어플리케이션의 pod들을 모니터링하고 있는 ClusterIP 서비스에 메시지를 보내면 ClusterIP가 Load Balancing을 해서 해당 어플리케이션이 떠 있는 pod들 중 하나로 보내준다. (Load Balancing 알고리즘은 없고 round-robin 방식으로 트래픽을 forwarding할 pod를 선정한다.)
+
+   https://www.google.com/url?sa=i&url=https%3A%2F%2Fnigelpoulton.com%2Fexplained-kubernetes-service-ports%2F&psig=AOvVaw07LBOHQvg5vXr4nVtGvXg_&ust=1695884031621000&source=images&cd=vfe&opi=89978449&ved=0CBAQjRxqGAoTCJjB1L2ayoEDFQAAAAAdAAAAABDMAg
 
    ```yaml
    spec:
@@ -198,9 +199,10 @@
    ```
 
    - Load Balancer<br>
-   https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/1961795661/p481827.png
    : 클러스터 내부의 어플리케이션에 하나의 도메인으로 접근할 수 있도록 해주는 서비스. 사용자가 특정 어플리케이션에 도메인 주소를 통해 접근하면 클러스터를 구성하는 노드들 중 하나를 선택하고 그 안에 있는 pod에 접근할 수 있도록 해준다. Load Balancer 서비스는 클라우드 업체(AWS, GCP, Azure 등)가 제공하는 Load Balancer 리소스를 사용하여 동작하기 때문에 클라우드 환경에서만 사용할 수 있으며, On-premise 환경에서는 다른 Load Balancing 솔루션을 이용해야 한다.
    
+   https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/1961795661/p481827.png
+
    ```yaml
    spec:
      type: LoadBalancer
