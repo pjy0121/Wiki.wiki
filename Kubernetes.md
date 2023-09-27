@@ -198,6 +198,7 @@
    ```
 
    - Load Balancer<br>
+   https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/1961795661/p481827.png
    : 클러스터 내부의 어플리케이션에 하나의 도메인으로 접근할 수 있도록 해주는 서비스. 사용자가 특정 어플리케이션에 도메인 주소를 통해 접근하면 클러스터를 구성하는 노드들 중 하나를 선택하고 그 안에 있는 pod에 접근할 수 있도록 해준다. Load Balancer 서비스는 클라우드 업체(AWS, GCP, Azure 등)가 제공하는 Load Balancer 리소스를 사용하여 동작하기 때문에 클라우드 환경에서만 사용할 수 있으며, On-premise 환경에서는 다른 Load Balancing 솔루션을 이용해야 한다.
    
    ```yaml
