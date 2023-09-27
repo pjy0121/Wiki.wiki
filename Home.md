@@ -116,4 +116,4 @@ Pipe and Filter, Shared Data, Publish-Subscribe, Client-Server, Peer to Peer Sty
 
 [네트워크]
 - SSH(Secure Shell) : 원격 컴퓨터의 터미널 세션을 안전하게 제어하기 위한 통신 프로토콜. 기존에는 TelNet을 사용하였으나 보안성 때문에 SSH로 대체되었다. 어떤 shell을 쓰든 SSH로 원격 로그인 및 터미널 제어가 가능하며, SCP(Secure Copy Protocol나 SFTP(Secure File Transfer Protocol) 등의 프로토콜 확장을 사용한다면 파일 전송도 가능하다. Unix 시스템을 위해 만들어진 프로토콜이지만 Windows에서도 사용 가능하다. SSH 기본 Port는 22번이다.
-- curl : CLI에서 URL에 접근하거나 URL을 통해 데이터를 주고 받는 데 사용되는 도구 및 라이브러리. 로컬에서 터미널을 열거나 SSH로 원격 서버의 터미널을 열어서 curl을 통해 특정 URL에 접근할 수 있다.
+- curl(Client for URLs) : CLI에서 URL에 접근하거나 URL을 통해 데이터를 주고 받는 데 사용되는 도구 및 라이브러리. HTTP, HTTPS, FTP, SCP, SMB 등 여러 프로토콜의 (프로토콜 접두사에 따른)URL 기반 통신에 사용 가능하다. 즉 로컬에서 터미널을 열거나 SSH로 원격 서버의 터미널을 열어서 curl을 통해 특정 URL에 접근할 수 있다.
