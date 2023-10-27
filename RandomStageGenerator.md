@@ -250,3 +250,420 @@ public class BlinkingPlatform : MonoBehaviour
     }
 }
 ```
+
+- Blinking 발판 주위에는 다른 발판이 생성될 수 없도록 하는 코드
+
+```csharp
+// BlinkingPlatform.cs
+public class BlinkingPlatform : MonoBehaviour
+{
+    [SerializeField] private float exclusionRadius = 5f; // 이 범위 내에는 다른 발판이 생성되지 않습니다.
+
+    public float ExclusionRadius => exclusionRadius;
+
+    ...
+}
+
+// RandomStageGenerator.cs
+private bool IsPositionValid(Vector3 position, GameObject platformPrefab)
+{
+    ...
+    if (platformPrefab.GetComponent<BlinkingPlatform>() != null) // 생성할 발판이 BlinkingPlatform인 경우
+    {
+        // 다른 발판과의 거리가 BlinkingPlatform의 exclusionRadius보다 작은 경우에는 그 위치에 발판을 생성하지 않습니다.
+        foreach (GameObject platform in spawnedPlatforms)
+        {
+            if (Vector3.Distance(platform.transform.position, position) < platformPrefab.GetComponent<BlinkingPlatform>().ExclusionRadius)
+            {
+                return false;
+            }
+        }
+    }
+    else // 생성할 발판이 일반 발판인 경우
+    {
+        foreach (GameObject platform in spawnedPlatforms)
+        {
+            // BlinkingPlatform 주변에는 발판을 생성하지 않습니다.
+            BlinkingPlatform blinkingPlatform = platform.GetComponent<BlinkingPlatform>();
+            if (blinkingPlatform != null && Vector3.Distance(platform.transform.position, position) < blinkingPlatform.ExclusionRadius)
+            {
+                return false;
+            }
+
+            ...
+        }
+    }
+
+    return true;
+}
+```
+
+
+- 버전 2
+
+```csharp
+public class RandomStageGenerator : MonoBehaviour
+{
+    public GameObject[] platforms; // 발판 Prefabs
+    public GameObject blinkingPlatform; // BlinkingPlatform Prefab
+    public int[] platformCounts; // 각 발판의 개수
+    public float minDistance; // 발판끼리의 최소 거리
+    public float yThreshold; // y좌표의 차가 이 값 이하일 때 다른 발판이 존재할 수 없음
+    public int randomSeed; // 랜덤 시드
+    public float blinkingPlatformPadding; // BlinkingPlatform 주변에 다른 발판이 생성되지 않는 영역의 크기
+    public int blinkingPlatformCount; // BlinkingPlatform의 개수
+
+    private List<Vector3> platformPositions = new List<Vector3>(); // 생성된 발판의 위치를 저장하는 리스트
+    public float difficultyFactor; // 발판의 도달 난이도에 대한 계수
+    public float countFactor; // 발판의 수에 대한 계수
+
+    private List<GameObject> platformObjects = new List<GameObject>(); // 생성된 발판의 GameObject를 저장하는 리스트
+
+    ...
+
+    private void GenerateStage()
+    {
+        ...
+
+        for (int i = 0; i < platforms.Length; i++)
+        {
+            for (int j = 0; j < platformCounts[i]; j++)
+            {
+                ...
+
+                GameObject platform = Instantiate(platforms[i], position, Quaternion.identity);
+                platformObjects.Add(platform);
+                ...
+            }
+        }
+
+        // 모든 발판이 연결되어 있는지 확인합니다.
+        CheckAllPlatformsReachable();
+
+        // Stage의 난이도를 결정합니다.
+        float difficulty = CalculateDifficulty();
+        Debug.Log("Stage Difficulty: " + difficulty);
+    }
+
+    private void CheckAllPlatformsReachable()
+    {
+        // BFS를 이용하여 모든 발판이 연결되어 있는지 확인합니다.
+
+        Queue<GameObject> queue = new Queue<GameObject>();
+        HashSet<GameObject> visited = new HashSet<GameObject>();
+
+        queue.Enqueue(platformObjects[0]);
+
+        while (queue.Count > 0)
+        {
+            GameObject current = queue.Dequeue();
+            visited.Add(current);
+
+            foreach (GameObject platform in platformObjects)
+            {
+                if (!visited.Contains(platform) && IsReachable(current, platform))
+                {
+                    queue.Enqueue(platform);
+                }
+            }
+        }
+
+        if (visited.Count == platformObjects.Count)
+        {
+            Debug.Log("All platforms are reachable");
+        }
+        else
+        {
+            Debug.Log("All platforms are not reachable");
+        }
+    }
+
+    private bool IsReachable(GameObject from, GameObject to)
+    {
+        // 'from' 발판에서 'to' 발판으로 도달 가능한지를 결정하는 로직을 구현합니다.
+        // 이 부분은 당신의 게임의 요구사항에 따라 다르게 구현될 수 있습니다.
+        return true;
+    }
+
+    private float CalculateDifficulty()
+    {
+        float difficulty = 0f;
+
+        foreach (GameObject platform in platformObjects)
+        {
+            // 발판의 도달 난이도를 계산합니다.
+            float distance = Vector3.Distance(platform.transform.position, Vector3.zero);
+            difficulty += distance * difficultyFactor;
+        }
+
+        // 발판의 수를 고려하여 난이도를 계산합니다.
+        difficulty += platformObjects.Count * countFactor;
+
+        return difficulty;
+    }
+}
+
+private void GenerateStage()
+    {
+        Vector3 lastPosition = Vector3.zero;
+
+        for (int i = 0; i < platforms.Length; i++)
+        {
+            for (int j = 0; j < platformCounts[i]; j++)
+            {
+                Vector3 position;
+
+                // y좌표의 차가 yThreshold 이하일 때까지 새로운 위치를 찾습니다.
+                do
+                {
+                    position = new Vector3(Random.Range(-5f, 5f), lastPosition.y + Random.Range(minDistance, minDistance + 5f), 0f);
+                }
+                while (Mathf.Abs(lastPosition.x - position.x) < yThreshold);
+
+                Instantiate(platforms[i], position, Quaternion.identity);
+                platformPositions.Add(position);
+                lastPosition = position;
+
+                // 일정 확률로 BlinkingPlatform을 생성합니다.
+                if (Random.Range(0, 100) < blinkingPlatformCount)
+                {
+                    Vector3 blinkingPosition;
+
+                    // BlinkingPlatform 주변에 다른 발판이 생성되지 않게 padding을 적용합니다.
+                    float minX = position.x - blinkingPlatformPadding;
+                    float maxX = position.x + blinkingPlatformPadding;
+
+                    do
+                    {
+                        blinkingPosition = new Vector3(Random.Range(-5f, 5f), position.y + Random.Range(minDistance, minDistance + 5f), 0f);
+                    }
+                    while (blinkingPosition.x > minX && blinkingPosition.x < maxX);
+
+                    Instantiate(blinkingPlatform, blinkingPosition, Quaternion.identity);
+                    platformPositions.Add(blinkingPosition);
+                    lastPosition = blinkingPosition;
+                }
+            }
+        }
+
+        // 모든 발판이 연결되어 있는지 확인합니다.
+        CheckAllPlatformsReachable();
+    }
+public class RandomStageGenerator : MonoBehaviour
+{
+    ...
+    public float difficultyFactor; // 발판의 도달 난이도에 대한 계수
+    public float countFactor; // 발판의 수에 대한 계수
+
+    private List<GameObject> platformObjects = new List<GameObject>(); // 생성된 발판의 GameObject를 저장하는 리스트
+
+    ...
+
+    private void GenerateStage()
+    {
+        ...
+
+        for (int i = 0; i < platforms.Length; i++)
+        {
+            for (int j = 0; j < platformCounts[i]; j++)
+            {
+                ...
+
+                GameObject platform = Instantiate(platforms[i], position, Quaternion.identity);
+                platformObjects.Add(platform);
+                ...
+            }
+        }
+
+        // 모든 발판이 연결되어 있는지 확인합니다.
+        CheckAllPlatformsReachable();
+
+        // Stage의 난이도를 결정합니다.
+        float difficulty = CalculateDifficulty();
+        Debug.Log("Stage Difficulty: " + difficulty);
+    }
+
+    private void CheckAllPlatformsReachable()
+    {
+        // BFS를 이용하여 모든 발판이 연결되어 있는지 확인합니다.
+
+        Queue<GameObject> queue = new Queue<GameObject>();
+        HashSet<GameObject> visited = new HashSet<GameObject>();
+
+        queue.Enqueue(platformObjects[0]);
+
+        while (queue.Count > 0)
+        {
+            GameObject current = queue.Dequeue();
+            visited.Add(current);
+
+            foreach (GameObject platform in platformObjects)
+            {
+                if (!visited.Contains(platform) && IsReachable(current, platform))
+                {
+                    queue.Enqueue(platform);
+                }
+            }
+        }
+
+        if (visited.Count == platformObjects.Count)
+        {
+            Debug.Log("All platforms are reachable");
+        }
+        else
+        {
+            Debug.Log("All platforms are not reachable");
+        }
+    }
+
+    private bool IsReachable(GameObject from, GameObject to)
+    {
+        // 'from' 발판에서 'to' 발판으로 도달 가능한지를 결정하는 로직을 구현합니다.
+        // 이 부분은 당신의 게임의 요구사항에 따라 다르게 구현될 수 있습니다.
+        return true;
+    }
+
+    private float CalculateDifficulty()
+    {
+        float difficulty = 0f;
+
+        foreach (GameObject platform in platformObjects)
+        {
+            // 발판의 도달 난이도를 계산합니다.
+            float distance = Vector3.Distance(platform.transform.position, Vector3.zero);
+            difficulty += distance * difficultyFactor;
+        }
+
+        // 발판의 수를 고려하여 난이도를 계산합니다.
+        difficulty += platformObjects.Count * countFactor;
+
+        return difficulty;
+    }
+}
+```
+
+- 버전 3
+
+```csharp
+public class StageGenerator : MonoBehaviour
+{
+    public GameObject platformPrefab;
+    public GameObject blinkingPlatformPrefab;
+    public float minDistanceBetweenPlatforms;
+    public float yThreshold;
+    public float playerJumpHeight;
+    public float playerMoveSpeed;
+    public int difficultyLevel;
+    public int seed;
+
+    private List<GameObject> platforms = new List<GameObject>();
+
+    void Start()
+    {
+        Random.InitState(seed);
+        GenerateStage();
+    }
+
+    void GenerateStage()
+    {
+        ClearStage();
+        
+        while (!IsStageClearable())
+        {
+            ClearStage();
+            GeneratePlatforms();
+        }
+    }
+
+    void GeneratePlatforms()
+    {
+        // Based on the difficulty level, generate platforms
+        int numberOfPlatforms = difficultyLevel * 10;
+
+        for (int i = 0; i < numberOfPlatforms; i++)
+        {
+            Vector2 position = GeneratePlatformPosition();
+            GameObject platform = Instantiate(GetRandomPlatform(), position, Quaternion.identity); // Choose platform type randomly
+            platforms.Add(platform);
+        }
+    }
+
+    GameObject GetRandomPlatform()
+    {
+        // Randomly choose between a normal platform and a blinking platform
+        int rand = Random.Range(0, 10);
+        return rand < 2 ? blinkingPlatformPrefab : platformPrefab; // 20% chance for a blinking platform
+    }
+
+    Vector2 GeneratePlatformPosition()
+    {
+        // Generate a random position based on the game area
+        float x = Random.Range(-10, 10);
+        float y = Random.Range(-10, 10);
+
+        // Check if the position is valid
+        foreach (GameObject platform in platforms)
+        {
+            Vector2 distance = new Vector2(x - platform.transform.position.x, y - platform.transform.position.y);
+            if (distance.magnitude < minDistanceBetweenPlatforms || Mathf.Abs(distance.y) < yThreshold)
+            {
+                // If not, generate a new position
+                return GeneratePlatformPosition();
+            }
+        }
+
+        return new Vector2(x, y);
+    }
+
+    bool IsStageClearable()
+    {
+        // Use BFS to check if the stage is clearable
+        Queue<GameObject> queue = new Queue<GameObject>();
+        HashSet<GameObject> visited = new HashSet<GameObject>();
+
+        queue.Enqueue(platforms[0]);
+        visited.Add(platforms[0]);
+
+        while (queue.Count > 0)
+        {
+            GameObject current = queue.Dequeue();
+
+            if (current.transform.position.y >= 10)
+            {
+                // Reached the top platform
+                return true;
+            }
+
+            foreach (GameObject platform in platforms)
+            {
+                if (visited.Contains(platform))
+                {
+                    continue;
+                }
+
+                Vector2 distance = current.transform.position - platform.transform.position;
+                if (Mathf.Abs(distance.y) <= playerJumpHeight && distance.magnitude <= playerMoveSpeed)
+                {
+                    // The platform is reachable
+                    queue.Enqueue(platform);
+                    visited.Add(platform);
+                }
+            }
+        }
+
+        // The top platform is not reachable
+        return false;
+    }
+
+    void ClearStage()
+    {
+        foreach (GameObject platform in platforms)
+        {
+            Destroy(platform);
+        }
+
+        platforms.Clear();
+    }
+}
+```
+
