@@ -667,3 +667,142 @@ public class StageGenerator : MonoBehaviour
 }
 ```
 
+- 버전 4
+
+```csharp
+public class StageGenerator : MonoBehaviour
+{
+    public GameObject platformPrefab;
+    public GameObject blinkingPlatformPrefab;
+    public float minDistanceBetweenPlatforms;
+    public float yThreshold;
+    public float playerJumpHeight;
+    public float playerMoveSpeed;
+    public int difficultyLevel;
+    public int seed;
+
+    private List<GameObject> platforms = new List<GameObject>();
+    private List<GameObject> blinkingPlatforms = new List<GameObject>();
+
+    void Start()
+    {
+        Random.InitState(seed);
+        GenerateStage();
+    }
+
+    void GenerateStage()
+    {
+        ClearStage();
+        
+        while (!IsStageClearable())
+        {
+            ClearStage();
+            GeneratePlatforms();
+        }
+    }
+
+    void GeneratePlatforms()
+    {
+        // Based on the difficulty level, generate platforms
+        int numberOfPlatforms = difficultyLevel * 10;
+
+        for (int i = 0; i < numberOfPlatforms; i++)
+        {
+            Vector2 position = GeneratePlatformPosition();
+            GameObject platform = Instantiate(GetRandomPlatform(), position, Quaternion.identity); // Choose platform type randomly
+            platforms.Add(platform);
+
+            if (platform == blinkingPlatformPrefab)
+            {
+                blinkingPlatforms.Add(platform);
+            }
+        }
+    }
+
+    GameObject GetRandomPlatform()
+    {
+        // Randomly choose between a normal platform and a blinking platform
+        int rand = Random.Range(0, 10);
+        return rand < 2 ? blinkingPlatformPrefab : platformPrefab; // 20% chance for a blinking platform
+    }
+
+    Vector2 GeneratePlatformPosition()
+    {
+        // Generate a random position based on the game area
+        float x = Random.Range(-10, 10);
+        float y = Random.Range(-10, 10);
+
+        // Check if the position is valid
+        foreach (GameObject platform in platforms)
+        {
+            Vector2 distance = new Vector2(x - platform.transform.position.x, y - platform.transform.position.y);
+            if (distance.magnitude < minDistanceBetweenPlatforms || Mathf.Abs(distance.y) < yThreshold)
+            {
+                // If not, generate a new position
+                return GeneratePlatformPosition();
+            }
+
+            // Check if the platform is a blinking platform and if so, ensure there are no other platforms around it
+            if (blinkingPlatforms.Contains(platform) && distance.magnitude < minDistanceBetweenPlatforms)
+            {
+                // If not, generate a new position
+                return GeneratePlatformPosition();
+            }
+        }
+
+        return new Vector2(x, y);
+    }
+
+    bool IsStageClearable()
+    {
+        // Use BFS to check if the stage is clearable
+        Queue<GameObject> queue = new Queue<GameObject>();
+        HashSet<GameObject> visited = new HashSet<GameObject>();
+
+        queue.Enqueue(platforms[0]);
+        visited.Add(platforms[0]);
+
+        while (queue.Count > 0)
+        {
+            GameObject current = queue.Dequeue();
+
+            if (current.transform.position.y >= 10)
+            {
+                // Reached the top platform
+                return true;
+            }
+
+            foreach (GameObject platform in platforms)
+            {
+                if (visited.Contains(platform))
+                {
+                    continue;
+                }
+
+                Vector2 distance = current.transform.position - platform.transform.position;
+                if (Mathf.Abs(distance.y) <= playerJumpHeight && distance.magnitude <= playerMoveSpeed)
+                {
+                    // The platform is reachable
+                    queue.Enqueue(platform);
+                    visited.Add(platform);
+                }
+            }
+        }
+
+        // The top platform is not reachable
+        return false;
+    }
+
+    void ClearStage()
+    {
+        foreach (GameObject platform in platforms)
+        {
+            Destroy(platform);
+        }
+
+        platforms.Clear();
+        blinkingPlatforms.Clear();
+    }
+}
+```
+
