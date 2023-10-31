@@ -1024,3 +1024,92 @@ public class StageGenerator : MonoBehaviour
     }
 }
 ```
+
+- 10/31 v3
+```csharp
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class StageGenerator : MonoBehaviour
+{
+    public GameObject[] normalPlatformPrefabs; // Normal Platform Prefabs
+    public GameObject specialPlatformPrefab; // Special Platform Prefab
+    public float stageHeight; // Stage Height
+    public int difficulty; // Difficulty
+    public int seed; // Seed for Random
+    public float playerJumpHeight; // Player Jump Height
+
+    private List<GameObject> platforms = new List<GameObject>();
+
+    private void Start()
+    {
+        Random.InitState(seed); // Initialize Random with Seed
+        GenerateStage();
+    }
+
+    private void GenerateStage()
+    {
+        // Clear Previous Stage
+        foreach (GameObject platform in platforms)
+        {
+            Destroy(platform);
+        }
+        platforms.Clear();
+
+        // Calculate Platform Count and Distance
+        int platformCount = Mathf.FloorToInt(stageHeight / (difficulty + 1));
+        float platformDistance = stageHeight / platformCount;
+
+        // Generate New Stage
+        for (int i = 0; i < platformCount; i++)
+        {
+            GameObject platformPrefab;
+            // Randomly choose to create a special platform or not
+            if (Random.value < 1f / difficulty) 
+            {
+                platformPrefab = specialPlatformPrefab;
+                // Make sure the special platform isn't too close to the previous platform
+                if (i > 0 && platforms[i-1].transform.position.y < (i * platformDistance - playerJumpHeight))
+                {
+                    platformPrefab = normalPlatformPrefabs[Random.Range(0, normalPlatformPrefabs.Length)];
+                }
+            }
+            else 
+            {
+                platformPrefab = normalPlatformPrefabs[Random.Range(0, normalPlatformPrefabs.Length)];
+            }
+
+            float yPosition = i * platformDistance;
+            Vector3 position = new Vector3(Random.Range(-5, 5), yPosition, 0);
+            GameObject platform = Instantiate(platformPrefab, position, Quaternion.identity);
+            platforms.Add(platform);
+        }
+
+        // Verify Stage
+        if (!VerifyStage())
+        {
+            GenerateStage();
+        }
+    }
+
+    private bool VerifyStage()
+    {
+        // Check if the stage can be cleared
+        // Sort platforms by y position
+        platforms.Sort((a, b) => a.transform.position.y.CompareTo(b.transform.position.y));
+
+        // Check if there is a platform that the player can't reach
+        for (int i = 1; i < platforms.Count; i++)
+        {
+            float distance = platforms[i].transform.position.y - platforms[i - 1].transform.position.y;
+            if (distance > playerJumpHeight)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+```
