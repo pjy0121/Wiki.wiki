@@ -806,3 +806,221 @@ public class StageGenerator : MonoBehaviour
 }
 ```
 
+- 10/31
+```csharp
+public class StageGenerator : MonoBehaviour
+{
+    [System.Serializable]
+    public class PrefabCount
+    {
+        public GameObject prefab;
+        public int count;
+        public bool isFlicker; 
+    }
+
+    public PrefabCount[] prefabs;
+    public float minYDistance;
+    public float yThreshold;
+    public int randomSeed;
+    public float playerJumpPower;
+    public int difficulty; // Difficulty from 1 to 10
+
+    private List<GameObject> platforms;
+
+    void Start()
+    {
+        platforms = new List<GameObject>();
+
+        GenerateStage();
+
+        while (!IsStageClearable())
+        {
+            foreach (GameObject platform in platforms)
+            {
+                Destroy(platform);
+            }
+
+            platforms.Clear();
+
+            GenerateStage();
+        }
+    }
+
+    private void GenerateStage()
+    {
+        Random.InitState(randomSeed);
+
+        float y = 0;
+
+        foreach (PrefabCount pc in prefabs)
+        {
+            for (int i = 0; i < pc.count; i++)
+            {
+                float x = Random.Range(-10, 10);
+
+                // Increase y coordinate based on jump power and difficulty
+                y += playerJumpPower * (difficulty / 10.0f) + Random.Range(0, playerJumpPower * (1 - difficulty / 10.0f));
+
+                if (pc.isFlicker)
+                {
+                    y += playerJumpPower;
+                }
+
+                GameObject platform = Instantiate(pc.prefab, new Vector3(x, y, 0), Quaternion.identity);
+                platforms.Add(platform);
+            }
+        }
+
+        SortPlatformsByY();
+    }
+
+    private bool ExistsPlatformWithSimilarY(float y)
+    {
+        foreach (GameObject platform in platforms)
+        {
+            if (Mathf.Abs(platform.transform.position.y - y) < yThreshold)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void SortPlatformsByY()
+    {
+        platforms.Sort((p1, p2) => p1.transform.position.y.CompareTo(p2.transform.position.y));
+    }
+
+    private bool IsStageClearable()
+    {
+        for (int i = 0; i < platforms.Count - 1; i++)
+        {
+            if (Mathf.Abs(platforms[i+1].transform.position.y - platforms[i].transform.position.y) > playerJumpPower)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+
+public class FlickerPlatform : MonoBehaviour
+{
+    public float flickerTime = 2.0f; // Time in seconds between flickers
+
+    private float timer = 0.0f; // Timer for flickering
+
+    void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (timer >= flickerTime)
+        {
+            gameObject.SetActive(!gameObject.activeSelf); // Toggle active state
+            timer = 0.0f;
+        }
+    }
+}
+```
+
+- 10/31 v2
+```csharp
+using System.Collections.Generic;
+using UnityEngine;
+
+public class StageGenerator : MonoBehaviour
+{
+    public List<GameObject> platformPrefabs;
+    public GameObject specialPlatformPrefab;
+    public float stageHeight;
+    public float minDistance;
+    public float threshold;
+    public float maxJumpHeight;
+    public int difficulty;
+    public int specialPlatformCount;
+    public int seed;
+
+    private void Awake()
+    {
+        Random.InitState(seed);
+    }
+
+    private void Start()
+    {
+        minDistance = maxJumpHeight * (difficulty / 10f);
+        threshold = minDistance * 0.2f;
+
+        List<GameObject> platforms;
+
+        while (true)
+        {
+            platforms = GenerateRandomStage();
+            
+            if (IsStageClearable(platforms))
+            {
+                break;
+            }
+
+            foreach (var platform in platforms)
+            {
+                Destroy(platform);
+            }
+        }
+    }
+
+    private List<GameObject> GenerateRandomStage()
+    {
+        List<GameObject> platforms = new List<GameObject>();
+
+        float lastY = 0f;
+
+        int platformCount = (int)(stageHeight / minDistance);
+
+        for (int i = 0; i < platformCount; i++)
+        {
+            GameObject platformPrefab = platformPrefabs[Random.Range(0, platformPrefabs.Count)];
+            GameObject newPlatform = Instantiate(platformPrefab);
+
+            float y = lastY + Random.Range(minDistance, minDistance + threshold);
+            newPlatform.transform.position = new Vector2(Random.Range(-8f, 8f), y);
+            lastY = y;
+
+            platforms.Add(newPlatform);
+
+            if (platformPrefab == specialPlatformPrefab)
+            {
+                for (int j = platforms.Count - 2; j >= 0; j--)
+                {
+                    if (Mathf.Abs(platforms[j].transform.position.y - y) < threshold)
+                    {
+                        Destroy(platforms[j]);
+                        platforms.RemoveAt(j);
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+
+        return platforms;
+    }
+
+    private bool IsStageClearable(List<GameObject> platforms)
+    {
+        for (int i = 0; i < platforms.Count - 1; i++)
+        {
+            if (platforms[i + 1].transform.position.y - platforms[i].transform.position.y > maxJumpHeight)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+```
