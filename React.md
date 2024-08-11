@@ -10,6 +10,9 @@
 컴포넌트 트리 전체에 데이터를 제공하기 위해 사용하는 구조. props를 전달하지 않고도 하위 컴포넌트에 데이터를 전달할 수 있는 방법으로, 여러 단계에 걸쳐 props를 전달해야 하는 상황에 주로 쓰인다.<br>
 ex) 로그인 정보, UI 테마, Locale 정보 등
 
+Context 값(value로 전달한 데이터)이 바뀔 때마다 이 값을 사용하는 consumer 컴포넌트들이 다시 렌더링된다. 즉, consumer들은 Context를 구독하고 있는 것이다.<br>
+각각의 consumer는 가장 가까이에 있는 상위 레벨의 Provider로부터 값을 받아오게 되고, 없을 경우 context 생성 시 넣어준 default 값이 사용된다.
+
 - 사용 방법<br>
 > (1) createContext로 context를 선언한다.<br>
 > (2) 데이터를 전달하는 쪽에서 데이터를 담은 Provider 태그를 사용하여 컴포넌트 트리를 만든다.<br>
