@@ -7,13 +7,83 @@
 ## 컴포넌트 간 통신
 
 #### Context
+컴포넌트 트리 전체에 데이터를 제공하기 위해 사용하는 구조. props를 전달하지 않고도 하위 컴포넌트에 데이터를 전달할 수 있는 방법으로, 여러 단계에 걸쳐 props를 전달해야 하는 상황에 주로 쓰인다.<br>
+ex) 로그인 정보, UI 테마, Locale 정보 등
 
+- 사용 방법<br>
+> (1) createContext로 context를 선언한다.<br>
+> (2) 데이터를 전달하는 쪽에서 데이터를 담은 Provider 태그를 사용하여 컴포넌트 트리를 만든다.<br>
+> (3) 자식 컴포넌트에서 useContext Hook 또는 Consumer 태그를 사용하여 값을 사용한다.
 
+ex)
+```js
+import React, { createContext, useState } from 'react';
 
+// Context 생성
+const ThemeContext = createContext();
+
+function App() {
+  const [theme, setTheme] = useState('light');
+
+  // Provider 태그를 이용한 데이터 전달
+  return (
+    <ThemeContext.Provider value={theme}>
+      <Toolbar />
+    </ThemeContext.Provider>
+  );
+}
+
+function Toolbar() {
+  return (
+    <div>
+      <ThemedButton />
+    </div>
+  );
+}
+
+function ThemedButton() {
+  // useContext Hook 사용 시
+  const theme = React.useContext(ThemeContext);
+  return <button style={{ background: theme === 'light' ? '#fff' : '#333' }}>Theme</button>;
+
+  // Consumer 태그 사용 시
+  <ThemeContext.Consumer>
+    {(theme) => (
+      <button style={{ background: theme === 'light' ? '#fff' : '#333' }}>
+        Theme: {theme}
+      </button>
+    )}
+  </ThemeContext.Consumer>
+}
+```
 
 ### ⭕ context를 사용할 때 주의할 점
-자료구조 stack과 queue, deque은 사실 내부적으로 양방향 linked list를 써서 모두 구현할 수 있다.<br>
-다음 소스코드는 이러한 특성을 이용하여 클래스 Adapter 패턴을 이용하여 STL linked list 클래스의 함수 이름만 변경해서 stack 클래스처럼 보이게 하는 예제이다.
+Provider의 value에 값을 직접 넣지 말고 state로 관리하는 값을 넣는 것이 좋다.<br>
+만약 값을 직접 넣을 경우 컴포넌트가 다시 렌더링될 때마다 값에 해당하는 객체가 새로 생성되어 하위 컴포넌트들이 불필요하게 다시 렌더링된다.
 
-## Modern C++ Programming Idioms
-#### Policy Based Design
+- Bad Case
+   ```js
+   ...
+
+   return (
+     <ThemeContext.Provider value={{color: 'light'}}> { // 다시 렌더링 될 때마다 {color: 'light'} 라는 객체가 다시 생김 }
+       <Toolbar />
+     </ThemeContext.Provider>
+   );
+   ```
+
+- Good Case
+   ```js
+   ...
+
+   const [theme, setTheme] = useState({color: 'light'});
+
+   ...
+
+   return (
+     <ThemeContext.Provider value={theme}>    {/* state 값을 전달 */}
+       <Toolbar />
+     </ThemeContext.Provider>
+   );
+   ```
+
