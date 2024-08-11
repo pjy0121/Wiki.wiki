@@ -66,7 +66,7 @@ Provider의 value에 값을 직접 넣지 말고 state로 관리하는 값을 �
    ...
 
    return (
-     <ThemeContext.Provider value={{color: 'light'}}> { // 다시 렌더링 될 때마다 {color: 'light'} 라는 객체가 다시 생김 }
+     <ThemeContext.Provider value={{color: 'light'}}>  {/* 렌더링 될 때마다 {color: 'light'} 라는 객체가 다시 생김 */}
        <Toolbar />
      </ThemeContext.Provider>
    );
