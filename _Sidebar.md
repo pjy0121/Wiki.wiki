@@ -7,7 +7,7 @@
 
 ### Web Programming
 - [Node.js 시작하기](/pjy0121/Wiki/wiki/nodejs-시작하기)
-- [마크다운 언어 문법(Github Flavored Markdown)](/pjy0121/Wiki/wiki/마크다운-언어-문법-Github-Flavored-Markdown)
+- [마크다운 언어 문법(Github Flavored Markdown)](/pjy0121/Wiki/wiki/마크다운-언어-문법(github-flavored-markdown))
 
 ### C++
 1. [namespace](/pjy0121/Wiki/wiki/cpp-namespace)
