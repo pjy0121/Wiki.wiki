@@ -11,7 +11,7 @@
 ex) 로그인 정보, UI 테마, Locale 정보 등
 
 Context 값(value로 전달한 데이터)이 바뀔 때마다 이 값을 사용하는 consumer 컴포넌트들이 다시 렌더링된다. 즉, consumer들은 Context를 구독하고 있는 것이다.<br>
-각각의 consumer는 가장 가까이에 있는 상위 레벨의 Provider로부터 값을 받아오게 되고, 없을 경우 context 생성 시 넣어준 default 값이 사용된다.
+각각의 consumer는 가장 가까이에 있는 상위 레벨의 Provider로부터 값을 받아오게 되고, 없을 경우 context 생성 시 넣어준 default 값이 사용된다. Provider 태그를 중첩하여 여러 종류의 Context 데이터를 전달할 수도 있다.
 
 - 사용 방법<br>
 > (1) createContext로 context를 선언한다.<br>
