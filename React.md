@@ -24,6 +24,7 @@ import React, { createContext, useState } from 'react';
 
 // Context 생성
 const ThemeContext = createContext();
+ThemeContext.displayName = 'Context - Theme';    // 개발자 도구에 표시되는 이름
 
 function App() {
   const [theme, setTheme] = useState('light');
