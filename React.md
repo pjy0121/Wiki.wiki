@@ -5,18 +5,33 @@
 * ⭕ Issues
    * [context를 사용할 때 주의할 점](#-context를-사용할-때-주의할-점)
 
+
 ## 리액트를 쓰는 이유
+### Virtual DOM
 
-## 컴포넌트와 Props
+### 컴포넌트
 
-## state와 생명주기
+### 그 외 장점
+(1) React Native를 이용한 앱 개발이 가능하다
+(2) 
 
-## hook
+### React vs Javascript
 
-## 조건부 렌더링
-### 엘리먼트 변수
 
-### 인라인 렌더링
+
+## 리액트의 특징
+### SPA(Single Page Application)
+
+### 컴포넌트와 Props
+
+### state와 생명주기
+
+### hook
+
+### 조건부 렌더링
+(1) 엘리먼트 변수
+
+(2) 인라인 렌더링
 
 ## 컴포넌트 간 통신
 
