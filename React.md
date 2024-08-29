@@ -3,13 +3,26 @@
    * [Context](#context)
 
 * ⭕ Issues
+   * [DOM이란?](#-dom-이란)
    * [context를 사용할 때 주의할 점](#-context를-사용할-때-주의할-점)
 
 
-## 리액트를 쓰는 이유
-### Virtual DOM
+## Why React?
+### 리액트의 장점
+>  (1) 빠르다 (Virtual DOM)<br>
+   (2) 재사용성이 높다 (컴포넌트)<br>
+   (3) 파워풀한 라이브러리와 디버깅 능력 (Redux 등)
 
-### 컴포넌트
+### 리액트의 단점
+>  (1) 어렵다<br>
+   (2) 모르면 코드를 이해할 수조차 없다
+
+### Virtual DOM
+⭕ DOM이란?
+
+### 컴포넌트와 props
+
+### Redux
 
 ### 그 외 장점
 (1) React Native를 이용한 앱 개발이 가능하다
@@ -21,8 +34,6 @@
 
 ## 리액트의 특징
 ### SPA(Single Page Application)
-
-### 컴포넌트와 Props
 
 ### state와 생명주기
 
