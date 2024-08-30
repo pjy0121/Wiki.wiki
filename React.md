@@ -12,9 +12,7 @@
 "A JavaScript library for building user interfaces"
 
 2013년에 Meta에서 오픈소스로 공개한 front-end javascript 라이브러리.
-SPA 기반 반응형 웹 페이지를 만드는 데 특화되어 있다.
-
-
+반응형 웹 애플리케이션(SPA)을 만드는 데 특화되어 있다.
 
 ### 리액트의 장점
 >  (1) 재사용성이 높다 (컴포넌트)<br>
