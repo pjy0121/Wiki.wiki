@@ -8,17 +8,25 @@
 
 
 ## Why React?
+### React란?
+"A JavaScript library for building user interfaces"
+
+2013년에 Meta에서 오픈소스로 공개한 front-end javascript 라이브러리.
+SPA 기반 반응형 웹 페이지를 만드는 데 특화되어 있다.
+
+
+
 ### 리액트의 장점
->  (1) 빠르다 (Virtual DOM)<br>
-   (2) 재사용성이 높다 (컴포넌트)<br>
+>  (1) 재사용성이 높다 (컴포넌트)<br>
+   (2) 빠르다 (Virtual DOM)<br>
    (3) 파워풀한 라이브러리와 디버깅 능력 (Redux 등)<br>
-   (4) 활발한 업데이트, 커뮤니티 (Meta)<br>
-   (5) javascript와 HTML 파일을 따로 관리할 필요가 없다<br>
-   (5) React Native를 이용한 앱 개발이 가능하다
+   (4) javascript와 HTML 파일을 따로 관리할 필요가 없다 (jsx)<br>
+   (5) 활발한 업데이트, 커뮤니티 (Meta)<br>
+   (6) React Native를 이용한 앱 개발이 가능하다
 
 ### 리액트의 단점
->  (1) 어렵다<br>
-   (2) 모르면 코드를 이해할 수조차 없다
+>  (1) 어렵다 (모르면 코드를 이해할 수조차 없다)<br>
+   (2) SPA에 특화되어 있다
 
 ### Virtual DOM
 ⭕ DOM이란?
@@ -35,6 +43,7 @@
 ### SPA(Single Page Application)
 
 ### state와 생명주기
+상태가 변하면 해당 상태를 참조하는 모든 컴포넌트가 자동으로 갱신된다.
 
 ### hook
 
