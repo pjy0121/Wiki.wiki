@@ -7,11 +7,10 @@
    * [context를 사용할 때 주의할 점](#-context를-사용할-때-주의할-점)
 
 
-## Why React?
-### React란?
+## React란?
 "A JavaScript library for building user interfaces"
 
-2013년에 Meta에서 오픈소스로 공개한 front-end javascript 라이브러리.
+Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브러리.
 반응형 웹 애플리케이션(SPA)을 만드는 데 특화되어 있다.
 
 ### 리액트의 장점
@@ -26,10 +25,41 @@
 >  (1) 어렵다 (모르면 코드를 이해할 수조차 없다)<br>
    (2) SPA에 특화되어 있다
 
+### 주요 특징
+- Virtual DOM: 실제 DOM과 비교하여 변경된 부분만 업데이트해 성능을 최적화한다.
+- 컴포넌트 기반 구조: UI를 독립적인 컴포넌트로 나누어 재사용성과 유지보수성을 높인다.
+- 단방향 데이터 흐름: 데이터는 부모에서 자식으로만 흐른다. 데이터 흐름을 추적하고 디버깅하기 쉽다.
+
+2. 리액트의 기본 개념
 ### Virtual DOM
 ⭕ DOM이란?
+실제 DOM: 브라우저에서 실제로 렌더링되는 DOM 트리. 전체 DOM을 다시 렌더링하는 것은 비용이 크고 성능이 저하될 수 있다.
+Virtual DOM: 메모리에 존재하는 가상의 DOM 트리. 리액트는 가상 DOM을 사용해 실제 DOM과 비교하고, 변경된 부분만 업데이트한다. 전체 DOM을 다시 렌더링하는 대신 변경된 부분만 업데이트하여 성능을 개선한다.
 
 ### 컴포넌트와 props
+컴포넌트: UI를 구성하는 기본 단위. HTML과 JavaScript를 함께 사용하며 재사용 가능하다
+Props: 부모 컴포넌트에서 자식 컴포넌트로 전달되는 readonly 데이터
+
+```js
+/* 컴포넌트 정의 및 export */
+const Pokemon = (props) => {
+  return <h1>Hello, {props.name}!</h1>;
+}
+
+export default Pokemon;
+
+/* 사용 부분 */
+<Pokemon name="Pikachu" />
+```
+
+
+### JSX
+JSX: JavaScript XML. JavaScript 코드 내에서 HTML 태그를 사용할 수 있게 해준다. JSX는 컴파일러에 의해 JavaScript로 변환된다.
+
+```
+const element = <h1>Hello, world!</h1>;
+```
+
 
 ### Redux
 
