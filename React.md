@@ -1,4 +1,4 @@
-* [리액트를 쓰는 이유](#리액트를-쓰는-이유)
+* [React란?](#리액트를-쓰는-이유)
 * [컴포넌트 간 통신](#컴포넌트-간-통신)
    * [Context](#context)
 
@@ -13,32 +13,36 @@
 Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브러리.
 반응형 웹 애플리케이션(SPA)을 만드는 데 특화되어 있다.
 
+**Most used web frameworks among developers worldwide, as of 2024 (from statista)**
+![image](https://github.com/user-attachments/assets/0b9b600f-e215-468c-8343-2bdc992bcd21)
+
 ### 리액트의 장점
->  (1) 재사용성이 높다 (컴포넌트)<br>
-   (2) 빠르다 (Virtual DOM)<br>
-   (3) 파워풀한 라이브러리와 디버깅 능력 (Redux 등)<br>
-   (4) javascript와 HTML 파일을 따로 관리할 필요가 없다 (jsx)<br>
-   (5) 활발한 업데이트, 커뮤니티 (Meta)<br>
-   (6) React Native를 이용한 앱 개발이 가능하다
+- 재사용성이 높다 (컴포넌트)<br>
+- 빠르다 (Virtual DOM)<br>
+- 파워풀한 라이브러리와 디버깅 능력 (Redux 등)<br>
+- javascript와 HTML 파일을 따로 관리할 필요가 없다 (jsx)<br>
+- 활발한 업데이트, 커뮤니티 (Meta)<br>
+- React Native를 이용한 앱 개발이 가능하다
 
 ### 리액트의 단점
->  (1) 어렵다 (모르면 코드를 이해할 수조차 없다)<br>
-   (2) SPA에 특화되어 있다
+- 어렵다 (모르면 코드를 이해할 수조차 없다)<br>
+- SPA에 특화되어 있다
 
 ### 주요 특징
 - Virtual DOM: 실제 DOM과 비교하여 변경된 부분만 업데이트해 성능을 최적화한다.
 - 컴포넌트 기반 구조: UI를 독립적인 컴포넌트로 나누어 재사용성과 유지보수성을 높인다.
 - 단방향 데이터 흐름: 데이터는 부모에서 자식으로만 흐른다. 데이터 흐름을 추적하고 디버깅하기 쉽다.
 
-2. 리액트의 기본 개념
+## 리액트의 기본 개념
 ### Virtual DOM
+- 실제 DOM: 브라우저에서 실제로 렌더링되는 DOM 트리. 전체 DOM을 다시 렌더링하는 것은 비용이 크고 성능이 저하될 수 있다.
+- Virtual DOM: 메모리에 존재하는 가상의 DOM 트리. 리액트는 가상 DOM을 사용해 실제 DOM과 비교하고, 변경된 부분만 업데이트한다. 전체 DOM을 다시 렌더링하는 대신 변경된 부분만 업데이트하여 성능을 개선한다.
+
 ⭕ DOM이란?
-실제 DOM: 브라우저에서 실제로 렌더링되는 DOM 트리. 전체 DOM을 다시 렌더링하는 것은 비용이 크고 성능이 저하될 수 있다.
-Virtual DOM: 메모리에 존재하는 가상의 DOM 트리. 리액트는 가상 DOM을 사용해 실제 DOM과 비교하고, 변경된 부분만 업데이트한다. 전체 DOM을 다시 렌더링하는 대신 변경된 부분만 업데이트하여 성능을 개선한다.
 
 ### 컴포넌트와 props
-컴포넌트: UI를 구성하는 기본 단위. HTML과 JavaScript를 함께 사용하며 재사용 가능하다
-Props: 부모 컴포넌트에서 자식 컴포넌트로 전달되는 readonly 데이터
+- 컴포넌트: UI를 구성하는 기본 단위. HTML과 JavaScript를 함께 사용하며 재사용 가능하다
+- Props: 부모 컴포넌트에서 자식 컴포넌트로 전달되는 readonly 데이터
 
 ```js
 /* 컴포넌트 정의 및 export */
@@ -52,33 +56,104 @@ export default Pokemon;
 <Pokemon name="Pikachu" />
 ```
 
-
 ### JSX
 JSX: JavaScript XML. JavaScript 코드 내에서 HTML 태그를 사용할 수 있게 해준다. JSX는 컴파일러에 의해 JavaScript로 변환된다.
 
-```
+```js
 const element = <h1>Hello, world!</h1>;
 ```
 
+### hook을 이용한 생명주기 관리
+hook: 함수형 컴포넌트에서 상태와 생명주기 기능을 사용할 수 있게 해주는 함수
 
-### Redux
+```js
+import React, { useState, useEffect } from 'react';
 
-### React vs Javascript
+function Timer() {
+  const [seconds, setSeconds] = useState(0);
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setSeconds(prevSeconds => prevSeconds + 1);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
 
+  return <h1>Time: {seconds} seconds</h1>;
+}
+```
 
-## 리액트의 특징
-### SPA(Single Page Application)
+### SPA와 조건부 렌더링
+- SPA (Single Page Application) : 단일 HTML 페이지로 구성된 애플리케이션. 페이지를 새로고침하지 않고도 다양한 화면을 제공할 수 있다. 사용자와의 상호작용에 빠르게 반응하며, 페이지 로딩 속도가 빨라진다. 
+예를 들어, 리액트 애플리케이션은 SPA 구조를 활용하여 URL 변경 없이 다른 컴포넌트를 렌더링하여 사용자에게 매끄러운 경험을 제공한다.
 
-### state와 생명주기
-상태가 변하면 해당 상태를 참조하는 모든 컴포넌트가 자동으로 갱신된다.
+- 조건부 렌더링: 특정 조건에 따라 컴포넌트를 렌더링하거나 숨기는 방법. 리액트에서는 조건부 렌더링을 쉽게 구현할 수 있다.
 
-### hook
+예시:
+```js
+import React, { useState } from 'react';
 
-### 조건부 렌더링
-(1) 엘리먼트 변수
+function MyComponent() {
+  const [isVisible, setIsVisible] = useState(true);
 
-(2) 인라인 렌더링
+  return (
+    <div>
+      <button onClick={() => setIsVisible(!isVisible)}>
+        {isVisible ? 'Hide' : 'Show'} Content
+      </button>
+      {isVisible && <p>This content is conditionally rendered.</p>}
+    </div>
+  );
+}
+```
+
+위 예제에서 isVisible 상태에 따라 <p> 요소의 렌더링을 제어한다. 버튼 클릭 시 isVisible 상태가 변경되어 내용이 나타나거나 사라진다.
+
+## 리액트의 상태 관리
+### state와 useState 훅
+- state: 컴포넌트 내에서 관리되는 데이터. 컴포넌트가 렌더링될 때마다 상태가 반영된다.
+- useState: 함수형 컴포넌트에서 상태를 관리할 수 있게 해주는 훅. 상태 변수와 이를 갱신하는 함수를 반환한다.
+
+```js
+import React, { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+}
+```
+위 예제에서 useState는 count 상태와 setCount 함수를 반환한다. 버튼을 클릭하면 count가 증가한다.
+
+### Context API
+Context API: 컴포넌트 트리 전체에 데이터를 제공하는 구조. 여러 단계에 걸쳐 props를 전달할 필요 없이 하위 컴포넌트에 데이터를 전달할 수 있다.
+
+```js
+import React, { createContext, useContext } from 'react';
+
+const UserContext = createContext();
+
+function App() {
+  return (
+    <UserContext.Provider value="Alice">
+      <Profile />
+    </UserContext.Provider>
+  );
+}
+
+function Profile() {
+  const user = useContext(UserContext);
+  return <h1>User: {user}</h1>;
+}
+```
+
+위 예제에서 UserContext.Provider로 value를 제공하고, Profile 컴포넌트는 useContext를 사용해 해당 값을 받아온다.
+
 
 ## 컴포넌트 간 통신
 
@@ -167,3 +242,106 @@ Provider의 value에 값을 직접 넣지 말고 state로 관리하는 값을 �
    );
    ```
 
+### Redux
+- Redux: 전역 상태 관리 라이브러리. 상태를 하나의 중앙 저장소에서 관리하고, 액션을 통해 상태를 변경한다. 리액트와 함께 사용할 때는 react-redux 라이브러리를 사용한다.
+
+```js
+// store.js
+import { createStore } from 'redux';
+
+function reducer(state = { count: 0 }, action) {
+  switch (action.type) {
+    case 'INCREMENT':
+      return { count: state.count + 1 };
+    default:
+      return state;
+  }
+}
+
+const store = createStore(reducer);
+export default store;
+
+// Counter.js
+import React from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+
+function Counter() {
+  const count = useSelector(state => state.count);
+  const dispatch = useDispatch();
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => dispatch({ type: 'INCREMENT' })}>Increment</button>
+    </div>
+  );
+}
+```
+위 예제에서 Redux 스토어를 생성하고, Counter 컴포넌트에서 상태를 선택하고 액션을 디스패치한다.
+
+## 리액트의 성능 최적화
+### 리액트 메모이제이션
+React.memo: 함수형 컴포넌트의 성능을 최적화하기 위해 사용된다. 컴포넌트가 받는 props가 변경되지 않으면 렌더링을 생략한다.
+
+```js
+import React from 'react';
+
+const ExpensiveComponent = React.memo(function ExpensiveComponent({ data }) {
+  // 컴포넌트 내용
+});
+```
+
+React.memo는 data prop이 변경되지 않는 한 ExpensiveComponent의 렌더링을 방지한다.
+
+- useMemo: 특정 값이 변경될 때만 연산을 수행하여 성능을 최적화한다. 의존성 배열에 명시된 값이 변경될 때만 재계산된다.
+
+```js
+import React, { useMemo } from 'react';
+
+function MyComponent({ numbers }) {
+  const total = useMemo(() => numbers.reduce((acc, num) => acc + num, 0), [numbers]);
+  return <p>Total: {total}</p>;
+}
+```
+
+useMemo는 numbers가 변경될 때만 total을 재계산하고, 변경되지 않으면 이전 값을 재사용한다.
+
+- useCallback: 함수를 메모이제이션하여 동일한 참조를 유지하게 한다. 의존성 배열에 명시된 값이 변경될 때만 함수를 재생성한다.
+
+```js
+import React, { useCallback } from 'react';
+
+function MyComponent({ onClick }) {
+  const handleClick = useCallback(() => {
+    onClick();
+  }, [onClick]);
+
+  return <button onClick={handleClick}>Click me</button>;
+}
+useCallback은 onClick이 변경되지 않는 한 handleClick 함수의 참조를 유지한다.
+
+### 코드 스플리팅
+코드 스플리팅 : 애플리케이션의 자바스크립트 코드가 너무 크면 초기 로딩 시간이 길어진다. 코드 스플리팅은 이 문제를 해결하기 위해, 애플리케이션의 코드를 여러 개의 청크로 나누어 필요한 부분만 로드하게 한다. 이렇게 하면 초기 로딩 시간이 줄어들고, 사용자가 실제로 필요한 부분만 빠르게 로드할 수 있다.
+
+예시: React.lazy와 Suspense를 사용하여 지연 로딩을 구현할 수 있다.
+
+```js
+import React, { Suspense, lazy } from 'react';
+
+// Lazy loading of the component
+const LazyComponent = lazy(() => import('./LazyComponent'));
+
+function App() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <LazyComponent />
+    </Suspense>
+  );
+}
+```
+
+React.lazy: 동적으로 컴포넌트를 로드한다. import() 함수로 컴포넌트를 비동기적으로 가져온다.
+Suspense: 로딩 중에 보여줄 fallback UI를 지정한다. LazyComponent가 로드될 때까지 "Loading..." 메시지가 표시된다.
+
+### 렌더링 성능 최적화
+불필요한 렌더링 방지: 상태나 props의 변경이 필요한 컴포넌트만 렌더링하도록 한다. React.memo, useMemo, useCallback 등을 활용하여 불필요한 렌더링을 방지할 수 있다.
