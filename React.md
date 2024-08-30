@@ -10,7 +10,7 @@
 ## React란?
 "A JavaScript library for building user interfaces"
 
-Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브러리.
+Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브러리.<br>
 반응형 웹 애플리케이션(SPA)을 만드는 데 특화되어 있다.
 
 **Most used web frameworks among developers worldwide, as of 2024 (from statista)**
