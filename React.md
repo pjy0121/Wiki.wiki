@@ -1,4 +1,8 @@
-* [React란?](#리액트를-쓰는-이유)
+* [React란?](#React란)
+  * [React의 장점](#react의-장점)
+  * [React의 단점](#react의-단점)
+  * [주요 특징](#주요-특징)
+* [React의 기본 개념](#React의-기본-개념)
 * [컴포넌트 간 통신](#컴포넌트-간-통신)
    * [Context](#context)
 
@@ -17,7 +21,7 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 ![image](https://github.com/user-attachments/assets/0b9b600f-e215-468c-8343-2bdc992bcd21)<br>
 (출처 : https://www.statista.com/markets/418/topic/484/software/#overview)
 
-### 리액트의 장점
+### React의 장점
 - 재사용성이 높다 (컴포넌트)<br>
 - 빠르다 (Virtual DOM)<br>
 - 파워풀한 라이브러리와 디버깅 능력 (Redux 등)<br>
@@ -25,7 +29,7 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 - 활발한 업데이트, 커뮤니티 (Meta)<br>
 - React Native를 이용한 앱 개발이 가능하다
 
-### 리액트의 단점
+### React의 단점
 - 어렵다 (모르면 코드를 이해할 수조차 없다)<br>
 - SPA에 특화되어 있다
 
@@ -34,7 +38,7 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 - 컴포넌트 기반 구조: UI를 독립적인 컴포넌트로 나누어 재사용성과 유지보수성을 높인다.
 - 단방향 데이터 흐름: 데이터는 부모에서 자식으로만 흐른다. 데이터 흐름을 추적하고 디버깅하기 쉽다.
 
-## 리액트의 기본 개념
+## React의 기본 개념
 ### ⭕ javaScript와 DOM
 
    #### (1) 동적인 기능의 필요성
