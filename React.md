@@ -51,11 +51,16 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
    #### (3) DOM의 표준화
    초기 웹 브라우저들은 자신들만의 DOM을 통해 웹 페이지를 해석하고 조작했지만,<br>
    웹 기술의 발전에 따라 W3C와 WHATWG에서 공동으로 표준 DOM을 지속적으로 업데이트 하고 있음.<br>
-   (참고 : https://dom.spec.whatwg.org/)
+   (참고 : [DOM 표준](https://dom.spec.whatwg.org/))
 
 ### Virtual DOM
 - 실제 DOM: 브라우저에서 실제로 렌더링되는 DOM 트리. 전체 DOM을 다시 렌더링하는 것은 비용이 크고 성능이 저하될 수 있다.
 - Virtual DOM: 메모리에 존재하는 가상의 DOM 트리. React는 가상의 DOM을 실제 DOM과 비교하고 변경된 부분만 업데이트하여 렌더링 영역을 줄이는 방식으로 성능을 개선한다.
+
+### ⭕ Svelte
+   Svelte에서는 컴파일 타임에 어플리케이션의 컴포넌트와 상태를 분석하여 DOM 변경을 최소화하는 코드를 생성하고 런타임에는 DOM을 직접 업데이트하는 방식으로 Virtual DOM(혹은 Angular의 incremental DOM 등)을 쓰는 것보다 빠르게 웹 페이지를 업데이트하는 방법을 사용함.<br>
+   (참고 : [Virtual DOM is pure overhead](https://svelte.dev/blog/virtual-dom-is-pure-overhead#Where_does_the_overhead_come_from))
+
 
 ### 컴포넌트와 props
 - 컴포넌트: UI를 구성하는 기본 단위. HTML과 JavaScript를 함께 사용하며 재사용 가능하다
