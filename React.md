@@ -51,8 +51,7 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 
    #### (3) DOM의 표준화
    초기 웹 브라우저들은 자신들만의 DOM을 통해 웹 페이지를 해석하고 조작했지만,<br>
-   웹 기술의 발전에 따라 W3C와 WHATWG에서 공동으로 표준 DOM을 지속적으로 업데이트 하고 있음.<br>
-   (참고 : [DOM 표준](https://dom.spec.whatwg.org/))
+   웹 기술의 발전에 따라 W3C와 WHATWG에서 공동으로 [DOM 표준](https://dom.spec.whatwg.org/)을 지속적으로 업데이트 하고 있음.<br>
 
 ### Virtual DOM
 - 실제 DOM: 브라우저에서 실제로 렌더링되는 DOM 트리. 전체 DOM을 다시 렌더링하는 것은 비용이 크고 성능이 저하될 수 있다.
