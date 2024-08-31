@@ -7,7 +7,8 @@
    * [Context](#context)
 
 * ⭕ Issues
-   * [DOM이란?](#-dom-이란)
+   * [javascript와 DOM](#-javascript-DOM)
+   * [Svelte](#-Svelte)
    * [context를 사용할 때 주의할 점](#-context를-사용할-때-주의할-점)
 
 
