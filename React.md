@@ -34,11 +34,28 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 - 단방향 데이터 흐름: 데이터는 부모에서 자식으로만 흐른다. 데이터 흐름을 추적하고 디버깅하기 쉽다.
 
 ## 리액트의 기본 개념
+### ⭕ javaScript와 DOM
+
+   #### (1) 동적인 기능의 필요성
+   웹 페이지는 본래 정적 문서로, 사용자가 페이지를 요청할 때마다 서버에서 새로운 HTML 문서를 받아와서 보여주는 방식이었다.<br>
+   그러나 사용자와의 상호작용이나 실시간 업데이트를 처리하기 위해 동적인 기능이 필요해졌다.
+
+   #### (2) javascript와 DOM의 등장
+   - javascript : 웹 페이지의 동적인 동작을 구현하고자 클라이언트 측에서 실행되는 프로그래밍 언어.<br>이를 이용해 페이지의 콘텐츠를 실시간으로 업데이트하거나 사용자와의 상호작용에 반응할 수 있음.
+   - DOM : 웹 페이지(HTML/XML 문서)를 트리 구조로 표현하여 프로그래밍 언어로 조작 가능하도록 해주는 프로그래밍 인터페이스.<br>웹 브라우저가 문서의 요소들(태그, 속성, 텍스트 등)을 객체의 트리 구조로 표현하고, javascript로 이 객체들을 조작하여 웹 페이지를 변경한다.
+
+   **[DOM 트리]**
+
+   ![image](https://github.com/user-attachments/assets/9aa015fa-6b59-4a38-ae1a-4a436a45ef9f)
+
+   #### (3) DOM의 표준화
+   초기 웹 브라우저들은 자신들만의 DOM을 통해 웹 페이지를 해석하고 조작했지만,<br>
+   웹 기술의 발전에 따라 W3C와 WHATWG에서 공동으로 표준 DOM을 지속적으로 업데이트 하고 있음.<br>
+   (참고 : https://dom.spec.whatwg.org/)
+
 ### Virtual DOM
 - 실제 DOM: 브라우저에서 실제로 렌더링되는 DOM 트리. 전체 DOM을 다시 렌더링하는 것은 비용이 크고 성능이 저하될 수 있다.
-- Virtual DOM: 메모리에 존재하는 가상의 DOM 트리. 리액트는 가상 DOM을 사용해 실제 DOM과 비교하고, 변경된 부분만 업데이트한다. 전체 DOM을 다시 렌더링하는 대신 변경된 부분만 업데이트하여 성능을 개선한다.
-
-⭕ DOM이란?
+- Virtual DOM: 메모리에 존재하는 가상의 DOM 트리. React는 가상의 DOM을 실제 DOM과 비교하고 변경된 부분만 업데이트하여 렌더링 영역을 줄이는 방식으로 성능을 개선한다.
 
 ### 컴포넌트와 props
 - 컴포넌트: UI를 구성하는 기본 단위. HTML과 JavaScript를 함께 사용하며 재사용 가능하다
@@ -60,7 +77,15 @@ export default Pokemon;
 JSX: JavaScript XML. JavaScript 코드 내에서 HTML 태그를 사용할 수 있게 해준다. JSX는 컴파일러에 의해 JavaScript로 변환된다.
 
 ```js
-const element = <h1>Hello, world!</h1>;
+function HelloMessage(props) {
+    return <div className="greeting">Hello {props.name}</div>;
+}
+
+// jsx 없이도 같은 기능 수행 가능함
+
+function HelloMessage(props) {
+    return React.createElement('div', { className: 'greeting' }, 'Hello ', props.name);
+}
 ```
 
 ### hook을 이용한 생명주기 관리
