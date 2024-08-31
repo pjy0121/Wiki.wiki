@@ -88,7 +88,7 @@ export default Pokemon;
 ```
 
 ### JSX
-JSX(JavaScript Xml): javascript 코드 내에서 사용할 수 있는 HTML 태그로, 컴파일러에 의해 javascript로 변환된다.
+JSX(JavaScript Xml) : javascript 코드 내에서 사용할 수 있는 HTML 태그로, 컴파일러에 의해 javascript로 변환된다.
 
 ```js
 const Pokemon = (props) => {
