@@ -47,7 +47,7 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
    그러나 사용자와의 상호작용이나 실시간 업데이트를 처리하기 위해 동적인 기능이 필요해졌다.
 
    #### (2) javascript와 DOM의 등장
-   - javascript : 웹 페이지의 동적인 동작을 구현하고자 클라이언트 측에서 실행되는 프로그래밍 언어.<br>이를 이용해 페이지의 콘텐츠를 실시간으로 업데이트하거나 사용자와의 상호작용에 반응할 수 있음.
+   - javascript : 웹 페이지의 동적인 동작을 구현하고자 클라이언트 측에서 실행되는 프로그래밍 언어.<br>이를 이용해 페이지의 콘텐츠를 실시간으로 업데이트하거나 사용자와의 상호작용에 반응할 수 있다.
    - DOM : 웹 페이지(HTML/XML 문서)를 트리 구조로 표현하여 프로그래밍 언어로 조작 가능하도록 해주는 프로그래밍 인터페이스.<br>웹 브라우저가 문서의 요소들(태그, 속성, 텍스트 등)을 객체의 트리 구조로 표현하고, javascript로 이 객체들을 조작하여 웹 페이지를 변경한다.
 
    **DOM 트리**<br>
@@ -56,7 +56,7 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 
    #### (3) DOM의 표준화
    초기 웹 브라우저들은 자신들만의 DOM을 통해 웹 페이지를 해석하고 조작했지만,<br>
-   웹 기술의 발전에 따라 W3C와 WHATWG에서 공동으로 [DOM 표준](https://dom.spec.whatwg.org/)을 지속적으로 업데이트 하고 있음.<br>
+   웹 기술의 발전에 따라 W3C와 WHATWG에서 공동으로 [DOM 표준](https://dom.spec.whatwg.org/)을 지속적으로 업데이트 하고 있다.<br>
 
 ### Virtual DOM
 - 실제 DOM: 브라우저에서 실제로 렌더링되는 DOM 트리. 전체 DOM을 다시 렌더링하는 것은 비용이 크고 성능이 저하될 수 있다.
@@ -79,7 +79,7 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 /* 컴포넌트 정의 및 export */
 const Pokemon = (props) => {
   return <h1>Hello, {props.name}</h1>;
-}
+};
 
 export default Pokemon;
 
@@ -88,22 +88,22 @@ export default Pokemon;
 ```
 
 ### JSX
-JSX(JavaScript Xml) : javascript 코드 내에서 사용할 수 있는 HTML 태그로, 컴파일러에 의해 javascript로 변환된다.
+- JSX(JavaScript Xml) : javascript 코드 내에서 사용할 수 있는 HTML 태그로, 컴파일러에 의해 javascript로 변환된다.
 
 ```js
 const Pokemon = (props) => {
   return <h1 className="greeting">Hello, {props.name}</h1>;
-}
+};
 
 // jsx 없이도 같은 기능 수행 가능함
 
 const Pokemon = (props) => {
-    return React.createElement('div', { className: 'greeting' }, 'Hello, ', props.name);
-}
+    return React.createElement('h1', { className: 'greeting' }, 'Hello, ', props.name);
+};
 ```
 
 ### hook을 이용한 생명주기 관리
-hook: 함수형 컴포넌트에서 상태와 생명주기 기능을 사용할 수 있게 해주는 함수
+- hook : 함수형 컴포넌트에서 상태와 생명주기 기능을 사용할 수 있게 해주는 함수
 
 ```js
 import React, { useState, useEffect } from 'react';
