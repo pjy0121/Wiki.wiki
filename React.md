@@ -72,13 +72,13 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 
 
 ### 컴포넌트와 props
-- 컴포넌트: UI를 구성하는 기본 단위. HTML과 JavaScript를 함께 사용하며 재사용 가능하다
-- Props: 부모 컴포넌트에서 자식 컴포넌트로 전달되는 readonly 데이터
+- 컴포넌트 : React에서 UI를 구성하는 기본 단위. HTML과 javascript를 함께 사용하며 재사용 가능하다.
+- props : 부모 컴포넌트에서 자식 컴포넌트로 전달되는 readonly 데이터
 
 ```js
 /* 컴포넌트 정의 및 export */
 const Pokemon = (props) => {
-  return <h1>Hello, {props.name}!</h1>;
+  return <h1>Hello, {props.name}</h1>;
 }
 
 export default Pokemon;
@@ -88,17 +88,17 @@ export default Pokemon;
 ```
 
 ### JSX
-JSX: JavaScript XML. JavaScript 코드 내에서 HTML 태그를 사용할 수 있게 해준다. JSX는 컴파일러에 의해 JavaScript로 변환된다.
+JSX(JavaScript Xml): javascript 코드 내에서 사용할 수 있는 HTML 태그로, 컴파일러에 의해 javascript로 변환된다.
 
 ```js
-function HelloMessage(props) {
-    return <div className="greeting">Hello {props.name}</div>;
+const Pokemon = (props) => {
+  return <h1 className="greeting">Hello, {props.name}</h1>;
 }
 
 // jsx 없이도 같은 기능 수행 가능함
 
-function HelloMessage(props) {
-    return React.createElement('div', { className: 'greeting' }, 'Hello ', props.name);
+const Pokemon = (props) => {
+    return React.createElement('div', { className: 'greeting' }, 'Hello, ', props.name);
 }
 ```
 
