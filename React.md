@@ -7,8 +7,8 @@
    * [Context](#context)
 
 * ⭕ Issues
-   * [javascript와 DOM](#-javascript-DOM)
-   * [Svelte](#-Svelte)
+   * [javascript와 DOM](#-javascript-dom)
+   * [Virtual DOM보다 Svelte](#-virtual-dom보다-svelte)
    * [context를 사용할 때 주의할 점](#-context를-사용할-때-주의할-점)
 
 
@@ -66,7 +66,7 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 ![image](https://github.com/user-attachments/assets/9943b6f5-5386-4022-9d6e-c28f4a4ee1e4)<br>
 (출처 : https://www.simplilearn.com/ice9/free_resources_article_thumb/Virtual_DOM.PNG)
 
-### ⭕ Svelte
+### ⭕ Virtual DOM보다 Svelte
    Svelte에서는 컴파일 타임에 어플리케이션의 컴포넌트와 상태를 분석하여 DOM 변경을 최소화하는 코드를 생성하고 런타임에는 DOM을 직접 업데이트하는 방식으로 Virtual DOM(혹은 Angular의 incremental DOM 등)을 쓰는 것보다 빠르게 웹 페이지를 업데이트하는 방법을 사용함.<br>
    (참고 : [Virtual DOM is pure overhead](https://svelte.dev/blog/virtual-dom-is-pure-overhead#Where_does_the_overhead_come_from))
 
