@@ -169,31 +169,6 @@ function Counter() {
 ```
 위 예제에서 useState는 count 상태와 setCount 함수를 반환한다. 버튼을 클릭하면 count가 증가한다.
 
-### Context API
-Context API: 컴포넌트 트리 전체에 데이터를 제공하는 구조. 여러 단계에 걸쳐 props를 전달할 필요 없이 하위 컴포넌트에 데이터를 전달할 수 있다.
-
-```js
-import React, { createContext, useContext } from 'react';
-
-const UserContext = createContext();
-
-function App() {
-  return (
-    <UserContext.Provider value="Alice">
-      <Profile />
-    </UserContext.Provider>
-  );
-}
-
-function Profile() {
-  const user = useContext(UserContext);
-  return <h1>User: {user}</h1>;
-}
-```
-
-위 예제에서 UserContext.Provider로 value를 제공하고, Profile 컴포넌트는 useContext를 사용해 해당 값을 받아온다.
-
-
 ## 컴포넌트 간 통신
 
 #### Context
@@ -282,7 +257,7 @@ Provider의 value에 값을 직접 넣지 말고 state로 관리하는 값을 �
    ```
 
 ### Redux
-- Redux: 전역 상태 관리 라이브러리. 상태를 하나의 중앙 저장소에서 관리하고, 액션을 통해 상태를 변경한다. 리액트와 함께 사용할 때는 react-redux 라이브러리를 사용한다.
+- Redux: 전역 상태 관리 라이브러리. 상태를 하나의 중앙 저장소에서 관리하고, 액션을 통해 상태를 변경한다.
 
 ```js
 // store.js
@@ -297,7 +272,7 @@ function reducer(state = { count: 0 }, action) {
   }
 }
 
-const store = createStore(reducer);
+const store = createStore(reducer);    // store 생성
 export default store;
 
 // Counter.js
@@ -305,21 +280,20 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 
 function Counter() {
-  const count = useSelector(state => state.count);
+  const count = useSelector(state => state.count);    // store로부터 상태를 가져옴
   const dispatch = useDispatch();
 
   return (
     <div>
       <p>Count: {count}</p>
-      <button onClick={() => dispatch({ type: 'INCREMENT' })}>Increment</button>
+      <button onClick={() => dispatch({ type: 'INCREMENT' })}>Increment</button>    // action을 store로 dispatch
     </div>
   );
 }
 ```
-위 예제에서 Redux 스토어를 생성하고, Counter 컴포넌트에서 상태를 선택하고 액션을 디스패치한다.
 
-## 리액트의 성능 최적화
-### 리액트 메모이제이션
+## React의 성능 최적화
+### Memoization
 React.memo: 함수형 컴포넌트의 성능을 최적화하기 위해 사용된다. 컴포넌트가 받는 props가 변경되지 않으면 렌더링을 생략한다.
 
 ```js
@@ -345,7 +319,7 @@ function MyComponent({ numbers }) {
 
 useMemo는 numbers가 변경될 때만 total을 재계산하고, 변경되지 않으면 이전 값을 재사용한다.
 
-- useCallback: 함수를 메모이제이션하여 동일한 참조를 유지하게 한다. 의존성 배열에 명시된 값이 변경될 때만 함수를 재생성한다.
+- useCallback: 함수를 Memoization하여 동일한 참조를 유지하게 한다. 의존성 배열에 명시된 값이 변경될 때만 함수를 재생성한다.
 
 ```js
 import React, { useCallback } from 'react';
@@ -359,8 +333,8 @@ function MyComponent({ onClick }) {
 }
 useCallback은 onClick이 변경되지 않는 한 handleClick 함수의 참조를 유지한다.
 
-### 코드 스플리팅
-코드 스플리팅 : 애플리케이션의 자바스크립트 코드가 너무 크면 초기 로딩 시간이 길어진다. 코드 스플리팅은 이 문제를 해결하기 위해, 애플리케이션의 코드를 여러 개의 청크로 나누어 필요한 부분만 로드하게 한다. 이렇게 하면 초기 로딩 시간이 줄어들고, 사용자가 실제로 필요한 부분만 빠르게 로드할 수 있다.
+### Code Splitting
+애플리케이션의 자바스크립트 코드가 너무 크면 초기 로딩 시간이 길어진다. 애플리케이션의 코드를 여러 개의 청크로 나누는 Code Splitting을 하면 필요한 부분만 로드하여 초기 로딩 시간이 줄어들고 실제 필요한 부분만 빠르게 로드할 수 있다.
 
 예시: React.lazy와 Suspense를 사용하여 지연 로딩을 구현할 수 있다.
 
