@@ -3,6 +3,10 @@
   * [React의 단점](#react의-단점)
   * [주요 특징](#주요-특징)
 * [React의 기본 개념](#React의-기본-개념)
+   * [SPA (Single Page Application)](#spa--single-page-application)
+   * [Virtual DOM](#virtual-dom)
+   * [컴포넌트와 props](#컴포넌트와-props)
+   * [JSX](#jsx)
 * [컴포넌트 간 통신](#컴포넌트-간-통신)
    * [Context](#context)
 
@@ -39,7 +43,12 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 - 컴포넌트 기반 구조 : UI를 독립적인 컴포넌트로 나누어 재사용성과 유지보수성을 높인다.
 - 단방향 데이터 흐름 : 데이터는 부모에서 자식으로만 흐른다. 데이터 흐름을 추적하고 디버깅하기 쉽다.
 
+
 ## React의 기본 개념
+
+### SPA (Single Page Application)
+: 단일 HTML 페이지로 구성된 애플리케이션. 페이지를 새로고침하지 않고 로드하는 정보를 바꿔가며 다양한 화면을 제공할 수 있다. 서버에서 HTML 페이지를 받아오지 않고 화면 렌더링을 로컬에서 즉시 생성하므로 사용자와의 상호작용에 빠르게 반응하며, 페이지 로딩 속도가 빨라진다.
+
 ### ⭕ javaScript와 DOM
 
    #### (1) 동적인 기능의 필요성
@@ -70,9 +79,8 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
    Svelte에서는 컴파일 타임에 어플리케이션의 컴포넌트와 상태를 분석하여 DOM 변경을 최소화하는 코드를 생성하고 런타임에는 DOM을 직접 업데이트하는 방식으로 Virtual DOM(혹은 Angular의 incremental DOM 등)을 쓰는 것보다 빠르게 웹 페이지를 업데이트하는 방법을 사용함.<br>
    (참고 : [Virtual DOM is pure overhead](https://svelte.dev/blog/virtual-dom-is-pure-overhead#Where_does_the_overhead_come_from))
 
-
 ### 컴포넌트와 props
-- 컴포넌트 : React에서 UI를 구성하는 기본 단위. HTML과 javascript를 함께 사용하며 재사용 가능하다.
+- 컴포넌트 : React에서 UI를 구성하는 기본 단위. 컴포넌트를 이용하여 사용자 정의 태그를 만들어 재사용 할 수 있다.
 - props : 부모 컴포넌트에서 자식 컴포넌트로 전달되는 readonly 데이터
 
 ```js
@@ -101,36 +109,14 @@ const Pokemon = (props) => {
 };
 
 // jsx 없이도 같은 기능 수행 가능함
-
 const Pokemon = (props) => {
     return React.createElement('h1', { className: 'greeting' }, 'Hello, ', props.name);
 };
 ```
 
-### hook을 이용한 생명주기 관리
-- hook : 함수형 컴포넌트에서 상태와 생명주기 기능을 사용할 수 있게 해주는 함수
+## React 프로그래밍
 
-```js
-import React, { useState, useEffect } from 'react';
-
-function Timer() {
-  const [seconds, setSeconds] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setSeconds(prevSeconds => prevSeconds + 1);
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return <h1>Time: {seconds} seconds</h1>;
-}
-```
-
-### SPA와 조건부 렌더링
-- SPA (Single Page Application) : 단일 HTML 페이지로 구성된 애플리케이션. 페이지를 새로고침하지 않고도 다양한 화면을 제공할 수 있다. 사용자와의 상호작용에 빠르게 반응하며, 페이지 로딩 속도가 빨라진다. 
-예를 들어, 리액트 애플리케이션은 SPA 구조를 활용하여 URL 변경 없이 다른 컴포넌트를 렌더링하여 사용자에게 매끄러운 경험을 제공한다.
-
+### 조건부 렌더링
 - 조건부 렌더링: 특정 조건에 따라 컴포넌트를 렌더링하거나 숨기는 방법. 리액트에서는 조건부 렌더링을 쉽게 구현할 수 있다.
 
 예시:
@@ -152,6 +138,26 @@ function MyComponent() {
 ```
 
 위 예제에서 isVisible 상태에 따라 <p> 요소의 렌더링을 제어한다. 버튼 클릭 시 isVisible 상태가 변경되어 내용이 나타나거나 사라진다.
+
+### hook을 이용한 생명주기 관리
+- hook : 함수형 컴포넌트에서 상태와 생명주기 기능을 사용할 수 있게 해주는 함수
+
+```js
+import React, { useState, useEffect } from 'react';
+
+function Timer() {
+  const [seconds, setSeconds] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setSeconds(prevSeconds => prevSeconds + 1);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return <h1>Time: {seconds} seconds</h1>;
+}
+```
 
 ## 리액트의 상태 관리
 ### state와 useState 훅
