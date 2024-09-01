@@ -16,8 +16,8 @@
    * [state와 useState hook](#state와-usestate-hook)
    * [useEffect hook](#useeffect-hook)
 
-* [React의 성능 최적화](#React의 성능 최적화)
-   * [React.memo](#react-memo)
+* [React의 성능 최적화](#react의-성능-최적화)
+   * [React.memo](#reactmemo)
    * [useMemo hook](#usememo-hook)
    * [useCallback hook](#usecallback-hook)
 
@@ -267,6 +267,8 @@ function MyComponent({ numbers }) {
 ### useCallback hook
 : 함수를 메모이제이션하여 동일한 참조를 유지하게 하는 hook. 의존성 배열에 명시된 값이 변경될 때만 함수를 재생성한다.
 
+**[의존성 배열에 따른 동작]**<br>
+의존성 배열 | 동작
 |:-----:|:--------:|
 빈 배열([]) | 컴포넌트가 처음 마운트될 때만 콜백 함수를 생성한다. 이후에는 동일한 함수 참조를 반환한다.
 [dependencies] | 의존성 배열에 담은 변수가 변경될 때마다 실행된다.
@@ -275,19 +277,22 @@ function MyComponent({ numbers }) {
 ```js
 import React, { useCallback } from 'react';
 
-function MyComponent({ onClick }) {
-  const handleClick = useCallback(() => {
-    onClick();
-  }, [onClick]);
+const Pokemon = ({ onEvolve }) => {
+  // onEvolve prop이 바뀌지 않는 한 동일한 참조를 return
+  const onEvolveButtonClicked = useCallback(() => {
+    onEvolve();
+  }, [onEvolve]);
 
-  return <button onClick={handleClick}>Click me</button>;
-}
+  return <button onClick={onEvolveButtonClicked}>Evolve</button>;
+};
+
+export default Pokemon;
 ```
 
 ### Code Splitting
 애플리케이션의 자바스크립트 코드가 너무 크면 초기 로딩 시간이 길어진다. 애플리케이션의 코드를 여러 개의 청크로 나누는 Code Splitting을 하면 필요한 부분만 로드하여 초기 로딩 시간이 줄어들고 실제 필요한 부분만 빠르게 로드할 수 있다.
 
-다음 기능들을 이용하여 로딩을 구현할 수 있다.
+다음 기능들을 이용하여 지연 로딩을 구현할 수 있다.
 - React.lazy: 동적으로 컴포넌트를 로드한다. import() 함수로 컴포넌트를 비동기적으로 가져온다.
 - Suspense: 로딩 중에 보여줄 fallback UI를 지정한다. LazyComponent가 로드될 때까지 "Loading..." 메시지가 표시된다.
 
