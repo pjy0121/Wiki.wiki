@@ -137,7 +137,7 @@ import PowerUpUI from './PowerUpUI';
 const Pokemon = (props) => {
   const [level, setLevel] = useState(1);
 
-  if(level < 0) return null;
+  if(level <= 0) return null;
   return (
     <div>
       { props.name ? <h1>Hello, {props.name}</h1> : <p>???</p> }
