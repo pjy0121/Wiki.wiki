@@ -3,7 +3,7 @@
   * [React의 단점](#react의-단점)
   * [주요 특징](#주요-특징)
 * [React의 기본 개념](#React의-기본-개념)
-   * [SPA (Single Page Application)](#spa--single-page-application-)
+   * [SPA (Single Page Application)](#spa-single-page-application)
    * [Virtual DOM](#virtual-dom)
    * [컴포넌트와 props](#컴포넌트와-props)
    * [JSX](#jsx)
