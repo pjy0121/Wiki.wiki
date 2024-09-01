@@ -129,7 +129,7 @@ true || expression     // 결과가 반드시 true가 되므로 expression이 �
 false || expression    // 결과가 expression의 값이 됨(jsx일 경우 렌더링됨)
 ```
 
-예시:
+ex)
 ```js
 import React, { useState } from 'react';
 import PowerUpUI from './PowerUpUI';
