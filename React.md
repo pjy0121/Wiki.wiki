@@ -12,6 +12,7 @@
    * [hook을 이용한 생명주기 관리](#hook을-이용한-생명주기-관리)
 * [컴포넌트 간 통신](#컴포넌트-간-통신)
    * [Context](#context)
+   * [Redux](#redux)
 
 * ⭕ Issues
    * [javascript와 DOM](#-javascript-dom)
