@@ -232,17 +232,37 @@ const Pokemon = () => {
 ## React의 성능 최적화
 
 ### React.memo
-: 함수형 컴포넌트의 성능을 최적화하기 위해 사용된다. 컴포넌트가 받는 props가 변경되지 않으면 렌더링을 생략한다.
+: 함수형 컴포넌트의 성능을 최적화하기 위해 사용되는 컴포넌트. 컴포넌트가 받는 props가 변경되지 않으면 렌더링을 생략한다.<br>
+기본적으로 얕은 비교(shallow comparison)를 수행하며, 첫 번째 인자로 메모이제이션할 컴포넌트를, 두 번째 인자로 사용자 정의 비교 함수를 받는다.
 
+ex)
 ```js
 import React from 'react';
 
-const ExpensiveComponent = React.memo(function ExpensiveComponent({ data }) {
-  // 컴포넌트 내용
-});
-```
+const PokemonInventory = React.memo(
+  ({ pokemons }) => {
+    return (
+      <div>
+        <h2>Pokemon Inventory</h2>
+        {pokemons.length === 0 ? (
+          <p>Empty</p>
+        ) : (
+          <ul>
+            {pokemons.map((pokemon, index) => (
+              <li key={index}>{pokemon.name}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    );
+  },
+  (prevProps, nextProps) => {   // 사용자 정의 비교 함수
+    return prevProps.pokemons.length === nextProps.pokemons.length;
+  }
+);
 
-React.memo는 data prop이 변경되지 않는 한 ExpensiveComponent의 렌더링을 방지한다.
+export default PokemonInventory;
+```
 
 ### useMemo hook
 : 의존성 배열에 명시된 값이 변경될 때만 연산(콜백 함수)을 수행하여 성능을 최적화하는 hook
@@ -258,10 +278,35 @@ ex)
 ```js
 import React, { useMemo } from 'react';
 
-function MyComponent({ numbers }) {
-  const total = useMemo(() => numbers.reduce((acc, num) => acc + num, 0), [numbers]);
-  return <p>Total: {total}</p>;
-}
+const PokemonInventory = React.memo(
+  ({ pokemons }) => {
+    // level의 총합 메모이제이션
+    const totalLevel = useMemo(() => {
+      return pokemons.reduce((sum, pokemon) => sum + pokemon.level, 0);
+    }, [pokemons]); // pokemons 배열이 변경될 때만 연산
+
+    return (
+      <div>
+        <h2>Pokemon Inventory</h2>
+        <p>Total Level : {totalLevel}</p>    // level 총합 표시 부분
+        {pokemons.length === 0 ? (
+          <p>Empty</p>
+        ) : (
+          <ul>
+            {pokemons.map((pokemon, index) => (
+              <li key={index}>{pokemon.name}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    );
+  },
+  (prevProps, nextProps) => {
+    return prevProps.pokemons.length === nextProps.pokemons.length;
+  }
+);
+
+export default PokemonInventory;
 ```
 
 ### useCallback hook
