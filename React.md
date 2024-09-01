@@ -129,6 +129,12 @@ true || expression     // 결과가 반드시 true가 되므로 expression이 �
 false || expression    // 결과가 expression의 값이 됨(jsx일 경우 렌더링됨)
 ```
 
+다음 두 가지 방식을 가장 많이 사용한다.
+```js
+{ condition && 렌더링될 컴포넌트 }    // condition이 true일 경우 렌더링됨
+{ condition || 렌더링될 컴포넌트 }    // condition이 false일 경우 렌더링됨
+```
+
 ex)
 ```js
 import React from 'react';
