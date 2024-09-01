@@ -166,7 +166,8 @@ export default Pokemon;
 ```
 
 ## hook을 이용한 생명주기 관리
-- hook : 함수형 컴포넌트에서 상태와 생명주기(Life Cycle) 관리 기능을 사용할 수 있게 해주는 API
+- hook : 함수형 컴포넌트에서 상태와 생명주기(Life Cycle) 관리 기능을 사용할 수 있게 해주는 API.<br>
+의존성 배열이 있는 hook들은 배열에 명시된 값들이 변할 때만 동작하며, 의존성 배열이 빈 배열([])일 경우 컴포넌트 마운트 시에만, 의존성 배열을 생략할 경우 컴포넌트 마운트 시점과 매 렌더링 시 모두 동작한다.
 
 ### state와 useState hook
 - state : 컴포넌트 내부에서 관리되는 데이터. 컴포넌트가 렌더링될 때마다 상태가 반영된다.
@@ -190,7 +191,8 @@ export default Pokemon;
 ```
 
 ### useEffect hook
-: 의존성 배열에 명시된 값이 변경된 후에 실행될 사이드 이펙트를 관리하는 hook
+: 의존성 배열에 명시된 값이 변경된 후에 실행될 사이드 이펙트를 관리하는 hook.<br>
+clean up 함수를 통해 컴포넌트가 언마운트될 때 실행되는 코드를 지정할 수도 있다.
 
 **[의존성 배열에 따른 동작]**<br>
 의존성 배열 | 동작
@@ -208,7 +210,7 @@ const Pokemon = () => {
     const interval = setInterval(() => {
       setExp(prevExp => prevExp + 1);
     }, 1000);
-    return () => clearInterval(interval);    // 컴포넌트 언마운트 시 초기화
+    return () => clearInterval(interval);    // clean up 함수(컴포넌트 언마운트 시 초기화)
   }, []);    // 의존성 배열이 []이므로 처음 마운트 시에만 실행됨
 
   return <h1>exp : {exp}</h1>;
@@ -254,10 +256,10 @@ function MyComponent({ numbers }) {
 ### useCallback hook
 : 함수를 메모이제이션하여 동일한 참조를 유지하게 하는 hook. 의존성 배열에 명시된 값이 변경될 때만 함수를 재생성한다.
 
-빈 배열을 의존성 배열로 전달하면, useCallback 훅은 컴포넌트가 처음 마운트될 때만 콜백 함수를 생성하고 메모이제이션합니다.
-이후 컴포넌트가 다시 렌더링되더라도, 빈 배열로 인해 동일한 콜백 함수 참조를 반환합니다.
-이 방식은 콜백 함수가 변경되지 않기를 원하고, 컴포넌트의 첫 번째 렌더링 시에만 콜백 함수를 재사용하려는 경우에 유용합니다.
-
+|:-----:|:--------:|
+| 빈 배열([]) | 컴포넌트가 처음 마운트될 때만 콜백 함수를 생성한다. 이후에는 동일한 함수 참조를 반환한다.
+| [dependencies] | 의존성 배열에 담은 변수가 변경될 때마다 실행된다.
+| 생략할 경우 | 컴포넌트가 렌더링될 때마다 새로운 함수 참조가 생성되므로 메모이제이션의 이점을 누릴 수 없다.
 
 ```js
 import React, { useCallback } from 'react';
@@ -269,7 +271,6 @@ function MyComponent({ onClick }) {
 
   return <button onClick={handleClick}>Click me</button>;
 }
-useCallback은 onClick이 변경되지 않는 한 handleClick 함수의 참조를 유지한다.
 
 ### Code Splitting
 애플리케이션의 자바스크립트 코드가 너무 크면 초기 로딩 시간이 길어진다. 애플리케이션의 코드를 여러 개의 청크로 나누는 Code Splitting을 하면 필요한 부분만 로드하여 초기 로딩 시간이 줄어들고 실제 필요한 부분만 빠르게 로드할 수 있다.
