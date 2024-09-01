@@ -131,20 +131,31 @@ false || expression    // 결과가 expression의 값이 됨(jsx일 경우 렌�
 
 ex)
 ```js
-import React, { useState } from 'react';
+import React from 'react';
 import PowerUpUI from './PowerUpUI';
 
 const Pokemon = (props) => {
-  const [level, setLevel] = useState(1);
+  const { level, name } = props;
 
-  if(level <= 0) return null;
+  // level이 0 이하일 때는 아무 것도 렌더링하지 않음
+  if (level <= 0) return null;
+
   return (
     <div>
-      { props.name ? <h1>Hello, {props.name}</h1> : <p>???</p> }
+      {/* props.name의 존재 여부에 따른 조건부 렌더링 */}
+      {name ? (
+        <h1>Hello, {name}</h1>
+      ) : (
+        <p>???</p>
+      )}
+
+      {/* level이 5 이상일 때 PowerUpUI를 렌더링 */}
       {level >= 5 && <PowerUpUI />}
     </div>
   );
 };
+
+export default Pokemon;
 ```
 
 ### hook을 이용한 생명주기 관리
