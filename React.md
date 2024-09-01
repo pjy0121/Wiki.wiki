@@ -117,24 +117,30 @@ const Pokemon = (props) => {
 ## React 프로그래밍
 
 ### 조건부 렌더링
-- 조건부 렌더링: 특정 조건에 따라 컴포넌트를 렌더링하거나 숨기는 방법. 리액트에서는 조건부 렌더링을 쉽게 구현할 수 있다.
+: 특정 조건에 따라 컴포넌트를 렌더링하거나 숨기는 것.
+
+> true && expression: expression이 평가됨
+  false && expression: 결과가 반드시 false가 되므로 expression이 평가되지 않음
 
 예시:
 ```js
 import React, { useState } from 'react';
 
-function MyComponent() {
+const Pokemon(props) {
   const [isVisible, setIsVisible] = useState(true);
 
+  if (!props.name) return null;
   return (
     <div>
       <button onClick={() => setIsVisible(!isVisible)}>
-        {isVisible ? 'Hide' : 'Show'} Content
+        {isVisible ? 'Hide' : 'Show'} this monster.
       </button>
-      {isVisible && <p>This content is conditionally rendered.</p>}
+      {isVisible && <h1>Hello, {props.name}</h1>}
     </div>
   );
 }
+
+c
 ```
 
 위 예제에서 isVisible 상태에 따라 <p> 요소의 렌더링을 제어한다. 버튼 클릭 시 isVisible 상태가 변경되어 내용이 나타나거나 사라진다.
