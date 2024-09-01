@@ -96,7 +96,7 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 
 ### 컴포넌트와 props
 - 컴포넌트 : React에서 UI를 구성하는 기본 단위. 컴포넌트를 이용하여 사용자 정의 태그를 만들어 재사용 할 수 있다.
-- props : 부모 컴포넌트에서 자식 컴포넌트로 전달되는 readonly 데이터
+- props : 부모 컴포넌트에서 자식 컴포넌트로 전달되는 readonly 데이터. props가 변경되면 React는 기본적으로 해당 컴포넌트를 다시 렌더링한다.
 
 ```js
 /* 컴포넌트 정의 및 export */
