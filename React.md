@@ -15,7 +15,7 @@
    * [Redux](#redux)
 
 * ⭕ Issues
-   * [javascript와 DOM](#-javascript-dom)
+   * [javascript와 DOM](#-javascript와-dom)
    * [Virtual DOM보다 Svelte](#-virtual-dom보다-svelte)
    * [context를 사용할 때 주의할 점](#-context를-사용할-때-주의할-점)
 
@@ -189,13 +189,15 @@ const Pokemon = () => {
 export default Pokemon;
 ```
 
-# useEffect hook
-: 컴포넌트가 렌더링된 후에 실행될 사이드 이펙트를 관리하는 hook.
+### useEffect hook
+: 의존성 배열에 명시된 값이 변경된 후에 실행될 사이드 이펙트를 관리하는 hook
 
-의존성 배열에 넣어주는 값에 따라 실행이 달라진다.
-- 빈 배열([]) : 컴포넌트가 처음 마운트될 때만 실행되며, 컴포넌트가 업데이트되거나 다시 렌더링될 때는 실행되지 않는다. data fetch, 타이머 설정 등에 주로 사용된다.
-- [dependencies] : 의존성 배열에 담은 변수가 변경될 때마다 실행된다. state 갱신 함수나 변하지 않는 참조를 의존성 배열에 넣으면 불필요한 호출이 생길 수 있으므로 피하는 게 좋다.
-- 생략할 경우 : 컴포넌트 마운트 시점과 매 렌더링 후에 실행됨. 즉 state가 변하거나 props가 변하면 항상 실행된다.
+**[의존성 배열에 따른 동작]**<br>
+의존성 배열 | 동작
+|:-----:|:--------:|
+빈 배열([]) | 컴포넌트가 처음 마운트될 때만 실행되며, 컴포넌트가 업데이트되거나 다시 렌더링될 때는 실행되지 않는다. data fetch, 타이머 설정 등에 주로 사용된다.
+[dependencies] | 의존성 배열에 담은 변수가 변경될 때마다 실행된다. state 갱신 함수나 변하지 않는 참조를 의존성 배열에 넣으면 불필요한 호출이 생길 수 있으므로 피하는 게 좋다.
+생략할 경우 | 컴포넌트 마운트 시점과 매 렌더링 후에 실행됨. 즉 state가 변하거나 props가 변하면 항상 실행된다.
 
 ```js
 const Pokemon = () => {
@@ -213,9 +215,88 @@ const Pokemon = () => {
 };
 ```
 
+
+## React의 성능 최적화
+
+### React.memo
+: 함수형 컴포넌트의 성능을 최적화하기 위해 사용된다. 컴포넌트가 받는 props가 변경되지 않으면 렌더링을 생략한다.
+
+```js
+import React from 'react';
+
+const ExpensiveComponent = React.memo(function ExpensiveComponent({ data }) {
+  // 컴포넌트 내용
+});
+```
+
+React.memo는 data prop이 변경되지 않는 한 ExpensiveComponent의 렌더링을 방지한다.
+
+### useMemo hook
+: 의존성 배열에 명시된 값이 변경될 때만 연산(콜백 함수)을 수행하여 성능을 최적화하는 hook
+
+**[의존성 배열에 따른 동작]**<br>
+의존성 배열 | 동작
+|:-----:|:--------:|
+| 빈 배열([]) | 컴포넌트가 처음 마운트될 때만 연산을 수행하고, 이 값을 메모이제이션한다. 이후 컴포넌트가 다시 렌더링되더라도 콜백 함수는 다시 실행되지 않으며, 이전에 메모이제이션된 값을 반환한다. 즉, 최초에 한 번만 복잡한 계산을 한 뒤 값을 유지하고 싶을 때 사용한다.
+| [dependencies] | 의존성 배열에 담은 변수가 변경될 때마다 실행된다.
+| 생략할 경우 | 컴포넌트가 렌더링될 때마다 콜백 함수를 실행하여 새로운 값을 계산하므로 메모이제이션의 이점을 누릴 수 없다.
+
+ex)
+```js
+import React, { useMemo } from 'react';
+
+function MyComponent({ numbers }) {
+  const total = useMemo(() => numbers.reduce((acc, num) => acc + num, 0), [numbers]);
+  return <p>Total: {total}</p>;
+}
+```
+
+### useCallback hook
+: 함수를 메모이제이션하여 동일한 참조를 유지하게 하는 hook. 의존성 배열에 명시된 값이 변경될 때만 함수를 재생성한다.
+
+빈 배열을 의존성 배열로 전달하면, useCallback 훅은 컴포넌트가 처음 마운트될 때만 콜백 함수를 생성하고 메모이제이션합니다.
+이후 컴포넌트가 다시 렌더링되더라도, 빈 배열로 인해 동일한 콜백 함수 참조를 반환합니다.
+이 방식은 콜백 함수가 변경되지 않기를 원하고, 컴포넌트의 첫 번째 렌더링 시에만 콜백 함수를 재사용하려는 경우에 유용합니다.
+
+
+```js
+import React, { useCallback } from 'react';
+
+function MyComponent({ onClick }) {
+  const handleClick = useCallback(() => {
+    onClick();
+  }, [onClick]);
+
+  return <button onClick={handleClick}>Click me</button>;
+}
+useCallback은 onClick이 변경되지 않는 한 handleClick 함수의 참조를 유지한다.
+
+### Code Splitting
+애플리케이션의 자바스크립트 코드가 너무 크면 초기 로딩 시간이 길어진다. 애플리케이션의 코드를 여러 개의 청크로 나누는 Code Splitting을 하면 필요한 부분만 로드하여 초기 로딩 시간이 줄어들고 실제 필요한 부분만 빠르게 로드할 수 있다.
+
+예시: React.lazy와 Suspense를 사용하여 지연 로딩을 구현할 수 있다.
+
+```js
+import React, { Suspense, lazy } from 'react';
+
+// Lazy loading of the component
+const LazyComponent = lazy(() => import('./LazyComponent'));
+
+function App() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <LazyComponent />
+    </Suspense>
+  );
+}
+```
+
+React.lazy: 동적으로 컴포넌트를 로드한다. import() 함수로 컴포넌트를 비동기적으로 가져온다.
+Suspense: 로딩 중에 보여줄 fallback UI를 지정한다. LazyComponent가 로드될 때까지 "Loading..." 메시지가 표시된다.
+
 ## 컴포넌트 간 통신
 
-#### Context
+### Context
 컴포넌트 트리 전체에 데이터를 제공하기 위해 사용하는 구조. props를 전달하지 않고도 하위 컴포넌트에 데이터를 전달할 수 있는 방법으로, 여러 단계에 걸쳐 props를 전달해야 하는 상황에 주로 쓰인다.<br>
 ex) 로그인 정보, UI 테마, Locale 정보 등
 
@@ -335,70 +416,3 @@ function Counter() {
   );
 }
 ```
-
-## React의 성능 최적화
-### Memoization
-React.memo: 함수형 컴포넌트의 성능을 최적화하기 위해 사용된다. 컴포넌트가 받는 props가 변경되지 않으면 렌더링을 생략한다.
-
-```js
-import React from 'react';
-
-const ExpensiveComponent = React.memo(function ExpensiveComponent({ data }) {
-  // 컴포넌트 내용
-});
-```
-
-React.memo는 data prop이 변경되지 않는 한 ExpensiveComponent의 렌더링을 방지한다.
-
-- useMemo: 특정 값이 변경될 때만 연산을 수행하여 성능을 최적화한다. 의존성 배열에 명시된 값이 변경될 때만 재계산된다.
-
-```js
-import React, { useMemo } from 'react';
-
-function MyComponent({ numbers }) {
-  const total = useMemo(() => numbers.reduce((acc, num) => acc + num, 0), [numbers]);
-  return <p>Total: {total}</p>;
-}
-```
-
-useMemo는 numbers가 변경될 때만 total을 재계산하고, 변경되지 않으면 이전 값을 재사용한다.
-
-- useCallback: 함수를 Memoization하여 동일한 참조를 유지하게 한다. 의존성 배열에 명시된 값이 변경될 때만 함수를 재생성한다.
-
-```js
-import React, { useCallback } from 'react';
-
-function MyComponent({ onClick }) {
-  const handleClick = useCallback(() => {
-    onClick();
-  }, [onClick]);
-
-  return <button onClick={handleClick}>Click me</button>;
-}
-useCallback은 onClick이 변경되지 않는 한 handleClick 함수의 참조를 유지한다.
-
-### Code Splitting
-애플리케이션의 자바스크립트 코드가 너무 크면 초기 로딩 시간이 길어진다. 애플리케이션의 코드를 여러 개의 청크로 나누는 Code Splitting을 하면 필요한 부분만 로드하여 초기 로딩 시간이 줄어들고 실제 필요한 부분만 빠르게 로드할 수 있다.
-
-예시: React.lazy와 Suspense를 사용하여 지연 로딩을 구현할 수 있다.
-
-```js
-import React, { Suspense, lazy } from 'react';
-
-// Lazy loading of the component
-const LazyComponent = lazy(() => import('./LazyComponent'));
-
-function App() {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <LazyComponent />
-    </Suspense>
-  );
-}
-```
-
-React.lazy: 동적으로 컴포넌트를 로드한다. import() 함수로 컴포넌트를 비동기적으로 가져온다.
-Suspense: 로딩 중에 보여줄 fallback UI를 지정한다. LazyComponent가 로드될 때까지 "Loading..." 메시지가 표시된다.
-
-### 렌더링 성능 최적화
-불필요한 렌더링 방지: 상태나 props의 변경이 필요한 컴포넌트만 렌더링하도록 한다. React.memo, useMemo, useCallback 등을 활용하여 불필요한 렌더링을 방지할 수 있다.
