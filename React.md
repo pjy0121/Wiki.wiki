@@ -2,14 +2,25 @@
   * [React의 장점](#react의-장점)
   * [React의 단점](#react의-단점)
   * [주요 특징](#주요-특징)
+
 * [React의 기본 개념](#react의-기본-개념)
    * [SPA (Single Page Application)](#spa-single-page-application)
    * [Virtual DOM](#virtual-dom)
    * [컴포넌트와 props](#컴포넌트와-props)
    * [JSX (JavaScript Xml)](#jsx-javascript-xml)
+
 * [React 프로그래밍](#react-프로그래밍)
    * [조건부 렌더링](#조건부-렌더링)
-   * [hook을 이용한 생명주기 관리](#hook을-이용한-생명주기-관리)
+
+* [hook을 이용한 생명주기 관리](#hook을-이용한-생명주기-관리)
+   * [state와 useState hook](#state와-usestate-hook)
+   * [useEffect hook](#useeffect-hook)
+
+* [React의 성능 최적화](#React의 성능 최적화)
+   * [React.memo](#react-memo)
+   * [useMemo hook}(#usememo-hook)
+   * [useCallback hook](#usecallback-hook)
+
 * [컴포넌트 간 통신](#컴포넌트-간-통신)
    * [Context](#context)
    * [Redux](#redux)
