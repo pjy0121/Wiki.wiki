@@ -99,6 +99,8 @@ Meta에서 2013년에 오픈소스로 공개한 front-end javascript 라이브�
 - props : 부모 컴포넌트에서 자식 컴포넌트로 전달되는 readonly 데이터. props가 변경되면 React는 기본적으로 해당 컴포넌트와 그 자식 컴포넌트들을 다시 렌더링한다.
 
 ```js
+import React from 'react';
+
 /* 컴포넌트 정의 및 export */
 const Pokemon = (props) => {
   return <h1>Hello, {props.name}</h1>;
@@ -213,6 +215,8 @@ clean up 함수를 통해 컴포넌트가 언마운트될 때 실행되는 코�
 생략할 경우 | 컴포넌트 마운트 시점과 매 렌더링 후에 실행됨. 즉 state가 변하거나 props가 변하면 항상 실행된다.
 
 ```js
+import React, { useState, useEffect } from 'react';
+
 const Pokemon = () => {
   const [exp, setExp] = useState(0);
 
@@ -226,6 +230,8 @@ const Pokemon = () => {
 
   return <h1>exp : {exp}</h1>;
 };
+
+export default Pokemon;
 ```
 
 
@@ -244,20 +250,20 @@ const PokemonInventory = React.memo(
     return (
       <div>
         <h2>Pokemon Inventory</h2>
-        {pokemons.length === 0 ? (
-          <p>Empty</p>
-        ) : (
+        {pokemons?.length > 0 ? (
           <ul>
-            {pokemons.map((pokemon, index) => (
+            {pokemons?.map((pokemon, index) => (
               <li key={index}>{pokemon.name}</li>
             ))}
           </ul>
+        ) : (
+          <p>Empty</p>
         )}
       </div>
     );
   },
   (prevProps, nextProps) => {   // 사용자 정의 비교 함수
-    return prevProps.pokemons.length === nextProps.pokemons.length;
+    return prevProps.pokemons?.length === nextProps.pokemons?.length;
   }
 );
 
@@ -288,7 +294,7 @@ const PokemonInventory = React.memo(
     return (
       <div>
         <h2>Pokemon Inventory</h2>
-        <p>Total Level : {totalLevel}</p>    // level 총합 표시 부분
+        <p>Total Level : {totalLevel}</p>    {/* level 총합 표시 부분 */}
         {pokemons.length === 0 ? (
           <p>Empty</p>
         ) : (
