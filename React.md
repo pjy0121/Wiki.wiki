@@ -6,7 +6,7 @@
    * [SPA (Single Page Application)](#spa-single-page-application)
    * [Virtual DOM](#virtual-dom)
    * [컴포넌트와 props](#컴포넌트와-props)
-   * [JSX](#jsx)
+   * [JSX (JavaScript Xml)](#jsx-javascript-xml)
 * [컴포넌트 간 통신](#컴포넌트-간-통신)
    * [Context](#context)
 
@@ -100,8 +100,8 @@ export default Pokemon;
 <Pokemon name="Pikachu" />
 ```
 
-### JSX
-- JSX(JavaScript Xml) : javascript 코드 내에서 사용할 수 있는 HTML 태그로, 컴파일러에 의해 javascript로 변환된다.
+### JSX (JavaScript Xml)
+: javascript 코드 내에서 사용할 수 있는 HTML 태그로, 컴파일러에 의해 javascript로 변환된다.
 
 ```js
 const Pokemon = (props) => {
