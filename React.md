@@ -9,6 +9,7 @@
    * [JSX (JavaScript Xml)](#jsx-javascript-xml)
 * [React 프로그래밍](#react-프로그래밍)
    * [조건부 렌더링](#조건부-렌더링)
+   * [hook을 이용한 생명주기 관리](#hook을-이용한-생명주기-관리)
 * [컴포넌트 간 통신](#컴포넌트-간-통신)
    * [Context](#context)
 
@@ -121,31 +122,30 @@ const Pokemon = (props) => {
 ### 조건부 렌더링
 : 특정 조건에 따라 컴포넌트를 렌더링하거나 숨기는 것.
 
-> true && expression: expression이 평가됨
-  false && expression: 결과가 반드시 false가 되므로 expression이 평가되지 않음
+```js
+true && expression     // 결과가 expression의 값이 됨(jsx일 경우 렌더링됨)
+false && expression    // 결과가 반드시 false가 되므로 expression이 평가되지 않음
+true || expression     // 결과가 반드시 true가 되므로 expression이 평가되지 않음
+false || expression    // 결과가 expression의 값이 됨(jsx일 경우 렌더링됨)
+```
 
 예시:
 ```js
 import React, { useState } from 'react';
+import PowerUpUI from './PowerUpUI';
 
-const Pokemon(props) {
-  const [isVisible, setIsVisible] = useState(true);
+const Pokemon = (props) => {
+  const [level, setLevel] = useState(1);
 
-  if (!props.name) return null;
+  if(level < 0) return null;
   return (
     <div>
-      <button onClick={() => setIsVisible(!isVisible)}>
-        {isVisible ? 'Hide' : 'Show'} this monster.
-      </button>
-      {isVisible && <h1>Hello, {props.name}</h1>}
+      { props.name ? <h1>Hello, {props.name}</h1> : <p>???</p> }
+      {level >= 5 && <PowerUpUI />}
     </div>
   );
-}
-
-c
+};
 ```
-
-위 예제에서 isVisible 상태에 따라 <p> 요소의 렌더링을 제어한다. 버튼 클릭 시 isVisible 상태가 변경되어 내용이 나타나거나 사라진다.
 
 ### hook을 이용한 생명주기 관리
 - hook : 함수형 컴포넌트에서 상태와 생명주기 기능을 사용할 수 있게 해주는 함수
