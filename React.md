@@ -121,7 +121,7 @@ const Pokemon = (props) => {
 ## React 프로그래밍
 
 ### 조건부 렌더링
-: 특정 조건에 따라 컴포넌트를 렌더링하거나 숨기는 것.
+: 특정 조건에 따라 컴포넌트를 렌더링하거나 숨기는 것
 
 ```js
 true && expression     // 결과가 expression의 값이 됨(jsx일 경우 렌더링됨)
@@ -165,46 +165,53 @@ const Pokemon = (props) => {
 export default Pokemon;
 ```
 
-### hook을 이용한 생명주기 관리
-- hook : 함수형 컴포넌트에서 상태와 생명주기 기능을 사용할 수 있게 해주는 함수
+## hook을 이용한 생명주기 관리
+- hook : 함수형 컴포넌트에서 상태와 생명주기(Life Cycle) 관리 기능을 사용할 수 있게 해주는 API
 
-```js
-import React, { useState, useEffect } from 'react';
-
-function Timer() {
-  const [seconds, setSeconds] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setSeconds(prevSeconds => prevSeconds + 1);
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return <h1>Time: {seconds} seconds</h1>;
-}
-```
-
-## 리액트의 상태 관리
-### state와 useState 훅
-- state: 컴포넌트 내에서 관리되는 데이터. 컴포넌트가 렌더링될 때마다 상태가 반영된다.
-- useState: 함수형 컴포넌트에서 상태를 관리할 수 있게 해주는 훅. 상태 변수와 이를 갱신하는 함수를 반환한다.
+### state와 useState hook
+- state : 컴포넌트 내부에서 관리되는 데이터. 컴포넌트가 렌더링될 때마다 상태가 반영된다.
+- useState hook : 함수형 컴포넌트에서 상태를 관리할 수 있게 해주는 hook으로, 상태 변수와 이를 갱신하는 함수를 반환한다.
 
 ```js
 import React, { useState } from 'react';
 
-function Counter() {
-  const [count, setCount] = useState(0);
+const Pokemon = () => {
+  const [exp, setExp] = useState(0);    // 상태와 set 함수 반환 (초기값은 0)
 
   return (
     <div>
-      <p>Count: {count}</p>
-      <button onClick={() => setCount(count + 1)}>Increment</button>
+      <h1>exp : {exp}</h1>
+      <button onClick={() => setExp(exp + 1)}>Feed</button>
     </div>
   );
-}
+};
+
+export default Pokemon;
 ```
-위 예제에서 useState는 count 상태와 setCount 함수를 반환한다. 버튼을 클릭하면 count가 증가한다.
+
+# useEffect hook
+: 컴포넌트가 렌더링된 후에 실행될 사이드 이펙트를 관리하는 hook.
+
+의존성 배열에 넣어주는 값에 따라 실행이 달라진다.
+- 빈 배열([]) : 컴포넌트가 처음 마운트될 때만 실행되며, 컴포넌트가 업데이트되거나 다시 렌더링될 때는 실행되지 않는다. data fetch, 타이머 설정 등에 주로 사용된다.
+- [dependencies] : 의존성 배열에 담은 변수가 변경될 때마다 실행된다. state 갱신 함수나 변하지 않는 참조를 의존성 배열에 넣으면 불필요한 호출이 생길 수 있으므로 피하는 게 좋다.
+- 생략할 경우 : 컴포넌트 마운트 시점과 매 렌더링 후에 실행됨. 즉 state가 변하거나 props가 변하면 항상 실행된다.
+
+```js
+const Pokemon = () => {
+  const [exp, setExp] = useState(0);
+
+  // 컴포넌트 마운트 이후 1초에 1씩 증가
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setExp(prevExp => prevExp + 1);
+    }, 1000);
+    return () => clearInterval(interval);    // 컴포넌트 언마운트 시 초기화
+  }, []);    // 의존성 배열이 []이므로 처음 마운트 시에만 실행됨
+
+  return <h1>exp : {exp}</h1>;
+};
+```
 
 ## 컴포넌트 간 통신
 
@@ -294,7 +301,7 @@ Provider의 value에 값을 직접 넣지 말고 state로 관리하는 값을 �
    ```
 
 ### Redux
-- Redux: 전역 상태 관리 라이브러리. 상태를 하나의 중앙 저장소에서 관리하고, 액션을 통해 상태를 변경한다.
+: 전역 상태 관리 라이브러리. 상태를 하나의 중앙 저장소에서 관리하고, 액션을 통해 상태를 변경한다.
 
 ```js
 // store.js
