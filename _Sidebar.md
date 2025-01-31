@@ -28,3 +28,4 @@
 16. [type casting](/pjy0121/Wiki/wiki/cpp-type-casting)
 17. [전처리기](pjy0121/Wiki/wiki/cpp-전처리기)
 18. [STL](pjy0121/Wiki/wiki/cpp-STL)
+19. [Assertion](pjy0121/Wiki/wiki/cpp-assertion)
