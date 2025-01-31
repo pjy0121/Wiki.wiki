@@ -27,5 +27,5 @@
 15. [smart pointer](/pjy0121/Wiki/wiki/cpp-smart-pointer)
 16. [type casting](/pjy0121/Wiki/wiki/cpp-type-casting)
 17. [전처리기](pjy0121/Wiki/wiki/cpp-전처리기)
-18. [STL](pjy0121/Wiki/wiki/cpp-STL)
+18. [STL](pjy0121/Wiki/wiki/cpp-stl)
 19. [Assertion](pjy0121/Wiki/wiki/cpp-assertion)
