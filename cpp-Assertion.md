@@ -72,8 +72,8 @@ void swap(T& a, T& b) noexcept
 }
 ```
 
-참고) 
-**noexcept 연산자**
+참고)<br>
+**noexcept 연산자**<br>
 : 특정 함수 내에서 exception이 발생하지 않는다는 것을 알려주는 역할을 함
 
 - noexcept의 장점
