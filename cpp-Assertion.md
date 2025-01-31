@@ -1,8 +1,6 @@
 * [Assertion](#assertion)
    * [assert 매크로](#assert-매크로)
    * [static_assert 키워드](#static_assert-키워드)
-* [참고](#참고)
-   * [noexcept 연산자)(#noexcept-연산자)
 
 * ⭕ Issues
    * [assert vs static_assert](#-assert-vs-static_assert)
