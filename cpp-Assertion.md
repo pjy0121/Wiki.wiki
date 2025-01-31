@@ -1,6 +1,8 @@
 * [Assertion](#assertion)
    * [assert 매크로](#assert-매크로)
    * [static_assert 키워드](#static_assert-키워드)
+* [참고](#참고)
+   * [noexcept 연산자)(#noexcept-연산자)
 
 * ⭕ Issues
    * [assert vs static_assert](#-assert-vs-static_assert)
@@ -72,7 +74,8 @@ void swap(T& a, T& b) noexcept
 }
 ```
 
-참고) noexcept 연산자
+참고) 
+### noexcept 연산자
 : 특정 함수 내에서 exception이 발생하지 않는다는 것을 알려주는 역할을 함
 
 - noexcept의 장점
