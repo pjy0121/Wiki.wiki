@@ -115,6 +115,7 @@ int main() {
 - 일부 디자인 패턴 구현
 - 외부에서 객체를 받아오는 경우
 
+예시)
 ```cpp
 #include <iostream>
 using namespace std;
