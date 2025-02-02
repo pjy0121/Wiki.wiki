@@ -8,6 +8,132 @@ C-style 형 변환으로는 기본적으로 const 객체에 대한 변경이 가
 C-style 형 변환은 타입 검사 없이 단순히 강제로 변환을 시도하기 때문에, 연관 없는 타입 간 변환이 발생하면 런타임 에러나 메모리 접근 오류로 쉽게 이어질 수 있음
 - C 스타일 캐스트는 단순히 메모리 상의 비트만 복사하는 방식(reinterpret_cast와 유사)으로 동작할 수 있어, 상속 관계에서 안전한 변환이 필요한 경우 static_cast나 dynamic_cast를 사용하지 않고 C 스타일 캐스트를 사용하면 잘못된 객체의 메서드를 호출하는 등 undefined behavior로 이어질 수 있음
 
+1. static_cast
+- 기본 자료형 간의 변환 (예: double → int)
+- 열거형(enum)과 정수형 간의 변환
+- 상속 관계에서 업캐스팅(부모 클래스 ← 자식 클래스)이나(단, 다운캐스팅은 위험하므로 주의) 제한된 경우의 변환
+- void 포인터를 구체적인 타입 포인터로 변환
+
+예시)
+```cpp
+#include <iostream>
+using namespace std;
+
+enum E_VAL { A = 11, B, C };
+
+int main() {
+    // 열거형에서 정수형으로 변환
+    E_VAL e = A;
+    int a = static_cast<int>(e);
+    cout << "static_cast<int>(enum): " << a << endl;
+
+    // 기본 자료형 간의 변환: double -> int
+    double d = 3.14;
+    int i = static_cast<int>(d); // 소수점 이하 버림
+    cout << "static_cast<int>(double): " << i << endl;
+
+    return 0;
+}
+```
+static_cast는 문맥에 맞는 변환만 허용하며, 잘못된 형변환을 컴파일 단계에서 걸러줍니다[1](https://blockdmask.tistory.com/236).
+
+### dynamic_cast
+- 상속 구조에서 다운캐스팅(부모 클래스 → 자식 클래스)을 안전하게 수행
+- 런타임에 실제 객체 타입을 확인하여 올바르지 않은 변환인 경우 nullptr(포인터 변환)나 std::bad_cast 예외(참조 변환)를 발생시킵니다
+- 반드시 클래스에 하나 이상의 가상 함수가 있어야 합니다
+
+예시)
+```cpp
+#include <iostream>
+using namespace std;
+
+class Base {
+public:
+    virtual ~Base() {}
+};
+
+class Derived : public Base {
+public:
+    void specificFunction() {
+        cout << "Derived의 함수 호출" << endl;
+    }
+};
+
+int main() {
+    Base* basePtr = new Derived;
+    // 안전한 다운캐스팅: 런타임 타입 체크 수행
+    Derived* derivedPtr = dynamic_cast<Derived*>(basePtr);
+    if (derivedPtr)
+        derivedPtr->specificFunction();
+    else
+        cout << "다운캐스팅 실패" << endl;
+
+    // 잘못된 다운캐스팅 예시
+    Base* baseOnly = new Base;
+    Derived* wrongCast = dynamic_cast<Derived*>(baseOnly);
+    if (wrongCast == nullptr)
+        cout << "잘못된 캐스팅: nullptr 반환" << endl;
+
+    delete basePtr;
+    delete baseOnly;
+    return 0;
+}
+```
+dynamic_cast는 부모 타입이 실제 자식 객체를 가리키고 있는지 확인하여 안전하지 않은 다운캐스팅을 방지하는 데 유용
+
+3. reinterpret_cast
+- 모든 형 변환 연산자 중 가장 쎈놈
+- 서로 관련 없는 포인터 타입 간의 변환, 포인터와 정수형 사이의 변환
+- 포인터가 아닌 서로 다른 자료형끼리는 불가
+- 메모리의 비트 단위 재해석을 수행하여, 타입 체계를 무시한 변환을 허용
+
+예시)
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int num = 65;
+    // int 포인터를 char 포인터로 변환 (주소값 재해석)
+    int* intPtr = &num;
+    char* charPtr = reinterpret_cast<char*>(intPtr);
+    cout << "reinterpret_cast로 변환된 값: " << static_cast<int>(*charPtr) << endl;
+
+    // 정수형 값을 포인터로 변환하는 것은 매우 위험함
+    uintptr_t addr = 0x1234;
+    int* dangerousPtr = reinterpret_cast<int*>(addr);
+    // dangerousPtr를 역참조하면 정의되지 않은 동작이 발생할 수 있음.
+    return 0;
+}
+```
+reinterpret_cast는 타입 안전성을 무시하고 단순히 비트 패턴을 재해석하므로, 결과가 플랫폼이나 상황에 따라 달라질 수 있으며 주의해서 사용해야 함
+
+### 4. const_cast
+- 포인터나 참조에서 const(또는 volatile) 속성을 제거하거나 추가
+- 원본 데이터의 상수성은 변경되지 않으므로, 이미 const로 선언된 객체의 값을 변경하려 하면 정의되지 않은 동작을 초래할 수 있음
+
+예시)
+```cpp
+#include <iostream>
+using namespace std;
+
+void printAndModify(const int* ptr) {
+    cout << "원래 값: " << *ptr << endl;
+    // const_cast로 상수성을 제거하여 수정 (단, 실제 객체가 non-const일 때만 안전)
+    int* modifiablePtr = const_cast<int*>(ptr);
+    *modifiablePtr = 100;
+    cout << "수정된 값: " << *ptr << endl;
+}
+
+int main() {
+    int value = 42;
+    printAndModify(&value);
+
+    // 만약 원래 const로 선언된 객체라면, const_cast로 상수성을 제거한 후 수정하면 정의되지 않은 동작 발생!
+    return 0;
+}
+```
+
 static_cast : 실제 객체가 해당 타입이 아니더라도 항상 성공하므로 위험
 compile-time에 처리하기 때문에 overhead가 없음. 해당 객체가 확실하다면 static을 쓰는 것이 바람직함
 dynamic_cast : 실제 객체가 해당 타입일 때만 성공. 아니면 0(nullptr) 반환
@@ -15,7 +141,7 @@ dynamic_cast : 실제 객체가 해당 타입일 때만 성공. 아니면 0(null
 => 사용을 위해서는 가상함수가 하나 이상 있어야 함(type 조사 시 가상함수 테이블을 쓰기 때문)
 => 가상함수 테이블에 자식의 type에 대한 정보를 넣어 놓음
 
-- 참고 예제
+예시)
 ```cpp
 #include <iostream>
 
