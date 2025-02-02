@@ -62,13 +62,15 @@ int main() {
 
 constexpr 함수와 template 함수에서는 함수의 매개변수 제약 가능
 ```cpp
-constexpr int factorial(int n) {
+template<int n>
+constexpr int factorial() {
     static_assert(n >= 0, "Factorial is only defined for non-negative integers");
     
-    if (n == 0 || n == 1) {
+    if constexpr (n == 0 || n == 1) {
         return 1;
+    } else {
+        return n * factorial<n - 1>();
     }
-    return n * factorial(n - 1);
 }
 
 template<class T>
