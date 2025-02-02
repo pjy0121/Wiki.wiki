@@ -98,7 +98,7 @@ public:
 
 int main() {
     Animal* a = new Bird;
-    Derived* owl = dynamic_cast<Derived*>(a);
+    Bird* owl = dynamic_cast<Bird*>(a);
     if (owl)
         owl->fly();
     else
