@@ -8,6 +8,36 @@
 - 인라인 함수의 동작 방식<br>
 : 함수 호출을 코드 삽입으로 대체해 다른 주소로 점프했다가 올 필요가 없고 함수 호출 과정에서 스택 프레임 생성/해제 오버헤드가 감소하여 실행이 매우 빠르다.<br>
 
+ex)
+```cpp
+inline int add(int a, int b) { 
+    return a + b;
+}
+
+int main() { 
+    return add(3, 5);
+}
+```
+
+   1) inline화가 되지 않았을 경우
+   ```cpp
+   add:
+       lea eax, [rdi+rsi]
+       ret
+   main:
+       mov edi, 3
+       mov esi, 5
+       call add
+       ret
+   ```
+
+   2) inline화 되었을 경우
+   ```cpp
+   main:
+       mov eax, 8  ; 직접 값 치환
+       ret
+   ```
+
 #### 2. 인라인 함수의 장단점
 - 장점<br>
 : 일반 함수 호출보다 빠르다. 또, 매크로는 매개변수나 반환형(type)을 결정할 수가 없어 괄호로 도배를 해줘야 하는 데 반해 일반 함수와 똑같이 쓰면 되므로 논리적 오류에 대해 더 안정적이고 작성이 쉽다.
