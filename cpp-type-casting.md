@@ -195,3 +195,72 @@ void NewYear(Dog* p)
 	p->color = 10;
 }
 ```
+
+오리지널 버전
+```cpp
+class Animal {
+public:
+    virtual void makeSound() { std::cout << "Some generic animal sound\n"; }
+};
+
+class Dog : public Animal {
+public:
+    void makeSound() override { std::cout << "Woof!\n"; }
+    void wagTail() { std::cout << "Dog is wagging its tail\n"; }
+};
+
+class Cat : public Animal {
+public:
+    void makeSound() override { std::cout << "Meow!\n"; }
+    void purr() { std::cout << "Cat is purring\n"; }
+};
+
+void petAnimal(Animal* animal) {
+    animal->makeSound();
+    
+    // 나쁜 예: 타입 체크 및 다운캐스팅
+    if (Dog* dog = dynamic_cast<Dog*>(animal)) {
+        dog->wagTail();
+    } else if (Cat* cat = dynamic_cast<Cat*>(animal)) {
+        cat->purr();
+    }
+}
+```
+
+이 예시의 문제점:
+dynamic_cast를 사용한 타입 체크는 런타임 비용이 높습니다.
+새로운 동물 클래스가 추가될 때마다 petAnimal 함수를 수정해야 합니다.
+객체의 구체적인 타입에 의존하여 동작이 결정되므로, 다형성의 이점을 활용하지 못합니다.
+
+개선된 버전
+```cpp
+class Animal {
+public:
+    virtual void makeSound() = 0;
+    virtual void performSpecialAction() = 0;
+    virtual ~Animal() = default;
+};
+
+class Dog : public Animal {
+public:
+    void makeSound() override { std::cout << "Woof!\n"; }
+    void performSpecialAction() override { std::cout << "Dog is wagging its tail\n"; }
+};
+
+class Cat : public Animal {
+public:
+    void makeSound() override { std::cout << "Meow!\n"; }
+    void performSpecialAction() override { std::cout << "Cat is purring\n"; }
+};
+
+void petAnimal(Animal* animal) {
+    animal->makeSound();
+    animal->performSpecialAction();
+}
+```
+
+다형성을 활용하여 타입 체크나 다운캐스팅 없이 동작합니다.
+새로운 동물 클래스를 추가해도 petAnimal 함수를 수정할 필요가 없습니다.
+코드가 더 간결하고 이해하기 쉬워졌습니다.
+각 동물 클래스는 자신의 특별한 행동을 스스로 정의합니다.
+
