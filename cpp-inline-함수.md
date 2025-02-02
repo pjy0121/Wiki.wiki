@@ -19,7 +19,7 @@ int main() {
 }
 ```
 
-   1) inline화가 되지 않았을 경우
+   (1) inline화가 되지 않았을 경우
    ```asm
    add:
        lea eax, [rdi+rsi]
@@ -31,7 +31,7 @@ int main() {
        ret
    ```
 
-   2) inline화 되었을 경우
+   (2) inline화 되었을 경우
    ```asm
    main:
        mov eax, 8  ; 직접 값 치환
