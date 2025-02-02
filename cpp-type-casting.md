@@ -63,11 +63,11 @@ int main() {
     Animal* b = new Bird();
 
     // 안전한 다운캐스팅
-    Bird* owl = static_cast<Bird*>(a);
+    Bird* owl = static_cast<Bird*>(b);
     owl->fly();    // [출력] Bird::fly()
 
     // 위험한 다운캐스팅
-    Bird* crow = static_cast<Bird*>(b);
+    Bird* crow = static_cast<Bird*>(a);
     crow->fly();    // undefined behavior
 
     delete a;
