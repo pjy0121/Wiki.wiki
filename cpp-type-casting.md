@@ -240,11 +240,11 @@ public:
 
 int main() {
     const Animal tiger;
-    Animal* nonConstTiger = const_cast<Animal*>(&const);
-    cout << nonConstTiger->getValue() << endl;    // [출력] 0
+    Animal* nonConstTiger = const_cast<Animal*>(&tiger);
+    cout << nonConstTiger->getAge() << endl;    // [출력] 0
 
-    nonConstTiger->setValue(42);    // const로 선언된 객체에 대한 수정 => undefined behavior
-    cout << nonConstTiger->getValue() << endl;
+    nonConstTiger->setAge(42);    // const로 선언된 객체에 대한 수정 => undefined behavior
+    cout << nonConstTiger->getAge() << endl;
 
     return 0;
 }
