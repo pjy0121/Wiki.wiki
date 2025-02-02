@@ -1,4 +1,4 @@
-* [Type Casting]
+* Type Casting
    * [static_cast](#static_cast)
    * [dynamic_cast](#dynamic_cast)
    * [reinterpret_cast](#reinterpret_cast)
