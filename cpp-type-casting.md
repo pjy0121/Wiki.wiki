@@ -8,7 +8,6 @@
    * [C-style 형변환 vs C++ style 형변환](#-c-style-형변환-vs-c-style-형변환)
 
 ## Type Casting
-: 객체의 자료형을 변환하는 것
 
 ### ⭕ C-style 형변환 vs C++ style 형변환
 단순히 괄호를 사용하는 C에서와 다르게 C++에서의 형변환은 연산자를 통해 어떤 목적의 변환인지를 명확하게 드러냄<br>
