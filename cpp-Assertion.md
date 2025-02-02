@@ -31,16 +31,8 @@ assert와 달리 에러 메시지를 지정할 수 있음
 주요 예시)
 ```cpp
 constexpr int MaxStructSize = 64;
-enum class PokemonType {
-    Fire,
-    Water,
-    Grass,
-    Electric
-};
-
-class Pokemon {
-    int level;
-    PokemonType type;
+class Animal {
+    int age;
 };
 static_assert(sizeof(Pokemon) <= MaxStructSize, "Struct size must be smaller than 64B");    // 구조체나 객체의 크기 검증
 static_assert(sizeof(void*) == 8, "64-bit platform required");    // 실행 플랫폼 검증
