@@ -1,6 +1,8 @@
-* [Assertion](#assertion)
-   * [assert 매크로](#assert-매크로)
-   * [static_assert 키워드](#static_assert-키워드)
+* [Type Casting]
+   * [static_cast](#static_cast)
+   * [dynamic_cast](#dynamic_cast)
+   * [reinterpret_cast](#reinterpret_cast)
+   * [const_cast](#const_cast)
 
 * ⭕ Issues
    * [C-style 형변환 vs C++ style 형변환](#-c-style-형변환-vs-c-style-형변환)
