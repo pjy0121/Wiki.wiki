@@ -2,14 +2,15 @@
 따라서 소스코드의 가독성이 향상되고 코드 리뷰에 용이함.
 
 C-style 형 변환에서는 다음과 같은 의도하지 않았거나 위험한 형 변환이 가능함
-- 상수성(const) 제거
+- 상수성(const) 제거<br>
 C-style 형변환으로는 기본적으로 const 객체에 대한 형변환이 가능하기 때문에 객체의 무결성이 붕괴될 위험이 있음
-- 상속 관계가 아닌 타입 간 포인터 변환
-C-style 형변환은 타입 검사 없이 단순히 강제로 변환을 시도하기 때문에, 연관 없는 타입 간 변환이 발생하면 런타임 에러나 메모리 접근 오류로 이어질 수 있음
-- C-style 형변환은 단순히 메모리 상의 비트만 복사하는 방식(reinterpret_cast와 유사)으로 동작할 수 있어, 상속 관계에서 안전한 변환이 필요한 경우 static_cast나 dynamic_cast를 사용하지 않고 c-style 형변환을 사용하면 잘못된 객체의 메서드를 호출하는 등 undefined behavior로 이어질 수 있음
+- 상속 관계가 아닌 타입 간 포인터 변환<br>
+C-style 형변환은 타입 검사 없이 강제로 변환을 시도하기 때문에, 연관 없는 타입 간 변환이 발생하면 런타임 에러나 메모리 접근 오류로 이어질 수 있음
+- C-style 형변환은 단순히 메모리 상의 비트만 복사하는 방식(reinterpret_cast와 유사)으로 동작하여 상속 관계에서 잘못된 객체의 메서드를 호출하는 등 undefined behavior로 이어질 수 있음
 
 ### static_cast
 : 잘못된 형변환을 컴파일 단계에서 걸러줌
+- 실제 객체가 해당 타입이 아니더라도 항상 성공하므로 위험하지만 해당 타입이 확실하다면 static을 쓰는 것이 바람직함
 - 기본 자료형 간 변환, 열거형(enum)과 정수형 간 변환
 - 상속 관계에서 주로 업캐스팅(derived -> base)에 사용
 - void 포인터를 구체적인 타입 포인터로 변환
@@ -55,7 +56,7 @@ int main() {
 
     // 위험한 다운캐스팅
     Bird* crow = static_cast<Bird*>(b);
-    crow->fly();    // 크래시 또는 예기치 않은 결과 발생 가능
+    crow->fly();    // undefined behavior
 
     delete a;
     delete b;
@@ -66,7 +67,7 @@ int main() {
 ### dynamic_cast
 : 런타임에 실제 객체 타입을 확인하여 올바르지 않은 변환인 경우 nullptr(포인터 변환)를 반환하거나 std::bad_cast 예외(참조 변환)를 발생시킴
 - 상속 관계에서 다운캐스팅(base -> derived)을 안전하게 수행
-- base 클래스에 하나 이상의 가상 함수가 있어야 함 (없으면 컴파일 에러)
+- base 클래스에 하나 이상의 가상 함수가 있어야 함. 없으면 컴파일 에러 (type 조사 시 가상함수 테이블을 쓰기 때문)
 
 예시)
 ```cpp
@@ -107,7 +108,7 @@ int main() {
 using namespace std;
 
 int main() {
-    // 포인터 간 변환(주소값 재해석)    
+    // 포인터 간 변환(주소값 재해석)
     int num = 65;
     int* intPtr = &num;
     char* charPtr = reinterpret_cast<char*>(intPtr);
@@ -123,36 +124,58 @@ int main() {
 
 ### const_cast
 - 포인터나 참조에서 const(또는 volatile) 속성을 제거하거나 추가
-- 원본 데이터의 상수성은 변경되지 않으므로, 이미 const로 선언된 객체의 값을 변경하려 하면 정의되지 않은 동작을 초래할 수 있음
+- 함수가 수정 가능한 포인터를 요구하지만 호출 시점에 const 객체만 가지고 있을 때 사용
+- 컴파일 타임에 처리되므로 런타임 오버헤드가 발생하지 않음
+- 원본 데이터의 상수성은 변경되지 않으므로 이미 const로 선언된 객체의 값을 변경하려 하면 undefined behavior로 이어질 수 있음
 
-예시)
+예시 1)
 ```cpp
 #include <iostream>
 using namespace std;
 
-void printAndModify(const int* ptr) {
-    cout << "원래 값: " << *ptr << endl;
-    // const_cast로 상수성을 제거하여 수정 (단, 실제 객체가 non-const일 때만 안전)
-    int* modifiablePtr = const_cast<int*>(ptr);
-    *modifiablePtr = 100;
-    cout << "수정된 값: " << *ptr << endl;
+void modifyValue(const int* ptr, int value) {
+    cout << "before : " << *ptr << endl;
+
+    // 상수성을 제거하여 수정
+    int* nonConstPtr = const_cast<int*>(ptr);
+    *nonConstPtr = value;
+    cout << "after : " << *ptr << endl;
 }
 
 int main() {
-    int value = 42;
-    printAndModify(&value);
+    int a = 1;
+    modifyValue(&a, 100);
 
-    // 만약 원래 const로 선언된 객체라면, const_cast로 상수성을 제거한 후 수정하면 정의되지 않은 동작 발생!
+    const int b = 2;
+    modifyValue(&b, 200);    // const로 선언된 객체에 대한 수정 => undefined behavior
+
     return 0;
 }
 ```
 
-static_cast : 실제 객체가 해당 타입이 아니더라도 항상 성공하므로 위험
-compile-time에 처리하기 때문에 overhead가 없음. 해당 객체가 확실하다면 static을 쓰는 것이 바람직함
-dynamic_cast : 실제 객체가 해당 타입일 때만 성공. 아니면 0(nullptr) 반환
-=> run-time에 처리하므로 overhead 큼
-=> 사용을 위해서는 가상함수가 하나 이상 있어야 함(type 조사 시 가상함수 테이블을 쓰기 때문)
-=> 가상함수 테이블에 자식의 type에 대한 정보를 넣어 놓음
+예시 2)
+```cpp
+#include <iostream>
+using namespace std;
+
+class Animal {
+public:
+    int age = 0;
+    void setAge(int _age) { age = _age; }
+    int getAge() const { return age; }
+};
+
+int main() {
+    const Animal tiger;
+    Animal* nonConstTiger = const_cast<Animal*>(&const);
+    cout << nonConstTiger->getValue() << endl;    // [출력] 0
+
+    nonConstTiger->setValue(42);    // const로 선언된 객체에 대한 수정 => undefined behavior
+    cout << nonConstTiger->getValue() << endl;
+
+    return 0;
+}
+```
 
 예시)
 ```cpp
