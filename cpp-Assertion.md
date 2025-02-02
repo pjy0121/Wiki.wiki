@@ -11,6 +11,8 @@
 
 ### assert 매크로
 ```cpp
+#include <cassert>
+
 assert(expression);
 ```
 런타임에 평가 가능한 모든 표현식을 사용할 수 있음(컴파일 타임에 평가할 수 있는 표현식을 assert에 넣어도 컴파일러가 static_assert를 하지 않음).
@@ -18,8 +20,16 @@ debug 모드에서만 동작하며 release 모드에는 비활성화 됨. 런타
 
 예시)
 ```cpp
-int n = 3;
-assert(n != NULL);
+#include <iostream>
+#include <cassert>
+using namespace std;
+
+int main() {
+    int n = 3;
+    assert(n != NULL);
+
+    return 0;
+}
 ```
 
 ### static_assert 키워드
@@ -33,22 +43,31 @@ assert와 달리 에러 메시지를 지정할 수 있음
 
 주요 예시)
 ```cpp
+#include <iostream>
+#include <cassert>
+using namespace std;
+
 constexpr int MaxStructSize = 64;
 class Animal {
     int age;
 };
-static_assert(sizeof(Pokemon) <= MaxStructSize, "Struct size must be smaller than 64B");    // 구조체나 객체의 크기 검증
-static_assert(sizeof(void*) == 8, "64-bit platform required");    // 실행 플랫폼 검증
+
+int main() {
+    static_assert(sizeof(Animal) <= MaxStructSize, "Struct size must be smaller than 64B");    // 구조체나 객체의 크기 검증
+    static_assert(sizeof(void*) == 8, "64-bit platform required");    // 실행 플랫폼 검증
+
+    return 0;
+}
 ```
 
 constexpr 함수와 template 함수에서는 함수의 매개변수 제약 가능
 ```cpp
-constexpr void f(std::size_t n) {
+constexpr void constexprFunc(std::size_t n) {
     static_assert(n == 42, "n must be 42");
 }
 
 template<typename T>
-void process_integer(T value) {
+void templateFunc(T value) {
     static_assert(std::is_integral_v<T>, "T must be an integer type");
     // ...
 }
