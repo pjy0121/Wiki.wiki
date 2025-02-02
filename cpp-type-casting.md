@@ -21,9 +21,9 @@ C-style 형변환은 타입 검사 없이 강제로 변환을 시도하기 때�
 using namespace std;
 
 int main() {
-    double* doublePtr = new double(10.1234);
+    double* doublePtr = new double(1.2345);
     int integer = static_cast<int>(*doublePtr);        // OK
-    cout << integer << endl;                           // [출력] 10
+    cout << integer << endl;                           // [출력] 1
     int* integerPtr = static_cast<int*>(doublePtr);    // 컴파일 에러
 
     delete doublePtr;
