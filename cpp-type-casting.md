@@ -261,3 +261,6 @@ const int* xp = const_cast<const int*>(&x);    // 읽기전용 포인터
 int y = 40;
 volatile int* yp = const_cast<volatile int*>(&y);
 ```
+
+참고)
+https://hwan-shell.tistory.com/211
