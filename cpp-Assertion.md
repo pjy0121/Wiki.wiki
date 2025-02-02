@@ -2,9 +2,6 @@
    * [assert 매크로](#assert-매크로)
    * [static_assert 키워드](#static_assert-키워드)
 
-* ⭕ Issues
-   * [assert vs static_assert](#-assert-vs-static_assert)
-
 ## Assertion
 : 프로그래머의 실수를 방지하기 위해 특정 시점에 특정 조건을 만족해야 한다고 가정하는 것. 조건을 만족하지 않을 경우 프로그램이 중단됨.<br>
 보통 프로그램 로직 상 일어나서는 안 되는 조건을 걸어 놓고, assertion이 발생하면 디버깅하는 용도로 사용함
@@ -103,7 +100,3 @@ void swap(T& a, T& b) noexcept
   - swap 함수
   - 소멸자 (기본적으로 noexcept)
   - 예외를 절대 던지지 않는 함수
-
-
-### ⭕ assert vs static_assert
-
