@@ -177,6 +177,17 @@ int main() {
 }
 ```
 
+예시 3)
+```cpp
+// const 추가
+int x = 20;
+const int* xp = const_cast<const int*>(&x);    // 읽기전용 포인터
+
+// volatile 추가
+int y = 40;
+volatile int* yp = const_cast<volatile int*>(&y);
+```
+
 예시)
 ```cpp
 #include <iostream>
