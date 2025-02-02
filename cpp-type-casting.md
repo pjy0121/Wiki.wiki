@@ -41,7 +41,7 @@ public:
     virtual ~Animal() {}
 };
 
-class Bird : public Base {
+class Bird : public Animal {
 public:
     void fly() { cout << "Bird::fly()\n"; }
 };
@@ -79,7 +79,7 @@ public:
     virtual ~Animal() {}
 };
 
-class Bird : public Base {
+class Bird : public Animal {
 public:
     void fly() { cout << "Bird::fly()\n"; }
 };
@@ -94,6 +94,99 @@ int main() {
 
     delete a;
     return 0;
+}
+```
+
+예시)
+```cpp
+#include <iostream>
+
+// upcasting3-1.cpp
+class Animal
+{
+public:
+	virtual ~Animal() {}
+	int age;
+};
+class Cat : public Animal
+{
+};
+class Dog : public Animal
+{
+public:
+	int color;
+};
+
+void NewYear(Animal* p)
+{
+	++(p->age);
+
+	/* 이 방식은 나쁜 Design임 => 웬만하면 dynamic_cast는 쓰지 마라!!
+	Dog* pDog = dynamic_cast<Dog*>(p);
+	std::cout << pDog << std::endl;
+
+	if (pDog != nullptr)
+		pDog->color = 10;
+	*/
+}
+
+void NewYear(Dog* p)
+{
+	NewYear(static_cast<Animal*>(p));	// NewYear(p) 라고 해버리면 이 함수에 대한 재귀호출이 됨. casting 필요
+	p->color = 10;
+}
+```
+
+일반적으로 dynamic_cast를 피하는 방향으로 설계하는 것이 좋음. dynamic_cast의 사용은 종종 설계상의 문제를 나타내는 신호가 될 수 있음.<br>
+하지만 여전히 안전한 타입 변환이 필요한 경우에는 사용 고려
+- 복잡한 다중 상속 구조인 경우
+- 일부 디자인 패턴 구현
+- 외부에서 객체를 받아오는 경우
+
+```cpp
+#include <iostream>
+using namespace std;
+
+class Animal {
+public:
+    virtual void cry() { std::cout << "cry!\n"; }
+};
+
+class Bird : public Animal {
+public:
+    void cry() override { std::cout << "kkakaka!\n"; }
+    void fly() { cout << "fly!"; }
+};
+
+class Fish : public Animal {
+public:
+    void cry() override { std::cout << "fifi!\n"; }
+    void swim() { cout << "swim!\n"; }
+};
+
+void run(Animal* animal) {
+    animal->cry();
+
+    if (Bird* bird = dynamic_cast<Bird*>(animal))
+        bird->fly();
+    else if (Fish* fish = dynamic_cast<Fish*>(animal))
+        fish->swim();
+}
+```
+
+위 예시의 문제점
+- 런타임 오버헤드가 큼
+- 새로운 동물 클래스가 추가될 때마다 함수 수정 필요
+
+개선된 예시)
+```cpp
+void run(Animal* animal) {
+    animal->cry();
+}
+
+void run(Bird* bird) {
+    bird->cry();
+    run(static_cast<Animal*>(bird));    // run(bird)를 하면 재귀 함수가 되어버리므로 형변환 필요
 }
 ```
 
@@ -187,126 +280,3 @@ const int* xp = const_cast<const int*>(&x);    // 읽기전용 포인터
 int y = 40;
 volatile int* yp = const_cast<volatile int*>(&y);
 ```
-
-예시)
-```cpp
-#include <iostream>
-
-// upcasting3-1.cpp
-class Animal
-{
-public:
-	virtual ~Animal() {}
-	int age;
-};
-class Cat : public Animal
-{
-};
-class Dog : public Animal
-{
-public:
-	int color;
-};
-
-void NewYear(Animal* p)
-{
-	++(p->age);
-
-	/* 이 방식은 나쁜 Design임 => 웬만하면 dynamic_cast는 쓰지 마라!!
-	Dog* pDog = dynamic_cast<Dog*>(p);
-	std::cout << pDog << std::endl;
-
-	if (pDog != nullptr)
-		pDog->color = 10;
-	*/
-}
-
-void NewYear(Dog* p)
-{
-	NewYear(static_cast<Animal*>(p));	// NewYear(p) 라고 해버리면 이 함수에 대한 재귀호출이 됨. casting 필요
-	p->color = 10;
-}
-```
-
-오리지널 버전
-```cpp
-class Animal {
-public:
-    virtual void makeSound() { std::cout << "Some generic animal sound\n"; }
-};
-
-class Dog : public Animal {
-public:
-    void makeSound() override { std::cout << "Woof!\n"; }
-    void wagTail() { std::cout << "Dog is wagging its tail\n"; }
-};
-
-class Cat : public Animal {
-public:
-    void makeSound() override { std::cout << "Meow!\n"; }
-    void purr() { std::cout << "Cat is purring\n"; }
-};
-
-void petAnimal(Animal* animal) {
-    animal->makeSound();
-    
-    // 나쁜 예: 타입 체크 및 다운캐스팅
-    if (Dog* dog = dynamic_cast<Dog*>(animal)) {
-        dog->wagTail();
-    } else if (Cat* cat = dynamic_cast<Cat*>(animal)) {
-        cat->purr();
-    }
-}
-```
-
-이 예시의 문제점:
-dynamic_cast를 사용한 타입 체크는 런타임 비용이 높습니다.
-새로운 동물 클래스가 추가될 때마다 petAnimal 함수를 수정해야 합니다.
-객체의 구체적인 타입에 의존하여 동작이 결정되므로, 다형성의 이점을 활용하지 못합니다.
-
-개선된 버전
-```cpp
-class Animal {
-public:
-    virtual void makeSound() = 0;
-    virtual void performSpecialAction() = 0;
-    virtual ~Animal() = default;
-};
-
-class Dog : public Animal {
-public:
-    void makeSound() override { std::cout << "Woof!\n"; }
-    void performSpecialAction() override { std::cout << "Dog is wagging its tail\n"; }
-};
-
-class Cat : public Animal {
-public:
-    void makeSound() override { std::cout << "Meow!\n"; }
-    void performSpecialAction() override { std::cout << "Cat is purring\n"; }
-};
-
-void petAnimal(Animal* animal) {
-    animal->makeSound();
-    animal->performSpecialAction();
-}
-```
-
-다형성을 활용하여 타입 체크나 다운캐스팅 없이 동작합니다.
-새로운 동물 클래스를 추가해도 petAnimal 함수를 수정할 필요가 없습니다.
-코드가 더 간결하고 이해하기 쉬워졌습니다.
-각 동물 클래스는 자신의 특별한 행동을 스스로 정의합니다.
-
-
-일반적으로 dynamic_cast를 피하는 방향으로 설계하는 것이 좋습니다. dynamic_cast의 사용은 종종 설계상의 문제를 나타내는 신호가 될 수 있습니다. 
-
-dynamic_cast가 필요할 수 있는 경우
-레거시 코드 통합:
-기존의 레거시 시스템과 통합해야 할 때 dynamic_cast가 필요할 수 있습니다.
-다중 상속:
-복잡한 다중 상속 구조에서 안전한 타입 변환이 필요할 때 사용될 수 있습니다.
-플러그인 시스템:
-런타임에 동적으로 로드되는 플러그인 시스템에서 타입 확인이 필요할 때 사용될 수 있습니다.
-특정 디자인 패턴:
-일부 디자인 패턴(예: 방문자 패턴의 일부 구현)에서는 dynamic_cast가 유용할 수 있습니다.
-결론적으로, dynamic_cast를 피하고 더 나은 객체 지향 설계 원칙을 적용하는 것이 좋습니다. 하지만 완전히 피할 수 없는 상황도 있으므로, 그런 경우에는 신중하게 사용해야 합니다. 항상 더 나은 설계 대안을 먼저 고려하고, dynamic_cast는 마지막 수단으로 사용하는 것이 바람직합니다.
-
