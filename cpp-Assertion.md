@@ -41,7 +41,7 @@ static_assert(constant-expression, error-message);
 static_assert를 통해 정적/동적 바인딩을 구분할 수 있으므로 확인용으로도 사용 가능.<br>
 assert와 달리 에러 메시지를 지정할 수 있음
 
-주요 예시)
+예시)
 ```cpp
 #include <iostream>
 #include <cassert>
