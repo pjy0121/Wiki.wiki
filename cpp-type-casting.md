@@ -3,9 +3,9 @@
    * [static_assert 키워드](#static_assert-키워드)
 
 * ⭕ Issues
-   * [C-style 형변환 vs CPP style 형변환](#-c-style-형변환-vs-cpp-style-형변환)
+   * [C-style 형변환 vs C++ style 형변환](#-c-style-형변환-vs-c++-style-형변환)
 
-### ⭕ C-style 형변환 vs CPP style 형변환
+### ⭕ C-style 형변환 vs C++ style 형변환
 단순히 괄호를 사용하는 C에서와 다르게 C++에서의 형변환은 연산자를 통해 어떤 목적의 변환인지를 명확하게 드러냄<br>
 => 소스코드의 가독성 향상, 코드 리뷰에 용이
 
