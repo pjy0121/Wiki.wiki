@@ -17,6 +17,21 @@ C-style 형 변환은 타입 검사 없이 단순히 강제로 변환을 시도�
 예시)
 ```cpp
 #include <iostream>
+
+int main() {
+    double* doublePtr = new double(10.1234);
+    int integer = static_cast<int>(*doublePtr);        // OK
+    std::cout << integer << std::endl;                 // [출력] 10
+    int* integerPtr = static_cast<int*>(doublePtr);    // 컴파일 에러
+
+    delete doublePtr;
+    return 0;
+}
+```
+
+예시)
+```cpp
+#include <iostream>
 using namespace std;
 
 enum E_VAL { A = 11, B, C };
