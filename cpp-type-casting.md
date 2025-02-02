@@ -109,46 +109,6 @@ int main() {
 }
 ```
 
-예시)
-```cpp
-#include <iostream>
-
-// upcasting3-1.cpp
-class Animal
-{
-public:
-	virtual ~Animal() {}
-	int age;
-};
-class Cat : public Animal
-{
-};
-class Dog : public Animal
-{
-public:
-	int color;
-};
-
-void NewYear(Animal* p)
-{
-	++(p->age);
-
-	/* 이 방식은 나쁜 Design임 => 웬만하면 dynamic_cast는 쓰지 마라!!
-	Dog* pDog = dynamic_cast<Dog*>(p);
-	std::cout << pDog << std::endl;
-
-	if (pDog != nullptr)
-		pDog->color = 10;
-	*/
-}
-
-void NewYear(Dog* p)
-{
-	NewYear(static_cast<Animal*>(p));	// NewYear(p) 라고 해버리면 이 함수에 대한 재귀호출이 됨. casting 필요
-	p->color = 10;
-}
-```
-
 일반적으로 dynamic_cast를 피하는 방향으로 설계하는 것이 좋음. dynamic_cast의 사용은 종종 설계상의 문제를 나타내는 신호가 될 수 있음.<br>
 하지만 여전히 안전한 타입 변환이 필요한 경우에는 사용 고려
 - 복잡한 다중 상속 구조인 경우
@@ -161,6 +121,7 @@ using namespace std;
 
 class Animal {
 public:
+    virtual ~Animal() {}
     virtual void cry() { std::cout << "cry!\n"; }
 };
 
