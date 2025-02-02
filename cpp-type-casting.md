@@ -159,8 +159,13 @@ void run(Animal* animal) {
 }
 
 void run(Bird* bird) {
-    bird->cry();
     run(static_cast<Animal*>(bird));    // run(bird)를 하면 재귀 함수가 되어버리므로 형변환 필요
+    bird->fly();
+}
+
+void run(Fish* fish) {
+    run(static_cast<Animal*>(fish));
+    fish->swim();    // run(fish)를 하면 재귀 함수가 되어버리므로 형변환 필요
 }
 ```
 
