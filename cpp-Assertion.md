@@ -37,7 +37,7 @@ int main() {
 static_assert(constant-expression, error-message);
 ```
 컴파일 타임에 평가 가능한 상수 표현식만 사용 가능하며 위반 시 컴파일 에러가 남.<br>
-성능 저하가 없고 빠르게 문제를 발견할 수 있음.<br>
+런타임 오버헤드가 없고 빠르게 문제를 발견할 수 있음.<br>
 static_assert를 통해 정적/동적 바인딩을 구분할 수 있으므로 확인용으로도 사용 가능.<br>
 assert와 달리 에러 메시지를 지정할 수 있음
 
