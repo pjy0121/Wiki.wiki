@@ -177,14 +177,15 @@ void run(Fish* fish) {
 예시)
 ```cpp
 #include <iostream>
+#include <cstdint>
 using namespace std;
 
 int main() {
     // 포인터 간 변환(주소값 재해석)
-    int num = 65;
+    int num = 256;
     int* intPtr = &num;
     char* charPtr = reinterpret_cast<char*>(intPtr);
-    cout << static_cast<int>(*charPtr) << endl;
+    cout << static_cast<int>(*charPtr) << endl;    // [출력] 0
 
     // 정수값을 포인터로 변환(위험)
     uintptr_t addr = 0x1234;
