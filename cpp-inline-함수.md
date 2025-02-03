@@ -54,19 +54,56 @@ inline 함수는 실행 시간이 짧고 빈번하게 호출되는 함수에 대
 컴파일러의 최적화 메커니즘(함수 크기, 호출 빈도, 캐시 효율 등)에 따라 inline화 되지만 개발자의 도메인 지식이나 설계 요구사항에 따라 inline화되어야 하는 상황이 존재한다. 또한 inline 키워드를 통해 개발자의 의도를 명시할 수 있고, 컴파일러에게 최적화 우선순위에 대한 힌트를 줄 수 있다.
 
 ### C의 inline vs C++의 inline
-보통 함수는 헤더 파일에 선언만 하고 소스 파일에서 정의하는 방식으로 관리되지만, inline 함수는 보통 헤더 파일에서 정의까지 이루어지게 되므로, 이를 포함하는 모든 소스 파일에 해당 정의가 들어가게 됨
-
+보통 함수는 헤더 파일에 선언만 하고 소스 파일에서 정의하는 방식으로 관리되지만, inline 함수는 보통 헤더 파일에서 정의까지 이루어지게 되므로, 이를 포함하는 모든 소스 파일에 해당 정의가 들어가게 됨<br>
 => 컴파일 과정에서는 문제가 없지만 링크 과정에서 함수의 여러 복사본이 생길 수 있음
 
 #### C의 inline
 - C에서는 컴파일러가 inline화하지 않을 경우를 대비해 별도의 실제 호출 가능한 함수 정의를 명시적으로 관리해야 함
 - 함수를 헤더 파일에 정의할 때 static inline 또는 extern inline을 사용해야 함
-- static inline을 사용하는 경우, 이 번역 단위(translation unit : 하나의 소스 파일과 그것에 포함된 헤더 파일을 포함하는 단위) 내에서만 사용하겠다는 의미
+- static inline을 사용하는 경우, 이 번역 단위(translation unit : 하나의 소스 파일과 그것에 포함된 헤더 파일을 포함하는 단위) 내에서만 사용하겠다는 의미<br>
    => 다중 정의에 따른 링크 오류를 피할 수 있으나, inline 확장이 안 될 경우에도 각 번역 단위마다 함수 정의가 존재
 - extern inline을 사용하는 경우, 하나의 번역 단위에서만 정의를 제공하고 다른 번역 단위에서는 참조만 하도록 해야 함
 
 #### C++의 inline
-- C++에서도 동일한 번역 단위에서 중복 정의가 있으면 안 되지만, inline 함수에 대한 특수한 링크 규칙(ODR, One Definition Rule)에 의해 헤더 파일에 정의된 inline 함수는 예외적으로 허용됨
+- C++에서도 동일한 번역 단위에서 중복 정의가 있으면 안 되지만, inline 함수에 대한 특수한 링크 규칙(ODR, One Definition Rule)에 의해 헤더 파일에 정의된 inline 함수는 예외적으로 허용됨<br>
    => 여러 번 정의되어도 링크 단계에서 하나의 정의로 통합 가능
-- template이나 클래스 내부에 정의된 멤버 함수는 암시적으로 inline으로 취급됨
+- template이나 클래스 내부에 정의된 멤버 함수는 암시적으로 inline으로 취급됨<br>
    => 헤더 파일 내에 직접 정의하더라도 여러 곳에서 include 되었을 때 링커 오류가 발생하지 않음
+
+예시 1)<br>
+예를 들어, 아래와 같이 getX()를 호출하는 코드가 있다면,
+```cpp
+#include <iostream>
+using namespace std;
+ 
+class Point {
+private:
+    int x;
+public:
+    // 클래스 내부에 정의하면 자동으로 inline 후보가 됨
+    int getX() const { return x; }
+};
+ 
+int main(void) {
+    Point p;
+    int value = p.getX();
+    cout << value << endl;
+}
+```
+getX() 함수의 본문인 return x; 가 직접 그 위치에 삽입되어 호출 오버헤드가 감소함.
+
+예시 2)<br>
+template 함수는 헤더 파일에 정의되는 경우가 많은데, inline으로 처리하면 여러 번 정의되어도 링크 오류 없이 관리됨.
+```cpp
+template<typename T>
+inline T maxValue(T a, T b) {
+    return (a > b) ? a : b;
+}
+```
+
+또한 maxValue 함수가 inline화되면 실제 호출 시에 조건 연산자 코드가 호출 위치로 삽입되므로 호출 오버헤드가 감소함.<br>
+따라서 아래와 같은 변환이 일어남.
+```cpp
+int m = maxValue(3, 5);     // before
+int m = (3 > 5) ? 3 : 5;    // after
+```
