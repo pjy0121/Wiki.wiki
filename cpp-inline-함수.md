@@ -1,3 +1,13 @@
+* [inline 함수](#inline-함수)
+   * [일반 함수 vs 인라인 함수](#일반-함수-vs-인라인-함수)
+   * [inline 함수의 특성](#inline-함수의-특성)
+   * [C의 inline vs C++의 inline](#c의-inline-vs-c--의-inline)
+   * [const_cast](#const_cast)
+
+* ⭕ Issues
+   * [어떤 함수들이 inline화 될까?](#-어떤-함수들이-inline화-될까-)
+   * [그럼 inline 키워드를 안 쓰면 되는 건가?](#-그럼-inline-키워드를-안-쓰면-되는-건가-)
+
 ## inline 함수
 : 함수 호출 오버헤드를 줄이고 실행 속도를 개선하기 위해 설계된 기능
 
