@@ -41,7 +41,6 @@ assert와 달리 에러 메시지를 지정할 수 있음
 예시)
 ```cpp
 #include <iostream>
-#include <cassert>
 using namespace std;
 
 constexpr int MaxStructSize = 64;
