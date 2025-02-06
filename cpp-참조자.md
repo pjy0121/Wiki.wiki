@@ -30,10 +30,10 @@ using namespace std;
 
 class Pokemon {
 public:
-    std::string name;
+    string name;
     int level;
 
-    Pokemon(std::string _name, int _level) : name(_name), level(_level) {}
+    Pokemon(string _name, int _level) : name(_name), level(_level) {}
 
     void print() {
         cout << name << ", " << level << endl;
@@ -51,7 +51,7 @@ int main() {
     p.print();
 }
 ```
-> 출력
+> [출력]<br>
    Pichu, 1
 
 #### (2) Call by Pointer
@@ -64,15 +64,14 @@ ex)
 void evolve(Pokemon* p) {
     if(p) {    // nullptr 체크 필요
         p->name = "Pikachu";
-        p.level = 2;
+        p->level = 2;
     }
 }
 
-void printMatrix(const Pokemon (*matrix)[2][2]) {
+void printMatrix(Pokemon (*matrix)[2][2]) {    // 내부에서 멤버 함수를 호출하므로 const로 선언 불가
     for (int i = 0; i < 2; i++) {
         for (int j = 0; j < 2; j++)
-            matrix[i][j]->print();
-        cout << endl;
+            (*matrix)[i][j]->print();
     }
 }
 
@@ -87,17 +86,17 @@ int main() {
     
     evolve(&p);
     p.print();
-    printMatrix(matrix);
+    printMatrix(&matrix);
 
     printNumber(&42);    // 리터럴의 주소는 구할 수 없으므로 컴파일 에러
 }
 ```
-> 출력
-   Pikachu, 2
-   Pikachu, 2
-   Pikachu, 2
-   Pikachu, 2
-   Pikachu, 2
+> [출력]<br>
+   Pikachu, 2<br>
+   Pichu, 1<br>
+   Pichu, 1<br>
+   Pichu, 1<br>
+   Pichu, 1
 
 #### (2) Call by Reference
 - 복사가 발생하지 않아 성능이 좋고, 원본 객체를 직접 수정할 수 있다.
@@ -112,11 +111,10 @@ void evolve(Pokemon& p) {
     p.level = 2;
 }
 
-void printMatrix(const Pokemon (&matrix)[2][2]) {
+void printMatrix(Pokemon (&matrix)[2][2]) {    // 내부에서 멤버 함수를 호출하므로 const로 선언 불가
     for (int i = 0; i < 2; i++) {
         for (int j = 0; j < 2; j++)
             matrix[i][j].print();
-        cout << endl;
     }
 }
 
@@ -138,12 +136,12 @@ int main() {
 }
 ```
 
-> 출력
-   Pikachu, 2
-   Pikachu, 2
-   Pikachu, 2
-   Pikachu, 2
-   Pikachu, 2
+> [출력]<br>
+   Pikachu, 2<br>
+   Pichu, 1<br>
+   Pichu, 1<br>
+   Pichu, 1<br>
+   Pichu, 1<br>
    42
 
 #### (4) Return by Value
