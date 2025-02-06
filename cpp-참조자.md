@@ -3,8 +3,14 @@
 이미 있는 객체를 복사해서 사용하는 것이 아니라 이미 있는 객체를 가리키는 또 다른 포인터를 만드는 것이다.<br>
 참조자의 값을 변경하면 원본의 값이 변경되며, 원본의 값을 변경해도 참조자의 값이 변경된다.
 
+
 **1. 참조자 = 변절하지 않는 포인터**<br>
 : 포인터와의 다른 점은 다른 대상을 참조하도록 변경되지 않는다는 것이다.
+참조자는 반드시 유효한 객체를 가리키기 때문에 초기화되지 않은 참조는 만들 수 없다.
+```cpp
+int& ref1 = 3;    // OK
+int& ref2;        // 컴파일 에러
+```
 
 **2.참조자와 성능**<br>
 : 덩치 큰 자료는 참조자(주소)를 전달하는 것이 효율적이다.
@@ -12,15 +18,71 @@
 ### r-value 참조
 [TODO]
 
-### Call by Value
-함수가 객체를 복사하여 전달 받는 것.
+### Call/Return by Value/Pointer/Reference
+#### (1) Call by Value
+- 객체가 함수 내로 전달될 때 복사된다. 따라서 이 때 복사 생성자가 호출되어 비용이 발생한다.
+- 함수 내부에서 해당 객체를 변경하더라도 원본에 영향이 없다.
+
+#### (2) Call by Pointer
+- 복사가 발생하지 않아 성능이 좋고, 원본 객체를 직접 수정할 수 있다.
+- 함수 내에서 원본을 변경할 수 없을 경우 const를 붙여서 넘기는 것이 좋다.
+- nullptr가 전달될 가능성이 있다.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+void printNumber(const int* n) {
+    cout << *n << endl;
+}
+
+void evolve(Pokemon* p) {
+    if(p) {    // nullptr 체크 필요
+        p->name = "Pikachu";
+        p.level = 1;
+    }
+}
+
+int main() {
+    Pokemon pichu("Pichu", 1);
+    evolve(&pichu);     // 객체의 주소를 넘긴다
+
+    printNumber(&42);    // 리터럴의 주소는 구할 수 없으므로 컴파일 에러
+}
+```
+
+#### (2) Call by Reference
+- 복사가 발생하지 않아 성능이 좋고, 원본 객체를 직접 수정할 수 있다.
+- 참조자는 반드시 유효한 객체를 가리키기 때문에 nullptr이 전달될 가능성이 없다.
+- 함수 내에서 원본을 변경할 수 없을 경우 const 참조를 넘기는 것이 좋다.
+- const 참조는 예외적으로 임시 객체를 인자로 넘길 수 있다. 컴파일러가 해당 함수가 인자로 넘긴 임시 객체를 참조하는 동안 임시 객체의 수명을 연장해준다.
+
+ex)
+```cpp
+#include <iostream>
+using namespace std;
+
+void printNumber(const int& n) {
+    cout << n << endl;
+}
+
+void evolve(Pokemon& p) {
+    p.name = "Pikachu";
+    p.level = 1;
+}
+
+int main() {
+    Pokemon pichu("Pichu", 1);
+    evolve(pichu);    // 객체를 그대로 넘긴다
+
+    printNumber(42);    // 임시 객체도 넘길 수 있음 => 해당 함수가 끝날 때까지 이 객체는 유지됨
+}
+```
+
+#### (4) Return by Value
 
 
-
-(1) Return by Value
-
-
-(2) Return by Pointer
+#### (5) Return by Pointer
 ```cpp
 Cell** getMatrix(int rows, int cols) {
     Cell** matrix = new Cell*[rows];
@@ -46,7 +108,7 @@ int main() {
 }
 ```
 
-(3) Return by Reference
+#### (6) Return by Reference
 static 변수의 참조를 반환할 수 있음
 ```cpp
 Cell (&getMatrix())[3][3] {
