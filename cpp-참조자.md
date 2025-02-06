@@ -164,6 +164,8 @@ int main() {
 Caller쪽에서 p1을 생성하고, p1의 참조나 포인터를 넘겨서 이후 처리를 하는 방식으로 설계하는 게 좋다.
 
 #### (5) Return by Pointer
+- 동적할당을 통해 
+예시)
 ```cpp
 Cell** getMatrix(int rows, int cols) {
     Cell** matrix = new Cell*[rows];
@@ -190,43 +192,43 @@ int main() {
 ```
 
 #### (6) Return by Reference
-static 변수의 참조를 반환할 수 있음
+- static 변수의 참조를 반환할 수 있다.
+- 지역 변수의 참조를 반환하면 Dangling Reference(죽은 참조)가 return되고, 이를 사용하면 Undefined Behavior가 발생할 수 있다.
+
+예시)
 ```cpp
-Cell (&getMatrix())[3][3] {
-    static Cell matrix[3][3] = { {Cell(1), Cell(2), Cell(3)},
-                                 {Cell(4), Cell(5), Cell(6)},
-                                 {Cell(7), Cell(8), Cell(9)} };
+Pokemon (&getMatrix())[2][2] {
+    Pokemon p("Pichu", 1);
+    static Pokemon matrix[2][2] = { {p, p}, {p, p} };
     return matrix;
 }
 
 int main() {
-    Cell (&matrix)[3][3] = getMatrix();
-    matrix[0][0].print(); // 1 출력
+    Pokemon (&matrix)[3][3] = getMatrix();
 }
 ```
 
 ```cpp
-#include <iostream>
-
-class Cell {
-public:
-    int value;
-    Cell(int v = 0) : value(v) {}
-
-    void print() const {
-        std::cout << value << " ";
-    }
-};
-
-// 템플릿을 사용하여 크기를 지정할 수 있도록 함
+// 템플릿 인자를 이용한 배열의 크기 지정
 template <size_t ROWS, size_t COLS>
-Cell (&getMatrix())[ROWS][COLS] {
-    static Cell matrix[ROWS][COLS];  // 정적 배열 (크기 고정)
+Pokemon (&getMatrix())[ROWS][COLS] {
+    static Pokemon matrix[ROWS][COLS];  // 정적 배열 (크기 고정)
     
     // 값 초기화
     for (size_t i = 0; i < ROWS; i++) {
-        for (size_t j = 0; j < COLS; j++) {
-            matrix[i][j] = Cell(i * COLS + j + 1);
+        for (size_t j = 0; j < COLS; j++)
+            matrix[i][j] = Pokemon(i * COLS + j + 1);
+    }
+    
+    return matrix;
+}
+
+std::vector<std::vector<Cell>> getMatrix(int rows, int cols) {
+    std::vector<std::vector<Cell>> matrix(rows, std::vector<Cell>(cols));
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            matrix[i][j] = Cell(i * cols + j + 1);
         }
     }
     
@@ -234,18 +236,8 @@ Cell (&getMatrix())[ROWS][COLS] {
 }
 
 int main() {
-    constexpr size_t rows = 3, cols = 3;
-    
-    // 템플릿 인자로 크기 지정
-    Cell (&matrix)[rows][cols] = getMatrix<rows, cols>();
-
-    // 출력
-    for (size_t i = 0; i < rows; i++) {
-        for (size_t j = 0; j < cols; j++) {
-            matrix[i][j].print();
-        }
-        std::cout << std::endl;
-    }
+    constexpr size_t rows = 3, cols = 3;    
+    Pokemon (&matrix)[rows][cols] = getMatrix<rows, cols>();
 }
 ```
 
@@ -280,7 +272,9 @@ int main() {
     delete[] matrix;
 
     return 0;
-}void printMatrix(Cell** matrix, int rows, int cols) {
+}
+
+void printMatrix(Cell** matrix, int rows, int cols) {
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < cols; j++) {
             matrix[i][j].print();
