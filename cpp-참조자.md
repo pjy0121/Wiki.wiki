@@ -107,9 +107,6 @@ int main() {
 
 ex)
 ```cpp
-#include <iostream>
-using namespace std;
-
 void evolve(Pokemon& p) {
     p.name = "Pikachu";
     p.level = 2;
