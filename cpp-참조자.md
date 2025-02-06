@@ -164,29 +164,26 @@ int main() {
 Caller쪽에서 p1을 생성하고, p1의 참조나 포인터를 넘겨서 이후 처리를 하는 방식으로 설계하는 게 좋다.
 
 #### (5) Return by Pointer
-- 동적할당을 통해 
+- 동적할당을 통해 객체를 만들고 해당 객체를 가리키는 return한다.
+
 예시)
 ```cpp
-Cell** getMatrix(int rows, int cols) {
-    Cell** matrix = new Cell*[rows];
+Pokemon** getMatrix(int rows, int cols) {
+    Cell** matrix = new Pokemon*[rows];
     for (int i = 0; i < rows; i++) {
-        matrix[i] = new Cell[cols];
-        for (int j = 0; j < cols; j++) {
-            matrix[i][j] = Cell(i * cols + j + 1);
-        }
+        matrix[i] = new Pokemon[cols];
+        for (int j = 0; j < cols; j++)
+            matrix[i][j] = Pokemon("Pichu", 1);
     }
     return matrix;
 }
 
 int main() {
     int rows = 3, cols = 3;
-    Cell** matrix = getMatrix(rows, cols);
-    matrix[0][0].print(); // 1 출력
+    Pokemon** matrix = getMatrix(rows, cols);
 
-    // 메모리 해제
-    for (int i = 0; i < rows; i++) {
+    for (int i = 0; i < rows; i++)
         delete[] matrix[i];
-    }
     delete[] matrix;
 }
 ```
@@ -207,6 +204,8 @@ int main() {
     Pokemon (&matrix)[3][3] = getMatrix();
 }
 ```
+
+포인터로 구현한 예시와 비슷하게 하려면 vector 등의 컨테이너를 쓰거나 템플릿 인자를 통해 구현할 수 있다.
 
 ```cpp
 // 템플릿 인자를 이용한 배열의 크기 지정
@@ -240,70 +239,3 @@ int main() {
     Pokemon (&matrix)[rows][cols] = getMatrix<rows, cols>();
 }
 ```
-
-```cpp
-void printMatrix(Cell** matrix, int rows, int cols) {
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < cols; j++) {
-            matrix[i][j].print();
-        }
-        std::cout << std::endl;
-    }
-}
-
-int main() {
-    int rows = 3, cols = 3;
-
-    // 2차원 배열 동적 할당
-    Cell** matrix = new Cell*[rows];
-    for (int i = 0; i < rows; i++) {
-        matrix[i] = new Cell[cols];
-        for (int j = 0; j < cols; j++) {
-            matrix[i][j] = Cell(i * cols + j + 1);
-        }
-    }
-
-    printMatrix(matrix, rows, cols);
-
-    // 메모리 해제
-    for (int i = 0; i < rows; i++) {
-        delete[] matrix[i];
-    }
-    delete[] matrix;
-
-    return 0;
-}
-
-void printMatrix(Cell** matrix, int rows, int cols) {
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < cols; j++) {
-            matrix[i][j].print();
-        }
-        std::cout << std::endl;
-    }
-}
-
-int main() {
-    int rows = 3, cols = 3;
-
-    // 2차원 배열 동적 할당
-    Cell** matrix = new Cell*[rows];
-    for (int i = 0; i < rows; i++) {
-        matrix[i] = new Cell[cols];
-        for (int j = 0; j < cols; j++) {
-            matrix[i][j] = Cell(i * cols + j + 1);
-        }
-    }
-
-    printMatrix(matrix, rows, cols);
-
-    // 메모리 해제
-    for (int i = 0; i < rows; i++) {
-        delete[] matrix[i];
-    }
-    delete[] matrix;
-
-    return 0;
-}
-```
-
