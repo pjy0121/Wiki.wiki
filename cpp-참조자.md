@@ -18,7 +18,7 @@ int& ref2;        // 컴파일 에러
 ### r-value 참조
 [TODO]
 
-### Call/Return by Value/Pointer/Reference
+### Value vs Pointer vs Reference
 #### (1) Call by Value
 - 객체가 함수 내로 전달될 때 복사된다. 따라서 이 때 복사 생성자가 호출되어 비용이 발생한다.
 - 함수 내부에서 해당 객체를 변경하더라도 원본에 영향이 없다.
