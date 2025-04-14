@@ -4,6 +4,7 @@
 - [운영체제 이슈들](/pjy0121/Wiki/wiki/운영체제-이슈들)
 - [컴퓨터 구조 이슈들](/pjy0121/Wiki/wiki/컴퓨터-구조-이슈들)
 - [클라우드 이슈들](/pjy0121/Wiki/wiki/클라우드-이슈들)
+- [소프트웨어 공학 이슈들](/pjy0121/Wiki/wiki/소프트웨어-공학-이슈들)
 
 ### Web Programming
 - [Node.js 시작하기](/pjy0121/Wiki/wiki/nodejs-시작하기)
