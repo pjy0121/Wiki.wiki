@@ -7,8 +7,8 @@
 - [소프트웨어 공학 이슈들](/pjy0121/Wiki/wiki/소프트웨어-공학-이슈들)
 
 ## 매거진
-- [(2025.09.07) ChatGPT는 어떻게 인간처럼 대화할 수 있을까?: LLM과 Transformer의 비밀](/pjy0121/Wiki/wiki/(2025.09.07)-chatgpt는-어떻게-인간처럼-대화할-수-있을까%3F:-LLM과-Transformer의-비밀)
 - [(2025.09.07) Netflix는 어떻게 전 세계 동시 접속을 견딜까?: 분산 데이터베이스의 비밀](/pjy0121/Wiki/wiki/(2025.09.07)-netflix는-어떻게-전-세계-동시-접속을-견딜까%3F:-분산-데이터베이스의-비밀)
+- [(2025.09.08) ChatGPT는 어떻게 인간처럼 대화할 수 있을까?: LLM과 Transformer의 비밀](/pjy0121/Wiki/wiki/(2025.09.07)-chatgpt는-어떻게-인간처럼-대화할-수-있을까%3F:-LLM과-Transformer의-비밀)
 
 ## Web Programming
 - [Node.js 시작하기](/pjy0121/Wiki/wiki/nodejs-시작하기)
